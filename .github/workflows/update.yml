@@ -1,0 +1,68 @@
+name: Update from LiveBench
+
+on:
+  schedule:
+    - cron: "17 */6 * * *" # every 6 hours, off the hour to avoid GitHub's busiest minute
+  workflow_dispatch:
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+permissions:
+  contents: write # commit data/ only (checked by pipeline.guard)
+  issues: write # open or update the "Update blocked" issue
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Install
+        run: uv sync --frozen
+
+      - name: Detect, fetch, validate and recompute
+        id: run
+        run: |
+          set +e
+          uv run python -m pipeline.run --report "$RUNNER_TEMP/report.md"
+          echo "exit_code=$?" >> "$GITHUB_OUTPUT"
+
+      - name: Refuse changes outside data/
+        if: steps.run.outputs.commit_message != ''
+        run: uv run python -m pipeline.guard
+
+      - name: Commit data
+        if: steps.run.outputs.commit_message != ''
+        env:
+          MESSAGE: ${{ steps.run.outputs.commit_message }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git commit -m "$MESSAGE"
+          git push
+
+      - name: Open or update the blocked-update issue
+        if: steps.run.outputs.status == 'blocked'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: ${{ steps.run.outputs.issue_title }}
+        run: |
+          number=$(gh issue list --state open --search "\"$TITLE\" in:title" --json number,title \
+            --jq "map(select(.title == env.TITLE)) | .[0].number // empty")
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body-file "$RUNNER_TEMP/report.md"
+          else
+            gh issue create --title "$TITLE" --body-file "$RUNNER_TEMP/report.md"
+          fi
+
+      - name: Fail the run if anything went wrong
+        if: steps.run.outputs.exit_code != '0'
+        run: |
+          echo "pipeline exited with ${{ steps.run.outputs.exit_code }} (2 = blocked by validation)"
+          exit 1
