@@ -84,7 +84,7 @@ def test_field_ranks(nov06_view: ReleaseView) -> None:
         "Design": 5,
     }
     # Research: level with claude-fable-5.2 on 94.5. Coding: level with claude-fable-5.1 on 89.7.
-    assert neon.joint_field_ranks == {"Research", "Coding"}
+    assert neon.joint_field_ranks == ["Coding", "Research"]
 
 
 def test_rank_changes_against_previous_release(nov06_view: ReleaseView) -> None:
