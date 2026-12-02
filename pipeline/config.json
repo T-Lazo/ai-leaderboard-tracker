@@ -1,0 +1,70 @@
+{
+  "tie_line": 1.0,
+  "tiers": [
+    {"letter": "S", "name": "Leader", "min": 85},
+    {"letter": "A", "name": "Frontier", "min": 80},
+    {"letter": "B", "name": "Strong", "min": 70},
+    {"letter": "C", "name": "Mid-range", "min": 60},
+    {"letter": "D", "name": "Lightweight", "min": 50},
+    {"letter": "E", "name": "Entry-level", "min": null}
+  ],
+  "price_labels": [
+    {"label": "low-cost", "at_most": 0.25},
+    {"label": "affordable", "below": 1},
+    {"label": "mid-priced", "below": 3},
+    {"label": "pricey"}
+  ],
+  "speed_labels": [
+    {"label": "fast", "at_most": 1300},
+    {"label": "medium speed", "below": 4500},
+    {"label": "slow"}
+  ],
+  "model_types": {
+    "all_rounder_min_overall": 70,
+    "all_rounder_max_spread": 0.9,
+    "specialist_min_overall": 60
+  },
+  "category_text": {
+    "Long Agentic": {"specialist": "Long-task specialist", "phrase": "long agentic tasks"},
+    "Reasoning": {"specialist": "Reasoning specialist", "phrase": "reasoning"},
+    "Coding": {"specialist": "Coding specialist", "phrase": "coding"},
+    "Browser": {"specialist": "Browser specialist", "phrase": "browser tasks"},
+    "Data Analysis": {"specialist": "Data specialist", "phrase": "data analysis"},
+    "Research": {"specialist": "Research specialist", "phrase": "research"},
+    "Design": {"specialist": "Design specialist", "phrase": "design tasks"}
+  },
+  "events": {
+    "new_leader_margin": 1.0,
+    "category_leader_margin": 1.0,
+    "big_move_min": 2.0,
+    "harder_release_median": -1.5
+  },
+  "families": [
+    {"prefix": "claude", "name": "Claude", "color": "#E39A6E"},
+    {"prefix": "gemini", "name": "Gemini", "color": "#7FAEFF"},
+    {"prefix": "gemma", "name": "Gemma", "color": "#9CC8E8"},
+    {"prefix": "gpt", "name": "GPT", "color": "#7FD6A8"},
+    {"prefix": "grok", "name": "Grok", "color": "#C9C9D6"},
+    {"prefix": "qwen", "name": "Qwen", "color": "#B9A2FF"},
+    {"prefix": "kimi", "name": "Kimi", "color": "#F29BBE"},
+    {"prefix": "deepseek", "name": "DeepSeek", "color": "#5CC8CF"},
+    {"prefix": "glm", "name": "GLM", "color": "#AEDB78"},
+    {"prefix": "mimo", "name": "MiMo", "color": "#FFBE7A"},
+    {"prefix": "minimax", "name": "MiniMax", "color": "#FF8F8F"},
+    {"prefix": "mistral", "name": "Mistral", "color": "#F5B13D"},
+    {"prefix": "muse", "name": "Muse", "color": "#D8B0FF"},
+    {"prefix": "inkling", "name": "Inkling", "color": "#9FD4C6"},
+    {"prefix": "nemotron", "name": "Nemotron", "color": "#97D865"},
+    {"prefix": "smaug", "name": "Nemotron", "color": "#97D865"},
+    {"prefix": "step", "name": "Step", "color": "#F0D77A"}
+  ],
+  "fallback_family_colors": ["#E8B4B8", "#A0C4E2", "#C5E1A5", "#FFD59E", "#CDB4DB", "#B5EAD7", "#F3C4A4", "#BFD7FF"],
+  "presets": [
+    {"id": "official", "label": "Overall", "weights": "livebench"},
+    {"id": "equal", "label": "Equal weights", "weights": {}},
+    {"id": "coding", "label": "Coding focus", "weights": {"Coding": 3, "Long Agentic": 2}},
+    {"id": "research", "label": "Research focus", "weights": {"Research": 3, "Reasoning": 2, "Data Analysis": 2}},
+    {"id": "browser", "label": "Browser focus", "weights": {"Browser": 3, "Long Agentic": 1.5}},
+    {"id": "budget", "label": "Under $1 per task", "weights": "livebench", "max_cost_per_task": 1.0}
+  ]
+}
