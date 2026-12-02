@@ -10,6 +10,8 @@ from pydantic import BaseModel
 from .config import Band, Config, Preset
 from .release import Category, Release
 
+RULES_VERSION = 1  # bump whenever a change here alters any output, so manifests show which rules built a page
+
 
 class FamilyInfo(BaseModel):
     name: str
@@ -36,7 +38,7 @@ class ModelResult(BaseModel):
     weakest_category: str
     one_liner: str
     field_ranks: dict[str, int]
-    joint_field_ranks: set[str]
+    joint_field_ranks: list[str]  # sorted, so the committed JSON is identical run to run
     previous_rank: int | None
     rank_change: int | None  # positive = moved up
     is_new: bool
@@ -247,7 +249,7 @@ def compute_release(release: Release, config: Config, previous: Release | None =
                 weakest_category=weakest,
                 one_liner=_one_liner(model_type, best, price, speed, config),
                 field_ranks=field_ranks,
-                joint_field_ranks=joint,
+                joint_field_ranks=sorted(joint),
                 previous_rank=previous_rank,
                 rank_change=previous_rank - position if previous_rank is not None else None,
                 is_new=previous is not None and previous_rank is None,

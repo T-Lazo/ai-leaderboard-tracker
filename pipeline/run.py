@@ -1,0 +1,240 @@
+"""Runs one update: detect, fetch, validate, store, recompute.
+
+Usage:
+    python -m pipeline.run                 update data/ from livebench.ai
+    python -m pipeline.run --dry-run       same steps against tests/fixtures, offline, in a temp folder
+
+Exit codes: 0 = nothing new or updated; 2 = a release was blocked by validation (the live data is
+untouched); anything else = an unexpected error. On GitHub Actions it also writes step outputs
+(status, commit_message, issue_title) and a job summary.
+
+Catch: new data is validated in a temporary staging folder; only data that passes is copied into data/.
+"""
+
+import argparse
+import hashlib
+import os
+import subprocess
+import sys
+import tempfile
+import time
+from collections.abc import Callable
+from datetime import date, datetime, timezone
+from pathlib import Path
+from typing import Literal
+
+import httpx
+from pydantic import BaseModel
+
+from .config import DEFAULT_CONFIG, Config, load_config
+from .detect import detect
+from .diff import release_events
+from .fakesite import FakeLiveBench
+from .livebench import ALL_FILES, FileRecord, download, make_client
+from .release import ReleaseBlocked, load_release
+from .rules import RULES_VERSION, compute_release
+from .store import DerivedRelease, Manifest, ReleaseEntry, Store
+
+EXIT_BLOCKED = 2
+
+
+class Outcome(BaseModel):
+    status: Literal["no_change", "updated", "blocked"]
+    stored: list[str] = []
+    commit_message: str | None = None
+    issue_title: str | None = None
+    report: str
+
+
+def run(
+    client: httpx.Client,
+    store: Store,
+    config: Config,
+    today: date,
+    pipeline_commit: str,
+    config_sha256: str,
+    sleep: Callable[[float], None],
+) -> Outcome:
+    known = store.known_dates()
+    latest = max(known) if known else None
+    latest_meta = store.meta(latest) if latest else None
+    detection = detect(client, known, latest_meta.files if latest_meta else None, today, sleep)
+    if detection.nothing:
+        return Outcome(status="no_change", report="No new or edited LiveBench release.")
+
+    edited = detection.edited_date
+    todo = sorted(set(detection.new_dates) | ({edited} if edited else set()))
+    stored: list[str] = []
+    blocked: ReleaseBlocked | None = None
+    for day in todo:
+        try:
+            _fetch_validate_store(client, store, day, sleep)
+        except ReleaseBlocked as error:
+            blocked = error
+            break
+        stored.append(day)
+
+    if stored:
+        rebuild_derived(store, config, min(stored), pipeline_commit, config_sha256)
+
+    commit_message = _commit_message(stored, edited) if stored else None
+    if blocked is not None:
+        return Outcome(
+            status="blocked",
+            stored=stored,
+            commit_message=commit_message,
+            issue_title=f"Update blocked: LiveBench {blocked.date}",
+            report=_blocked_report(blocked, stored),
+        )
+    return Outcome(status="updated", stored=stored, commit_message=commit_message, report=_updated_report(store, stored, edited))
+
+
+def _fetch_validate_store(client: httpx.Client, store: Store, day: str, sleep: Callable[[float], None]) -> None:
+    previous_day = max((d for d in store.known_dates() if d < day), default=None)
+    previous = store.load(previous_day) if previous_day else None
+    fetched_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    with tempfile.TemporaryDirectory() as tmp:
+        staging = Path(tmp)
+        records: dict[str, FileRecord] = {}
+        for name in ALL_FILES:
+            record, body = download(client, day, name, sleep)
+            records[name] = record
+            if body is not None:
+                (staging / name).write_bytes(body)
+        release = load_release(staging, day, previous=previous)  # raises ReleaseBlocked
+        store.save_snapshot(day, staging, records, fetched_at, release.warnings)
+
+
+def rebuild_derived(store: Store, config: Config, from_date: str, pipeline_commit: str, config_sha256: str) -> None:
+    """Recompute derived JSON for `from_date` and every later release (their rank changes depend on it)."""
+    dates = sorted(store.known_dates())
+    releases = {d: store.load(d) for d in dates}
+    entries: list[ReleaseEntry] = []
+    for i, day in enumerate(dates):
+        release = releases[day]
+        revision = store.revision(day)
+        entries.append(ReleaseEntry(date=day, revision=revision, models=len(release.scores)))
+        if day < from_date:
+            continue
+        previous = releases[dates[i - 1]] if i else None
+        view = compute_release(release, config, previous=previous)
+        events = release_events(compute_release(previous, config), view, config) if previous else []
+        meta = store.meta(day)
+        if meta is None:
+            raise RuntimeError(f"snapshot {day} has no _meta.json; the data folder is inconsistent")
+        store.write_derived(
+            DerivedRelease(
+                date=day,
+                revision=revision,
+                view=view,
+                events=events,
+                warnings=meta.warnings,
+                notes=release.notes,
+                breakdown=release.breakdown,
+            ),
+            Manifest(
+                date=day,
+                revision=revision,
+                fetched_at=meta.fetched_at,
+                upstream=meta.files,
+                rules_version=RULES_VERSION,
+                config_sha256=config_sha256,
+                pipeline_commit=pipeline_commit,
+                warnings=meta.warnings,
+            ),
+        )
+    store.write_index(entries)
+
+
+def _commit_message(stored: list[str], edited: str | None) -> str:
+    labels = [f"{d} (updated)" if d == edited else d for d in stored]
+    return "data: LiveBench " + ", ".join(labels)
+
+
+def _blocked_report(blocked: ReleaseBlocked, stored: list[str]) -> str:
+    lines = [
+        f"LiveBench release **{blocked.date}** was **not published**: it failed validation.",
+        "The live site still shows the last good data. The pipeline retries on every run and comments here while it stays blocked.",
+        "",
+        "Failed checks:",
+        *[f"- {reason}" for reason in blocked.reasons],
+    ]
+    if stored:
+        lines += ["", f"Releases stored before it in this run: {', '.join(stored)}."]
+    return "\n".join(lines)
+
+
+def _updated_report(store: Store, stored: list[str], edited: str | None) -> str:
+    lines = ["Stored and recomputed:"]
+    for day in stored:
+        meta = store.meta(day)
+        note = " (in-place edit)" if day == edited else ""
+        lines.append(f"- {day}, revision {meta.revision if meta else '?'}{note}")
+        for warning in meta.warnings if meta else []:
+            lines.append(f"  - warning: {warning}")
+    return "\n".join(lines)
+
+
+# --- command line ------------------------------------------------------------------------------
+
+
+def _pipeline_commit() -> str:
+    if sha := os.environ.get("GITHUB_SHA"):
+        return sha
+    try:
+        return subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        return "unknown"
+
+
+def _write_github_outputs(outcome: Outcome) -> None:
+    if path := os.environ.get("GITHUB_OUTPUT"):
+        with open(path, "a") as out:
+            out.write(f"status={outcome.status}\n")
+            out.write(f"commit_message={outcome.commit_message or ''}\n")
+            out.write(f"issue_title={outcome.issue_title or ''}\n")
+    if path := os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(path, "a") as summary:
+            summary.write(f"## LiveBench update: {outcome.status}\n\n{outcome.report}\n")
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="python -m pipeline.run", description=__doc__.split("\n")[0])
+    parser.add_argument("--data-dir", type=Path, default=Path("data"))
+    parser.add_argument("--dry-run", action="store_true", help="use tests/fixtures offline, write to a temp folder")
+    parser.add_argument("--fixtures", type=Path, default=Path("tests/fixtures"))
+    parser.add_argument("--today", type=date.fromisoformat, default=date.today())
+    parser.add_argument("--report", type=Path, help="also write the report (markdown) to this file")
+    args = parser.parse_args(argv)
+
+    config = load_config()
+    config_sha256 = hashlib.sha256(DEFAULT_CONFIG.read_bytes()).hexdigest()
+
+    with tempfile.TemporaryDirectory() as tmp:
+        if args.dry_run:
+            site = FakeLiveBench({d: args.fixtures / d for d in ("20261025", "20261106")})
+            client = make_client(site.transport())
+            store = Store(Path(tmp) / "data")
+            sleep: Callable[[float], None] = lambda _: None
+        else:
+            client = make_client()
+            store = Store(args.data_dir)
+            sleep = time.sleep
+        with client:
+            outcome = run(client, store, config, args.today, _pipeline_commit(), config_sha256, sleep)
+        if args.dry_run:
+            written = sorted(str(p.relative_to(store.root)) for p in store.root.rglob("*") if p.is_file())
+            outcome.report += "\n\nDry run wrote (then discarded):\n" + "\n".join(f"- {w}" for w in written)
+
+    print(f"status: {outcome.status}")
+    if outcome.commit_message:
+        print(f"commit: {outcome.commit_message}")
+    print(outcome.report)
+    if args.report:
+        args.report.write_text(outcome.report + "\n")
+    _write_github_outputs(outcome)
+    return EXIT_BLOCKED if outcome.status == "blocked" else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
