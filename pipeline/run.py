@@ -1,18 +1,25 @@
-"""Runs one update: detect, fetch, validate, store, recompute.
+"""Runs one update: detect, fetch, validate, store, recompute, then plain-English text for the latest release.
 
 Usage:
     python -m pipeline.run                 update data/ from livebench.ai
     python -m pipeline.run --dry-run       same steps against tests/fixtures, offline, in a temp folder
+    python -m pipeline.run --dry-run --data-dir X   same, but keep the output in X (e.g. to build the site)
+
+The LLM is called only when its API key is set (DEEPSEEK_API_KEY by default), dry run or not; without it, every
+model gets the template text.
 
 Exit codes: 0 = nothing new or updated; 2 = a release was blocked by validation (the live data is
 untouched); anything else = an unexpected error. On GitHub Actions it also writes step outputs
 (status, commit_message, issue_title) and a job summary.
 
 Catch: new data is validated in a temporary staging folder; only data that passes is copied into data/.
+The plain-English step runs on every run, even with no new release, so a failed or missing LLM text heals
+itself later; it only writes files when the text changed.
 """
 
 import argparse
 import hashlib
+import logging
 import os
 import subprocess
 import sys
@@ -29,6 +36,7 @@ from pydantic import BaseModel
 from .config import DEFAULT_CONFIG, Config, load_config
 from .detect import detect
 from .diff import release_events
+from .explain import ChatWriter, Writer, explain_view
 from .fakesite import FakeLiveBench
 from .livebench import ALL_FILES, FileRecord, download, make_client
 from .release import ReleaseBlocked, load_release
@@ -47,6 +55,26 @@ class Outcome(BaseModel):
 
 
 def run(
+    client: httpx.Client,
+    store: Store,
+    config: Config,
+    today: date,
+    pipeline_commit: str,
+    config_sha256: str,
+    sleep: Callable[[float], None],
+    writer: Writer | None = None,
+) -> Outcome:
+    outcome = _update(client, store, config, today, pipeline_commit, config_sha256, sleep)
+    message, lines = explain_latest(store, config, writer)
+    return outcome.model_copy(
+        update={
+            "commit_message": outcome.commit_message or message,
+            "report": "\n\n".join([outcome.report, *lines]) if lines else outcome.report,
+        }
+    )
+
+
+def _update(
     client: httpx.Client,
     store: Store,
     config: Config,
@@ -146,6 +174,36 @@ def rebuild_derived(store: Store, config: Config, from_date: str, pipeline_commi
     store.write_index(entries)
 
 
+def explain_latest(store: Store, config: Config, writer: Writer | None) -> tuple[str | None, list[str]]:
+    """Plain-English text for the latest release. Returns a commit message if any file changed, and report lines."""
+    known = store.known_dates()
+    loaded = store.load_derived(max(known)) if known else None
+    if loaded is None:
+        return None, []
+    derived, manifest = loaded
+    cache = store.load_explain_cache()
+    texts, record, kept = explain_view(derived.view, config, writer, cache)
+
+    message = None
+    if texts != derived.explanations:
+        store.write_derived(
+            derived.model_copy(update={"explanations": texts}), manifest.model_copy(update={"explain": record})
+        )
+        message = f"data: plain-English text for LiveBench {derived.date}"
+    if kept != cache:
+        store.save_explain_cache(kept)
+        message = message or f"data: plain-English retry state for LiveBench {derived.date}"
+
+    counts = {source: list(record.sources.values()).count(source) for source in ("cache", "llm", "template")}
+    lines = [
+        f"Plain-English text for {derived.date}: {counts['llm']} newly written by {record.writer}, "
+        f"{counts['cache']} reused, {counts['template']} from the template ({record.calls} LLM calls)."
+    ]
+    if record.warnings:
+        lines.append("\n".join(f"- warning: {w}" for w in record.warnings))
+    return message, lines
+
+
 def _commit_message(stored: list[str], edited: str | None) -> str:
     labels = [f"{d} (updated)" if d == edited else d for d in stored]
     return "data: LiveBench " + ", ".join(labels)
@@ -200,29 +258,32 @@ def _write_github_outputs(outcome: Outcome) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m pipeline.run", description=__doc__.split("\n")[0])
-    parser.add_argument("--data-dir", type=Path, default=Path("data"))
-    parser.add_argument("--dry-run", action="store_true", help="use tests/fixtures offline, write to a temp folder")
+    parser.add_argument("--data-dir", type=Path, help="where data lives (default: data; a dry run uses a temp folder)")
+    parser.add_argument("--dry-run", action="store_true", help="use tests/fixtures offline, without touching data/")
     parser.add_argument("--fixtures", type=Path, default=Path("tests/fixtures"))
     parser.add_argument("--today", type=date.fromisoformat, default=date.today())
     parser.add_argument("--report", type=Path, help="also write the report (markdown) to this file")
     args = parser.parse_args(argv)
 
+    logging.basicConfig(format="::warning::%(message)s" if os.environ.get("GITHUB_ACTIONS") else "%(levelname)s: %(message)s")
     config = load_config()
+    api_key = os.environ.get(config.explain.api_key_env, "").strip()
     config_sha256 = hashlib.sha256(DEFAULT_CONFIG.read_bytes()).hexdigest()
 
     with tempfile.TemporaryDirectory() as tmp:
         if args.dry_run:
             site = FakeLiveBench({d: args.fixtures / d for d in ("20261025", "20261106")})
             client = make_client(site.transport())
-            store = Store(Path(tmp) / "data")
+            store = Store(args.data_dir or Path(tmp) / "data")
             sleep: Callable[[float], None] = lambda _: None
         else:
             client = make_client()
-            store = Store(args.data_dir)
+            store = Store(args.data_dir or Path("data"))
             sleep = time.sleep
-        with client:
-            outcome = run(client, store, config, args.today, _pipeline_commit(), config_sha256, sleep)
-        if args.dry_run:
+        with client, httpx.Client() as llm_client:
+            writer = ChatWriter(llm_client, config.explain, api_key) if api_key else None
+            outcome = run(client, store, config, args.today, _pipeline_commit(), config_sha256, sleep, writer)
+        if args.dry_run and args.data_dir is None:
             written = sorted(str(p.relative_to(store.root)) for p in store.root.rglob("*") if p.is_file())
             outcome.report += "\n\nDry run wrote (then discarded):\n" + "\n".join(f"- {w}" for w in written)
 
