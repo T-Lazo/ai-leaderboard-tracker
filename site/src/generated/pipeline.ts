@@ -136,6 +136,7 @@ export interface Explain {
   model: string;
   api_key_env: string;
   timeout_seconds: number;
+  max_output_tokens: number;
   max_calls_per_run: number;
   max_failed_attempts: number;
   min_words: number;
@@ -237,6 +238,9 @@ export interface ExplainRecord {
     [k: string]: "cache" | "llm" | "template";
   };
   calls: number;
+  retried?: {
+    [k: string]: string;
+  };
   warnings: string[];
 }
 /**

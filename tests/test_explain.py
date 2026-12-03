@@ -15,6 +15,7 @@ from pipeline.explain import (
     WriteFailed,
     build_facts,
     check,
+    exact_ids,
     explain_view,
     template_text,
 )
@@ -75,12 +76,12 @@ def test_template_text_passes_the_checks_for_every_fixture_model(
 ) -> None:
     for view in (oct25_view, nov06_view):
         for model in view.models:
-            facts = build_facts(view, model.id)
+            facts = build_facts(view, model.id, config.tie_line)
             assert check(template_text(facts), facts, config.explain, families(config)) == [], model.id
 
 
-def test_facts_compare_the_leader_with_number_two(nov06_view: ReleaseView) -> None:
-    facts = build_facts(nov06_view, "gemini-4-neon")
+def test_facts_compare_the_leader_with_number_two(nov06_view: ReleaseView, config: Config) -> None:
+    facts = build_facts(nov06_view, "gemini-4-neon", config.tie_line)
     assert facts["rank"] == 1 and facts["compared_with"]["model"] == "claude-fable-5.2"
     assert {"category": "Research", "score": 94.5, "joint_with": ["claude-fable-5.2"]} in facts["best_in_field"]
 
@@ -92,29 +93,39 @@ def test_facts_compare_the_leader_with_number_two(nov06_view: ReleaseView) -> No
         (" It is a true powerhouse.", '"powerhouse"'),
         (" It beats gpt-7-ultra easily.", '"gpt-7-ultra"'),
         (" Some say it rivals Mistral.", "names Mistral"),
+        (" It is 37th in Coding.", "number 37"),
+        (" It answers like GPT-5.", '"GPT-5"'),
         ("\n- a list item", "list"),
     ],
 )
 def test_checks_catch_anything_not_in_the_facts(
     nov06_view: ReleaseView, config: Config, extra: str, problem: str
 ) -> None:
-    facts = build_facts(nov06_view, "gpt-5.6-terra")
+    facts = build_facts(nov06_view, "gpt-5.6-terra", config.tie_line)
     problems = check(template_text(facts) + extra, facts, config.explain, families(config))
     assert any(problem in p for p in problems), problems
 
 
-def test_checks_allow_rounded_numbers_and_ids_with_digits(nov06_view: ReleaseView, config: Config) -> None:
-    facts = build_facts(nov06_view, "gpt-5.6-terra")  # overall 67.2, cost 1.4, compared with grok-4.7
+def test_checks_allow_rounded_numbers_ordinals_and_ids_with_digits(nov06_view: ReleaseView, config: Config) -> None:
+    # overall 67.2, cost 1.4, compared with grok-4.7
+    facts = build_facts(nov06_view, "gpt-5.6-terra", config.tie_line)
     text = (
         "gpt-5.6-terra ranks #21 of 41 with an overall score of about 67, a little behind grok-4.7. "
         "It is a coding specialist, at #10 in Coding, and its weak spot is Long Agentic. "
-        "It costs $1.40 a task against $2.83 for grok-4.7, and takes 15 minutes a task against 32."
+        "It costs $1.40 a task against $2.83 for grok-4.7, and takes 15 minutes a task against 32. "
+        "It is 10th in Coding, 25th in Long Agentic, a 15-minute model, and less than 1 point behind grok-4.7's score."
     )
     assert check(text, facts, config.explain, families(config)) == []
 
 
+def test_model_ids_are_written_exactly(nov06_view: ReleaseView, config: Config) -> None:
+    facts = build_facts(nov06_view, "gpt-5.6-terra", config.tie_line)
+    text = "Gpt-5.6-terra trails Grok-4.7. It is not gpt-5.6-terra-mini."
+    assert exact_ids(text, facts) == "gpt-5.6-terra trails grok-4.7. It is not gpt-5.6-terra-mini."
+
+
 def test_checks_enforce_the_length(nov06_view: ReleaseView, config: Config) -> None:
-    facts = build_facts(nov06_view, "gpt-5.6-terra")
+    facts = build_facts(nov06_view, "gpt-5.6-terra", config.tie_line)
     assert any("words" in p for p in check("gpt-5.6-terra is #21.", facts, config.explain, families(config)))
 
 
@@ -137,6 +148,7 @@ def test_failed_checks_get_one_retry_with_the_reasons(nov06_view: ReleaseView, c
     writer = FakeWriter(invents_a_number, good)
     texts, record, _ = explain_view(first_model(nov06_view), config, writer, ExplainCache())
     assert record.calls == 2 and texts["gemini-4-neon"].source == "llm"
+    assert "number 37" in record.retried["gemini-4-neon"]
     assert "number 37" in writer.calls[1][-1]["content"]
 
 

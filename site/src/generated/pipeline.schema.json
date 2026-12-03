@@ -317,6 +317,9 @@
         "timeout_seconds": {
           "type": "number"
         },
+        "max_output_tokens": {
+          "type": "integer"
+        },
         "max_calls_per_run": {
           "type": "integer"
         },
@@ -348,6 +351,7 @@
         "model",
         "api_key_env",
         "timeout_seconds",
+        "max_output_tokens",
         "max_calls_per_run",
         "max_failed_attempts",
         "min_words",
@@ -381,6 +385,13 @@
         },
         "calls": {
           "type": "integer"
+        },
+        "retried": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "type": "object"
         },
         "warnings": {
           "items": {
