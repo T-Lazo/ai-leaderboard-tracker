@@ -25,5 +25,48 @@ jobs:
       - name: Tests
         run: uv run pytest -q
 
+      - name: Site contract files are up to date
+        run: uv run python -m pipeline.contract --check
+
       - name: Dry run against fixtures (offline)
         run: uv run python -m pipeline.run --dry-run --today 2026-12-02
+
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      - name: Generated types match the schema
+        run: |
+          npm run types
+          git diff --exit-code src/generated
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Tests (including Python parity)
+        run: npm test
+
+      - name: Make a data folder from the fixtures (offline)
+        working-directory: .
+        run: |
+          uv sync --frozen
+          uv run python -m pipeline.run --dry-run --today 2026-12-02 --data-dir "$RUNNER_TEMP/data"
+
+      - name: Build
+        run: DATA_DIR="$RUNNER_TEMP/data" npm run build

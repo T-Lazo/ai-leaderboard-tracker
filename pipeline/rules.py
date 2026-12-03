@@ -7,10 +7,10 @@ from statistics import fmean, pstdev
 
 from pydantic import BaseModel
 
-from .config import Band, Config, Preset
+from .config import Band, Config, Preset, Tier
 from .release import Category, Release
 
-RULES_VERSION = 1  # bump whenever a change here alters any output, so manifests show which rules built a page
+RULES_VERSION = 2  # bump whenever a change here alters any output, so manifests show which rules built a page
 
 
 class FamilyInfo(BaseModel):
@@ -61,11 +61,22 @@ def weights_for(release: Release, preset: Preset) -> dict[str, float]:
 
 def overall(scores: dict[str, float | None], weights: dict[str, float]) -> float | None:
     """Weighted mean over the categories this model has a score for (blanks are left out, as LiveBench does)."""
-    present = [(v, weights.get(name, 1.0)) for name, v in scores.items() if v is not None]
-    total_weight = sum(w for _, w in present)
-    if not total_weight:
-        return None
-    return sum(v * w for v, w in present) / total_weight
+    total = 0.0
+    total_weight = 0.0
+    # a plain loop, not sum(): Python's sum() compensates rounding and the site's JavaScript can't match it
+    for name, value in scores.items():
+        if value is not None:
+            weight = weights.get(name, 1.0)
+            total += value * weight
+            total_weight += weight
+    return total / total_weight if total_weight else None
+
+
+TIE_TOLERANCE = 1e-9  # so a gap of exactly the tie line, give or take float noise, is never a tie
+
+
+def is_tied(above: float, score: float, config: Config) -> bool:
+    return above - score < config.tie_line - TIE_TOLERANCE
 
 
 def ranked(release: Release, weights: dict[str, float]) -> list[tuple[str, float]]:
@@ -74,14 +85,40 @@ def ranked(release: Release, weights: dict[str, float]) -> list[tuple[str, float
     return sorted(((m, o) for m, o in scored if o is not None), key=lambda pair: (-pair[1], pair[0]))
 
 
-def rank_for_preset(release: Release, config: Config, preset_id: str) -> dict[str, int]:
+class Standing(BaseModel):
+    id: str
+    overall: float
+    rank: int
+    tier: str
+    tied: bool
+
+
+def tier_for(score: float, config: Config) -> Tier:
+    return next(t for t in config.tiers if t.min is None or score >= t.min)
+
+
+def preset_standings(release: Release, config: Config, preset_id: str) -> list[Standing]:
+    """The ranking for one "What matters to you?" preset. The site's re-sort must match this exactly."""
     preset = config.preset(preset_id)
     order = ranked(release, weights_for(release, preset))
     if preset.max_cost_per_task is not None:
         cost = release.cost or {}
         limit = preset.max_cost_per_task
         order = [(m, o) for m, o in order if m in cost and cost[m].total_usd / cost[m].tasks < limit]
-    return {model_id: position for position, (model_id, _) in enumerate(order, start=1)}
+    return [
+        Standing(
+            id=model_id,
+            overall=score,
+            rank=position,
+            tier=tier_for(score, config).letter,
+            tied=position > 1 and is_tied(order[position - 2][1], score, config),
+        )
+        for position, (model_id, score) in enumerate(order, start=1)
+    ]
+
+
+def rank_for_preset(release: Release, config: Config, preset_id: str) -> dict[str, int]:
+    return {s.id: s.rank for s in preset_standings(release, config, preset_id)}
 
 
 # --- identity: family and crest ----------------------------------------------------------------
@@ -223,7 +260,7 @@ def compute_release(release: Release, config: Config, previous: Release | None =
         price = band_label(config.price_labels, cost_per_task)
         speed = band_label(config.speed_labels, seconds)
         model_type, best, weakest = _model_type(score, relative[model_id], config)
-        tier = next(t for t in config.tiers if t.min is None or score >= t.min)
+        tier = tier_for(score, config)
         family = family_for(model_id, config)
         field_ranks, joint = _field_ranks(release, model_id)
         previous_rank = previous_ranks.get(model_id)
@@ -239,7 +276,7 @@ def compute_release(release: Release, config: Config, previous: Release | None =
                 rank=position,
                 tier=tier.letter,
                 tier_name=tier.name,
-                tied=position > 1 and order[position - 2][1] - score < config.tie_line,
+                tied=position > 1 and is_tied(order[position - 2][1], score, config),
                 cost_per_task=cost_per_task,
                 minutes_per_task=round(seconds / 60) if seconds is not None else None,
                 price_label=price,

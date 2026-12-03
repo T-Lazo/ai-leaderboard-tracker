@@ -25,13 +25,27 @@
     "specialist_min_overall": 60
   },
   "category_text": {
-    "Long Agentic": {"specialist": "Long-task specialist", "phrase": "long agentic tasks"},
-    "Reasoning": {"specialist": "Reasoning specialist", "phrase": "reasoning"},
-    "Coding": {"specialist": "Coding specialist", "phrase": "coding"},
-    "Browser": {"specialist": "Browser specialist", "phrase": "browser tasks"},
-    "Data Analysis": {"specialist": "Data specialist", "phrase": "data analysis"},
-    "Research": {"specialist": "Research specialist", "phrase": "research"},
-    "Design": {"specialist": "Design specialist", "phrase": "design tasks"}
+    "Long Agentic": {"specialist": "Long-task specialist", "phrase": "long agentic tasks",
+      "description": "Long projects with changing requirements, worked on over many turns. The hardest category.",
+      "icon": "hourglass"},
+    "Reasoning": {"specialist": "Reasoning specialist", "phrase": "reasoning",
+      "description": "Short logic, spatial and theory-of-mind questions with one right answer.",
+      "icon": "lightbulb"},
+    "Coding": {"specialist": "Coding specialist", "phrase": "coding",
+      "description": "Fixing real bugs from merged pull requests. A fix that breaks anything else scores 0.",
+      "icon": "code"},
+    "Browser": {"specialist": "Browser specialist", "phrase": "browser tasks",
+      "description": "Multi-step jobs in real web apps, done by controlling a browser.",
+      "icon": "window"},
+    "Data Analysis": {"specialist": "Data specialist", "phrase": "data analysis",
+      "description": "Short questions about small, messy tables of data.",
+      "icon": "chart"},
+    "Research": {"specialist": "Research specialist", "phrase": "research",
+      "description": "Open research briefs, answered as a written report and graded against a rubric. LiveBench doesn't say whether a person or an AI model does the grading.",
+      "icon": "magnifier"},
+    "Design": {"specialist": "Design specialist", "phrase": "design tasks",
+      "description": "Producing slides, PDFs and Word documents to a brief.",
+      "icon": "pencil"}
   },
   "events": {
     "new_leader_margin": 1.0,
@@ -66,5 +80,26 @@
     {"id": "research", "label": "Research focus", "weights": {"Research": 3, "Reasoning": 2, "Data Analysis": 2}},
     {"id": "browser", "label": "Browser focus", "weights": {"Browser": 3, "Long Agentic": 1.5}},
     {"id": "budget", "label": "Under $1 per task", "weights": "livebench", "max_cost_per_task": 1.0}
-  ]
+  ],
+  "explain": {
+    "provider": "DeepSeek",
+    "base_url": "https://api.deepseek.com",
+    "model": "deepseek-v4-flash",
+    "api_key_env": "DEEPSEEK_API_KEY",
+    "timeout_seconds": 60,
+    "max_calls_per_run": 60,
+    "max_failed_attempts": 3,
+    "min_words": 40,
+    "max_words": 110,
+    "banned_words": [
+      "quest", "quests", "gold", "stat", "stats", "guild", "guilds", "class", "season", "level up", "XP", "hero", "boss",
+      "revolutionary", "groundbreaking", "game-changer", "game-changing", "cutting-edge", "state-of-the-art",
+      "best-in-class", "unmatched", "unrivalled", "unrivaled", "incredible", "amazing", "stunning", "powerhouse",
+      "beast", "crushes", "dominates", "blazing", "insane", "magic", "magical"
+    ],
+    "known_names": [
+      "OpenAI", "Google", "DeepMind", "Anthropic", "Meta", "Llama", "xAI", "Alibaba", "Moonshot", "Zhipu",
+      "Xiaomi", "Mistral", "NVIDIA", "Nvidia", "Microsoft", "Amazon", "Apple", "ChatGPT", "Copilot", "Bard"
+    ]
+  }
 }

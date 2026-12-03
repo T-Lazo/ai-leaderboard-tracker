@@ -1,0 +1,3979 @@
+[
+ {
+  "date": "20261025",
+  "view": {
+   "categories": [
+    {
+     "name": "Long Agentic",
+     "columns": [
+      "long_agentic"
+     ],
+     "weight": 2.0
+    },
+    {
+     "name": "Reasoning",
+     "columns": [
+      "reasoning"
+     ],
+     "weight": 1.0
+    },
+    {
+     "name": "Coding",
+     "columns": [
+      "coding"
+     ],
+     "weight": 1.5
+    },
+    {
+     "name": "Browser",
+     "columns": [
+      "browser"
+     ],
+     "weight": 1.0
+    },
+    {
+     "name": "Data Analysis",
+     "columns": [
+      "data_analysis"
+     ],
+     "weight": 1.0
+    },
+    {
+     "name": "Research",
+     "columns": [
+      "research"
+     ],
+     "weight": 1.0
+    },
+    {
+     "name": "Design",
+     "columns": [
+      "design"
+     ],
+     "weight": 1.5
+    }
+   ],
+   "models": [
+    {
+     "id": "claude-fable-5.1",
+     "scores": {
+      "Long Agentic": 77.9,
+      "Reasoning": 91.7,
+      "Coding": 97.7,
+      "Browser": 89.8,
+      "Data Analysis": 80.3,
+      "Research": 82.0,
+      "Design": 83.4
+     },
+     "cost_per_task": 6.346396114649682
+    },
+    {
+     "id": "gpt-6-astra",
+     "scores": {
+      "Long Agentic": 77.5,
+      "Reasoning": 92.7,
+      "Coding": 93.7,
+      "Browser": 91.3,
+      "Data Analysis": 83.0,
+      "Research": 85.2,
+      "Design": 82.0
+     },
+     "cost_per_task": 4.134454267515924
+    },
+    {
+     "id": "claude-opus-5.5",
+     "scores": {
+      "Long Agentic": 72.8,
+      "Reasoning": 92.2,
+      "Coding": 96.3,
+      "Browser": 88.4,
+      "Data Analysis": 80.3,
+      "Research": 85.0,
+      "Design": 86.9
+     },
+     "cost_per_task": 4.103949307855626
+    },
+    {
+     "id": "gpt-6.1-sol",
+     "scores": {
+      "Long Agentic": 68.7,
+      "Reasoning": 92.6,
+      "Coding": 96.0,
+      "Browser": 93.3,
+      "Data Analysis": 82.7,
+      "Research": 83.5,
+      "Design": 82.1
+     },
+     "cost_per_task": 0.6882372441613588
+    },
+    {
+     "id": "claude-sonnet-5.5",
+     "scores": {
+      "Long Agentic": 63.4,
+      "Reasoning": 91.6,
+      "Coding": 94.7,
+      "Browser": 89.3,
+      "Data Analysis": 59.5,
+      "Research": 83.6,
+      "Design": 85.0
+     },
+     "cost_per_task": 3.3139369171974513
+    },
+    {
+     "id": "gemini-4-argon",
+     "scores": {
+      "Long Agentic": 61.2,
+      "Reasoning": 95.1,
+      "Coding": 89.7,
+      "Browser": 82.8,
+      "Data Analysis": 85.2,
+      "Research": 83.1,
+      "Design": 73.7
+     },
+     "cost_per_task": 1.5196264288747348
+    },
+    {
+     "id": "gpt-6.1-terra",
+     "scores": {
+      "Long Agentic": 48.6,
+      "Reasoning": 88.7,
+      "Coding": 94.3,
+      "Browser": 93.1,
+      "Data Analysis": 82.3,
+      "Research": 73.9,
+      "Design": 82.3
+     },
+     "cost_per_task": 0.5176570700636942
+    },
+    {
+     "id": "muse-wonder-1.0",
+     "scores": {
+      "Long Agentic": 52.6,
+      "Reasoning": 90.6,
+      "Coding": 86.2,
+      "Browser": 60.0,
+      "Data Analysis": 81.6,
+      "Research": 88.0,
+      "Design": 75.1
+     },
+     "cost_per_task": 1.4941056900212313
+    },
+    {
+     "id": "deepseek-v4.1-flash-1017",
+     "scores": {
+      "Long Agentic": 35.7,
+      "Reasoning": 89.1,
+      "Coding": 96.0,
+      "Browser": 67.2,
+      "Data Analysis": 79.5,
+      "Research": 79.5,
+      "Design": 83.4
+     },
+     "cost_per_task": 0.13463129299363058
+    },
+    {
+     "id": "kimi-k3.1-pro",
+     "scores": {
+      "Long Agentic": 39.1,
+      "Reasoning": 91.1,
+      "Coding": 81.8,
+      "Browser": 75.9,
+      "Data Analysis": 79.1,
+      "Research": 77.9,
+      "Design": 77.8
+     },
+     "cost_per_task": 0.7444981231422505
+    },
+    {
+     "id": "grok-4.7",
+     "scores": {
+      "Long Agentic": 46.1,
+      "Reasoning": 82.7,
+      "Coding": 84.5,
+      "Browser": 49.3,
+      "Data Analysis": 76.9,
+      "Research": 86.4,
+      "Design": 78.0
+     },
+     "cost_per_task": 2.0429896390658175
+    },
+    {
+     "id": "claude-haiku-5.5",
+     "scores": {
+      "Long Agentic": 40.0,
+      "Reasoning": 82.4,
+      "Coding": 91.4,
+      "Browser": 69.5,
+      "Data Analysis": 53.1,
+      "Research": 81.9,
+      "Design": 83.1
+     },
+     "cost_per_task": 0.6323354161358811
+    },
+    {
+     "id": "mimo-v2.6-pro",
+     "scores": {
+      "Long Agentic": 35.2,
+      "Reasoning": 79.6,
+      "Coding": 81.5,
+      "Browser": 77.3,
+      "Data Analysis": 72.3,
+      "Research": 76.7,
+      "Design": 78.5
+     },
+     "cost_per_task": 0.1253494076433121
+    },
+    {
+     "id": "gpt-5.6-terra",
+     "scores": {
+      "Long Agentic": 33.1,
+      "Reasoning": 90.6,
+      "Coding": 86.2,
+      "Browser": 70.3,
+      "Data Analysis": 79.3,
+      "Research": 60.4,
+      "Design": 76.0
+     },
+     "cost_per_task": 1.2991014564755838
+    },
+    {
+     "id": "grok-4.6",
+     "scores": {
+      "Long Agentic": 28.0,
+      "Reasoning": 91.2,
+      "Coding": 89.1,
+      "Browser": 49.4,
+      "Data Analysis": 75.3,
+      "Research": 84.5,
+      "Design": 79.8
+     },
+     "cost_per_task": 0.9634929851380043
+    },
+    {
+     "id": "minimax-m3.1-flash",
+     "scores": {
+      "Long Agentic": 28.8,
+      "Reasoning": 82.9,
+      "Coding": 83.9,
+      "Browser": 80.6,
+      "Data Analysis": 71.4,
+      "Research": 72.7,
+      "Design": 74.0
+     },
+     "cost_per_task": 0.10256454989384288
+    },
+    {
+     "id": "gpt-6-luna",
+     "scores": {
+      "Long Agentic": 30.9,
+      "Reasoning": 81.8,
+      "Coding": 84.5,
+      "Browser": 70.3,
+      "Data Analysis": 73.4,
+      "Research": 43.5,
+      "Design": 82.5
+     },
+     "cost_per_task": 0.08005292781316349
+    },
+    {
+     "id": "kimi-k3",
+     "scores": {
+      "Long Agentic": 26.4,
+      "Reasoning": 90.7,
+      "Coding": 59.3,
+      "Browser": 75.2,
+      "Data Analysis": 78.7,
+      "Research": 79.0,
+      "Design": 77.2
+     },
+     "cost_per_task": 1.348956558386412
+    },
+    {
+     "id": "mistral-large-4-0",
+     "scores": {
+      "Long Agentic": 27.5,
+      "Reasoning": 85.2,
+      "Coding": 95.4,
+      "Browser": 17.4,
+      "Data Analysis": 76.6,
+      "Research": 79.7,
+      "Design": 76.3
+     },
+     "cost_per_task": 0.3089997261146497
+    },
+    {
+     "id": "muse-spark-1.3",
+     "scores": {
+      "Long Agentic": 25.5,
+      "Reasoning": 89.7,
+      "Coding": 90.2,
+      "Browser": 30.9,
+      "Data Analysis": 79.6,
+      "Research": 68.6,
+      "Design": 74.8
+     },
+     "cost_per_task": 0.8648064352441615
+    },
+    {
+     "id": "glm-5.3-flash",
+     "scores": {
+      "Long Agentic": 19.0,
+      "Reasoning": 77.6,
+      "Coding": 80.6,
+      "Browser": 59.8,
+      "Data Analysis": 76.4,
+      "Research": 70.1,
+      "Design": 77.2
+     },
+     "cost_per_task": 0.10132510828025477
+    },
+    {
+     "id": "qwen3.8-max",
+     "scores": {
+      "Long Agentic": 29.9,
+      "Reasoning": 88.2,
+      "Coding": 60.3,
+      "Browser": 49.4,
+      "Data Analysis": 78.4,
+      "Research": 69.9,
+      "Design": 78.6
+     },
+     "cost_per_task": 1.1572377027600849
+    },
+    {
+     "id": "gemini-3.8-flash",
+     "scores": {
+      "Long Agentic": 16.5,
+      "Reasoning": 89.3,
+      "Coding": 82.2,
+      "Browser": 45.1,
+      "Data Analysis": 54.0,
+      "Research": 79.1,
+      "Design": 72.7
+     },
+     "cost_per_task": 0.9840374585987263
+    },
+    {
+     "id": "step-5-preview",
+     "scores": {
+      "Long Agentic": 19.4,
+      "Reasoning": 83.8,
+      "Coding": 85.6,
+      "Browser": 24.8,
+      "Data Analysis": 63.5,
+      "Research": 72.8,
+      "Design": 76.9
+     },
+     "cost_per_task": 0.7295107791932058
+    },
+    {
+     "id": "qwen3.8-27b",
+     "scores": {
+      "Long Agentic": 20.6,
+      "Reasoning": 80.0,
+      "Coding": 86.8,
+      "Browser": 24.2,
+      "Data Analysis": 76.6,
+      "Research": 59.4,
+      "Design": 75.9
+     },
+     "cost_per_task": 0.4879338938428875
+    },
+    {
+     "id": "muse-spark-open",
+     "scores": {
+      "Long Agentic": 11.7,
+      "Reasoning": 73.7,
+      "Coding": 73.6,
+      "Browser": 26.2,
+      "Data Analysis": 60.2,
+      "Research": 80.3,
+      "Design": 60.3
+     },
+     "cost_per_task": 0.48297551804670913
+    },
+    {
+     "id": "smaug-nemotron-3.5-nvfp4",
+     "scores": {
+      "Long Agentic": 8.4,
+      "Reasoning": 75.1,
+      "Coding": 72.2,
+      "Browser": 25.6,
+      "Data Analysis": 65.1,
+      "Research": 67.8,
+      "Design": 62.7
+     },
+     "cost_per_task": 0.07405275371549894
+    },
+    {
+     "id": "nemotron-super-vl-3.5",
+     "scores": {
+      "Long Agentic": 11.7,
+      "Reasoning": 74.6,
+      "Coding": 71.3,
+      "Browser": 21.6,
+      "Data Analysis": 64.6,
+      "Research": 66.7,
+      "Design": 62.8
+     },
+     "cost_per_task": 0.14883194055201696
+    },
+    {
+     "id": "inkling",
+     "scores": {
+      "Long Agentic": 8.5,
+      "Reasoning": 78.3,
+      "Coding": 64.0,
+      "Browser": 12.0,
+      "Data Analysis": 72.8,
+      "Research": 59.9,
+      "Design": 58.3
+     },
+     "cost_per_task": 0.8439109044585987
+    },
+    {
+     "id": "nemotron-super-vl-3.5-nvfp4",
+     "scores": {
+      "Long Agentic": 7.3,
+      "Reasoning": 71.7,
+      "Coding": 61.3,
+      "Browser": 18.0,
+      "Data Analysis": 65.7,
+      "Research": 70.9,
+      "Design": 57.1
+     },
+     "cost_per_task": 0.0723795796178344
+    },
+    {
+     "id": "mistral-large-4",
+     "scores": {
+      "Long Agentic": 8.8,
+      "Reasoning": 83.9,
+      "Coding": 60.0,
+      "Browser": 0.6,
+      "Data Analysis": 76.5,
+      "Research": 28.1,
+      "Design": 65.6
+     },
+     "cost_per_task": 0.7112665753715499
+    },
+    {
+     "id": "gemma-4-31b",
+     "scores": {
+      "Long Agentic": 10.7,
+      "Reasoning": 68.3,
+      "Coding": 49.0,
+      "Browser": 0.0,
+      "Data Analysis": 53.3,
+      "Research": 44.4,
+      "Design": 58.4
+     },
+     "cost_per_task": 0.0675585668789809
+    }
+   ]
+  },
+  "expected": {
+   "official": [
+    {
+     "id": "claude-fable-5.1",
+     "overall": 85.69444444444444,
+     "rank": 1,
+     "tier": "S",
+     "tied": false
+    },
+    {
+     "id": "gpt-6-astra",
+     "overall": 85.63888888888889,
+     "rank": 2,
+     "tier": "S",
+     "tied": true
+    },
+    {
+     "id": "claude-opus-5.5",
+     "overall": 85.14444444444445,
+     "rank": 3,
+     "tier": "S",
+     "tied": true
+    },
+    {
+     "id": "gpt-6.1-sol",
+     "overall": 84.07222222222222,
+     "rank": 4,
+     "tier": "A",
+     "tied": false
+    },
+    {
+     "id": "claude-sonnet-5.5",
+     "overall": 80.03888888888889,
+     "rank": 5,
+     "tier": "A",
+     "tied": false
+    },
+    {
+     "id": "gemini-4-argon",
+     "overall": 79.30000000000001,
+     "rank": 6,
+     "tier": "B",
+     "tied": true
+    },
+    {
+     "id": "gpt-6.1-terra",
+     "overall": 77.7888888888889,
+     "rank": 7,
+     "tier": "B",
+     "tied": false
+    },
+    {
+     "id": "muse-wonder-1.0",
+     "overall": 74.15,
+     "rank": 8,
+     "tier": "B",
+     "tied": false
+    },
+    {
+     "id": "deepseek-v4.1-flash-1017",
+     "overall": 72.86666666666667,
+     "rank": 9,
+     "tier": "B",
+     "tied": false
+    },
+    {
+     "id": "kimi-k3.1-pro",
+     "overall": 71.28888888888888,
+     "rank": 10,
+     "tier": "B",
+     "tied": false
+    },
+    {
+     "id": "grok-4.7",
+     "overall": 70.13888888888889,
+     "rank": 11,
+     "tier": "B",
+     "tied": false
+    },
+    {
+     "id": "claude-haiku-5.5",
+     "overall": 69.85,
+     "rank": 12,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "mimo-v2.6-pro",
+     "overall": 68.47777777777777,
+     "rank": 13,
+     "tier": "C",
+     "tied": false
+    },
+    {
+     "id": "gpt-5.6-terra",
+     "overall": 67.78888888888889,
+     "rank": 14,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "grok-4.6",
+     "overall": 67.75,
+     "rank": 15,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "minimax-m3.1-flash",
+     "overall": 66.89444444444445,
+     "rank": 16,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "gpt-6-luna",
+     "overall": 64.5888888888889,
+     "rank": 17,
+     "tier": "C",
+     "tied": false
+    },
+    {
+     "id": "kimi-k3",
+     "overall": 64.57222222222222,
+     "rank": 18,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "mistral-large-4-0",
+     "overall": 63.49444444444444,
+     "rank": 19,
+     "tier": "C",
+     "tied": false
+    },
+    {
+     "id": "muse-spark-1.3",
+     "overall": 63.03333333333333,
+     "rank": 20,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "glm-5.3-flash",
+     "overall": 62.066666666666684,
+     "rank": 21,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "qwen3.8-max",
+     "overall": 61.5611111111111,
+     "rank": 22,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "gemini-3.8-flash",
+     "overall": 59.20555555555557,
+     "rank": 23,
+     "tier": "D",
+     "tied": false
+    },
+    {
+     "id": "step-5-preview",
+     "overall": 58.60555555555555,
+     "rank": 24,
+     "tier": "D",
+     "tied": true
+    },
+    {
+     "id": "qwen3.8-27b",
+     "overall": 58.383333333333326,
+     "rank": 25,
+     "tier": "D",
+     "tied": true
+    },
+    {
+     "id": "muse-spark-open",
+     "overall": 51.62777777777777,
+     "rank": 26,
+     "tier": "D",
+     "tied": false
+    },
+    {
+     "id": "smaug-nemotron-3.5-nvfp4",
+     "overall": 50.30555555555556,
+     "rank": 27,
+     "tier": "D",
+     "tied": false
+    },
+    {
+     "id": "nemotron-super-vl-3.5",
+     "overall": 50.227777777777774,
+     "rank": 28,
+     "tier": "D",
+     "tied": true
+    },
+    {
+     "id": "inkling",
+     "overall": 47.05,
+     "rank": 29,
+     "tier": "E",
+     "tied": false
+    },
+    {
+     "id": "nemotron-super-vl-3.5-nvfp4",
+     "overall": 46.5,
+     "rank": 30,
+     "tier": "E",
+     "tied": true
+    },
+    {
+     "id": "mistral-large-4",
+     "overall": 43.900000000000006,
+     "rank": 31,
+     "tier": "E",
+     "tied": false
+    },
+    {
+     "id": "gemma-4-31b",
+     "overall": 38.72222222222222,
+     "rank": 32,
+     "tier": "E",
+     "tied": false
+    }
+   ],
+   "equal": [
+    {
+     "id": "gpt-6-astra",
+     "overall": 86.48571428571428,
+     "rank": 1,
+     "tier": "S",
+     "tied": false
+    },
+    {
+     "id": "claude-fable-5.1",
+     "overall": 86.11428571428573,
+     "rank": 2,
+     "tier": "S",
+     "tied": true
+    },
+    {
+     "id": "claude-opus-5.5",
+     "overall": 85.98571428571428,
+     "rank": 3,
+     "tier": "S",
+     "tied": true
+    },
+    {
+     "id": "gpt-6.1-sol",
+     "overall": 85.55714285714285,
+     "rank": 4,
+     "tier": "S",
+     "tied": true
+    },
+    {
+     "id": "gemini-4-argon",
+     "overall": 81.54285714285716,
+     "rank": 5,
+     "tier": "A",
+     "tied": false
+    },
+    {
+     "id": "claude-sonnet-5.5",
+     "overall": 81.01428571428572,
+     "rank": 6,
+     "tier": "A",
+     "tied": true
+    },
+    {
+     "id": "gpt-6.1-terra",
+     "overall": 80.45714285714287,
+     "rank": 7,
+     "tier": "A",
+     "tied": true
+    },
+    {
+     "id": "muse-wonder-1.0",
+     "overall": 76.3,
+     "rank": 8,
+     "tier": "B",
+     "tied": false
+    },
+    {
+     "id": "deepseek-v4.1-flash-1017",
+     "overall": 75.77142857142857,
+     "rank": 9,
+     "tier": "B",
+     "tied": true
+    },
+    {
+     "id": "kimi-k3.1-pro",
+     "overall": 74.67142857142856,
+     "rank": 10,
+     "tier": "B",
+     "tied": false
+    },
+    {
+     "id": "grok-4.7",
+     "overall": 71.98571428571428,
+     "rank": 11,
+     "tier": "B",
+     "tied": false
+    },
+    {
+     "id": "claude-haiku-5.5",
+     "overall": 71.62857142857145,
+     "rank": 12,
+     "tier": "B",
+     "tied": true
+    },
+    {
+     "id": "mimo-v2.6-pro",
+     "overall": 71.58571428571429,
+     "rank": 13,
+     "tier": "B",
+     "tied": true
+    },
+    {
+     "id": "grok-4.6",
+     "overall": 71.04285714285714,
+     "rank": 14,
+     "tier": "B",
+     "tied": true
+    },
+    {
+     "id": "gpt-5.6-terra",
+     "overall": 70.84285714285714,
+     "rank": 15,
+     "tier": "B",
+     "tied": true
+    },
+    {
+     "id": "minimax-m3.1-flash",
+     "overall": 70.61428571428571,
+     "rank": 16,
+     "tier": "B",
+     "tied": true
+    },
+    {
+     "id": "kimi-k3",
+     "overall": 69.49999999999999,
+     "rank": 17,
+     "tier": "C",
+     "tied": false
+    },
+    {
+     "id": "gpt-6-luna",
+     "overall": 66.7,
+     "rank": 18,
+     "tier": "C",
+     "tied": false
+    },
+    {
+     "id": "glm-5.3-flash",
+     "overall": 65.81428571428572,
+     "rank": 19,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "muse-spark-1.3",
+     "overall": 65.61428571428571,
+     "rank": 20,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "mistral-large-4-0",
+     "overall": 65.44285714285715,
+     "rank": 21,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "qwen3.8-max",
+     "overall": 64.95714285714287,
+     "rank": 22,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "gemini-3.8-flash",
+     "overall": 62.7,
+     "rank": 23,
+     "tier": "C",
+     "tied": false
+    },
+    {
+     "id": "step-5-preview",
+     "overall": 60.97142857142858,
+     "rank": 24,
+     "tier": "C",
+     "tied": false
+    },
+    {
+     "id": "qwen3.8-27b",
+     "overall": 60.499999999999986,
+     "rank": 25,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "muse-spark-open",
+     "overall": 55.142857142857146,
+     "rank": 26,
+     "tier": "D",
+     "tied": false
+    },
+    {
+     "id": "smaug-nemotron-3.5-nvfp4",
+     "overall": 53.84285714285714,
+     "rank": 27,
+     "tier": "D",
+     "tied": false
+    },
+    {
+     "id": "nemotron-super-vl-3.5",
+     "overall": 53.32857142857143,
+     "rank": 28,
+     "tier": "D",
+     "tied": true
+    },
+    {
+     "id": "inkling",
+     "overall": 50.542857142857144,
+     "rank": 29,
+     "tier": "D",
+     "tied": false
+    },
+    {
+     "id": "nemotron-super-vl-3.5-nvfp4",
+     "overall": 50.285714285714285,
+     "rank": 30,
+     "tier": "D",
+     "tied": true
+    },
+    {
+     "id": "mistral-large-4",
+     "overall": 46.214285714285715,
+     "rank": 31,
+     "tier": "E",
+     "tied": false
+    },
+    {
+     "id": "gemma-4-31b",
+     "overall": 40.58571428571429,
+     "rank": 32,
+     "tier": "E",
+     "tied": false
+    }
+   ],
+   "coding": [
+    {
+     "id": "claude-fable-5.1",
+     "overall": 87.60999999999999,
+     "rank": 1,
+     "tier": "S",
+     "tied": false
+    },
+    {
+     "id": "gpt-6-astra",
+     "overall": 87.03,
+     "rank": 2,
+     "tier": "S",
+     "tied": true
+    },
+    {
+     "id": "claude-opus-5.5",
+     "overall": 86.72999999999999,
+     "rank": 3,
+     "tier": "S",
+     "tied": true
+    },
+    {
+     "id": "gpt-6.1-sol",
+     "overall": 85.96000000000001,
+     "rank": 4,
+     "tier": "S",
+     "tied": true
+    },
+    {
+     "id": "claude-sonnet-5.5",
+     "overall": 81.99,
+     "rank": 5,
+     "tier": "A",
+     "tied": false
+    },
+    {
+     "id": "gemini-4-argon",
+     "overall": 81.14000000000001,
+     "rank": 6,
+     "tier": "A",
+     "tied": true
+    },
+    {
+     "id": "gpt-6.1-terra",
+     "overall": 80.03999999999999,
+     "rank": 7,
+     "tier": "A",
+     "tied": false
+    },
+    {
+     "id": "muse-wonder-1.0",
+     "overall": 75.91000000000001,
+     "rank": 8,
+     "tier": "B",
+     "tied": false
+    },
+    {
+     "id": "deepseek-v4.1-flash-1017",
+     "overall": 75.81,
+     "rank": 9,
+     "tier": "B",
+     "tied": true
+    },
+    {
+     "id": "kimi-k3.1-pro",
+     "overall": 72.53999999999999,
+     "rank": 10,
+     "tier": "B",
+     "tied": false
+    },
+    {
+     "id": "claude-haiku-5.5",
+     "overall": 72.42,
+     "rank": 11,
+     "tier": "B",
+     "tied": true
+    },
+    {
+     "id": "grok-4.7",
+     "overall": 71.9,
+     "rank": 12,
+     "tier": "B",
+     "tied": true
+    },
+    {
+     "id": "grok-4.6",
+     "overall": 70.35,
+     "rank": 13,
+     "tier": "B",
+     "tied": false
+    },
+    {
+     "id": "gpt-5.6-terra",
+     "overall": 70.14,
+     "rank": 14,
+     "tier": "B",
+     "tied": true
+    },
+    {
+     "id": "mimo-v2.6-pro",
+     "overall": 69.93,
+     "rank": 15,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "minimax-m3.1-flash",
+     "overall": 69.09,
+     "rank": 16,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "mistral-large-4-0",
+     "overall": 67.64,
+     "rank": 17,
+     "tier": "C",
+     "tied": false
+    },
+    {
+     "id": "gpt-6-luna",
+     "overall": 66.68,
+     "rank": 18,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "muse-spark-1.3",
+     "overall": 66.52,
+     "rank": 19,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "glm-5.3-flash",
+     "overall": 64.09,
+     "rank": 20,
+     "tier": "C",
+     "tied": false
+    },
+    {
+     "id": "kimi-k3",
+     "overall": 63.15,
+     "rank": 21,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "gemini-3.8-flash",
+     "overall": 61.980000000000004,
+     "rank": 22,
+     "tier": "C",
+     "tied": false
+    },
+    {
+     "id": "qwen3.8-27b",
+     "overall": 61.769999999999996,
+     "rank": 23,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "step-5-preview",
+     "overall": 61.739999999999995,
+     "rank": 24,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "qwen3.8-max",
+     "overall": 60.519999999999996,
+     "rank": 25,
+     "tier": "C",
+     "tied": false
+    },
+    {
+     "id": "muse-spark-open",
+     "overall": 54.489999999999995,
+     "rank": 26,
+     "tier": "D",
+     "tied": false
+    },
+    {
+     "id": "smaug-nemotron-3.5-nvfp4",
+     "overall": 52.970000000000006,
+     "rank": 27,
+     "tier": "D",
+     "tied": false
+    },
+    {
+     "id": "nemotron-super-vl-3.5",
+     "overall": 52.760000000000005,
+     "rank": 28,
+     "tier": "D",
+     "tied": true
+    },
+    {
+     "id": "inkling",
+     "overall": 49.03,
+     "rank": 29,
+     "tier": "E",
+     "tied": false
+    },
+    {
+     "id": "nemotron-super-vl-3.5-nvfp4",
+     "overall": 48.19,
+     "rank": 30,
+     "tier": "E",
+     "tied": true
+    },
+    {
+     "id": "mistral-large-4",
+     "overall": 45.230000000000004,
+     "rank": 31,
+     "tier": "E",
+     "tied": false
+    },
+    {
+     "id": "gemma-4-31b",
+     "overall": 39.279999999999994,
+     "rank": 32,
+     "tier": "E",
+     "tied": false
+    }
+   ],
+   "research": [
+    {
+     "id": "gpt-6-astra",
+     "overall": 86.5,
+     "rank": 1,
+     "tier": "S",
+     "tied": false
+    },
+    {
+     "id": "claude-opus-5.5",
+     "overall": 85.85454545454546,
+     "rank": 2,
+     "tier": "S",
+     "tied": true
+    },
+    {
+     "id": "gpt-6.1-sol",
+     "overall": 85.56363636363636,
+     "rank": 3,
+     "tier": "S",
+     "tied": true
+    },
+    {
+     "id": "claude-fable-5.1",
+     "overall": 85.34545454545454,
+     "rank": 4,
+     "tier": "S",
+     "tied": true
+    },
+    {
+     "id": "gemini-4-argon",
+     "overall": 83.39090909090909,
+     "rank": 5,
+     "tier": "A",
+     "tied": false
+    },
+    {
+     "id": "claude-sonnet-5.5",
+     "overall": 80.49090909090908,
+     "rank": 6,
+     "tier": "A",
+     "tied": false
+    },
+    {
+     "id": "muse-wonder-1.0",
+     "overall": 80.20909090909092,
+     "rank": 7,
+     "tier": "A",
+     "tied": true
+    },
+    {
+     "id": "gpt-6.1-terra",
+     "overall": 80.18181818181819,
+     "rank": 8,
+     "tier": "A",
+     "tied": true
+    },
+    {
+     "id": "deepseek-v4.1-flash-1017",
+     "overall": 77.99999999999999,
+     "rank": 9,
+     "tier": "B",
+     "tied": false
+    },
+    {
+     "id": "kimi-k3.1-pro",
+     "overall": 77.15454545454546,
+     "rank": 10,
+     "tier": "B",
+     "tied": true
+    },
+    {
+     "id": "grok-4.7",
+     "overall": 76.02727272727273,
+     "rank": 11,
+     "tier": "B",
+     "tied": false
+    },
+    {
+     "id": "grok-4.6",
+     "overall": 75.7090909090909,
+     "rank": 12,
+     "tier": "B",
+     "tied": true
+    },
+    {
+     "id": "kimi-k3",
+     "overall": 73.9909090909091,
+     "rank": 13,
+     "tier": "B",
+     "tied": false
+    },
+    {
+     "id": "mimo-v2.6-pro",
+     "overall": 73.30909090909091,
+     "rank": 14,
+     "tier": "B",
+     "tied": true
+    },
+    {
+     "id": "claude-haiku-5.5",
+     "overall": 72.7909090909091,
+     "rank": 15,
+     "tier": "B",
+     "tied": true
+    },
+    {
+     "id": "minimax-m3.1-flash",
+     "overall": 72.18181818181819,
+     "rank": 16,
+     "tier": "B",
+     "tied": true
+    },
+    {
+     "id": "gpt-5.6-terra",
+     "overall": 71.5090909090909,
+     "rank": 17,
+     "tier": "B",
+     "tied": true
+    },
+    {
+     "id": "mistral-large-4-0",
+     "overall": 70.84545454545454,
+     "rank": 18,
+     "tier": "B",
+     "tied": true
+    },
+    {
+     "id": "muse-spark-1.3",
+     "overall": 69.61818181818181,
+     "rank": 19,
+     "tier": "C",
+     "tied": false
+    },
+    {
+     "id": "qwen3.8-max",
+     "overall": 69.19090909090909,
+     "rank": 20,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "glm-5.3-flash",
+     "overall": 68.62727272727273,
+     "rank": 21,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "gemini-3.8-flash",
+     "overall": 67.30909090909091,
+     "rank": 22,
+     "tier": "C",
+     "tied": false
+    },
+    {
+     "id": "step-5-preview",
+     "overall": 65.42727272727272,
+     "rank": 23,
+     "tier": "C",
+     "tied": false
+    },
+    {
+     "id": "gpt-6-luna",
+     "overall": 64.46363636363637,
+     "rank": 24,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "qwen3.8-27b",
+     "overall": 63.53636363636363,
+     "rank": 25,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "muse-spark-open",
+     "overall": 61.86363636363635,
+     "rank": 26,
+     "tier": "C",
+     "tied": false
+    },
+    {
+     "id": "smaug-nemotron-3.5-nvfp4",
+     "overall": 59.33636363636364,
+     "rank": 27,
+     "tier": "D",
+     "tied": false
+    },
+    {
+     "id": "nemotron-super-vl-3.5",
+     "overall": 58.71818181818182,
+     "rank": 28,
+     "tier": "D",
+     "tied": true
+    },
+    {
+     "id": "nemotron-super-vl-3.5-nvfp4",
+     "overall": 57.38181818181818,
+     "rank": 29,
+     "tier": "D",
+     "tied": false
+    },
+    {
+     "id": "inkling",
+     "overall": 56.79090909090908,
+     "rank": 30,
+     "tier": "D",
+     "tied": true
+    },
+    {
+     "id": "mistral-large-4",
+     "overall": 49.1,
+     "rank": 31,
+     "tier": "E",
+     "tied": false
+    },
+    {
+     "id": "gemma-4-31b",
+     "overall": 44.954545454545446,
+     "rank": 32,
+     "tier": "E",
+     "tied": false
+    }
+   ],
+   "browser": [
+    {
+     "id": "gpt-6-astra",
+     "overall": 87.02631578947368,
+     "rank": 1,
+     "tier": "S",
+     "tied": false
+    },
+    {
+     "id": "claude-fable-5.1",
+     "overall": 86.45789473684209,
+     "rank": 2,
+     "tier": "S",
+     "tied": true
+    },
+    {
+     "id": "gpt-6.1-sol",
+     "overall": 86.3,
+     "rank": 3,
+     "tier": "S",
+     "tied": true
+    },
+    {
+     "id": "claude-opus-5.5",
+     "overall": 85.8,
+     "rank": 4,
+     "tier": "S",
+     "tied": true
+    },
+    {
+     "id": "claude-sonnet-5.5",
+     "overall": 81.83157894736841,
+     "rank": 5,
+     "tier": "A",
+     "tied": false
+    },
+    {
+     "id": "gpt-6.1-terra",
+     "overall": 81.44210526315788,
+     "rank": 6,
+     "tier": "A",
+     "tied": true
+    },
+    {
+     "id": "gemini-4-argon",
+     "overall": 80.73684210526316,
+     "rank": 7,
+     "tier": "A",
+     "tied": true
+    },
+    {
+     "id": "kimi-k3.1-pro",
+     "overall": 73.0578947368421,
+     "rank": 8,
+     "tier": "B",
+     "tied": false
+    },
+    {
+     "id": "deepseek-v4.1-flash-1017",
+     "overall": 71.8578947368421,
+     "rank": 9,
+     "tier": "B",
+     "tied": false
+    },
+    {
+     "id": "muse-wonder-1.0",
+     "overall": 71.62105263157895,
+     "rank": 10,
+     "tier": "B",
+     "tied": true
+    },
+    {
+     "id": "mimo-v2.6-pro",
+     "overall": 70.8736842105263,
+     "rank": 11,
+     "tier": "B",
+     "tied": true
+    },
+    {
+     "id": "minimax-m3.1-flash",
+     "overall": 70.51578947368421,
+     "rank": 12,
+     "tier": "B",
+     "tied": true
+    },
+    {
+     "id": "claude-haiku-5.5",
+     "overall": 69.51578947368422,
+     "rank": 13,
+     "tier": "C",
+     "tied": false
+    },
+    {
+     "id": "gpt-5.6-terra",
+     "overall": 68.7421052631579,
+     "rank": 14,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "kimi-k3",
+     "overall": 68.43157894736844,
+     "rank": 15,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "grok-4.7",
+     "overall": 65.84736842105262,
+     "rank": 16,
+     "tier": "C",
+     "tied": false
+    },
+    {
+     "id": "gpt-6-luna",
+     "overall": 65.57368421052631,
+     "rank": 17,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "grok-4.6",
+     "overall": 64.22105263157894,
+     "rank": 18,
+     "tier": "C",
+     "tied": false
+    },
+    {
+     "id": "glm-5.3-flash",
+     "overall": 62.08421052631579,
+     "rank": 19,
+     "tier": "C",
+     "tied": false
+    },
+    {
+     "id": "qwen3.8-max",
+     "overall": 59.836842105263166,
+     "rank": 20,
+     "tier": "D",
+     "tied": false
+    },
+    {
+     "id": "gemini-3.8-flash",
+     "overall": 56.56315789473685,
+     "rank": 21,
+     "tier": "D",
+     "tied": false
+    },
+    {
+     "id": "muse-spark-1.3",
+     "overall": 56.194736842105264,
+     "rank": 22,
+     "tier": "D",
+     "tied": true
+    },
+    {
+     "id": "mistral-large-4-0",
+     "overall": 53.33157894736842,
+     "rank": 23,
+     "tier": "D",
+     "tied": false
+    },
+    {
+     "id": "step-5-preview",
+     "overall": 51.16842105263158,
+     "rank": 24,
+     "tier": "D",
+     "tied": false
+    },
+    {
+     "id": "qwen3.8-27b",
+     "overall": 50.7578947368421,
+     "rank": 25,
+     "tier": "D",
+     "tied": true
+    },
+    {
+     "id": "muse-spark-open",
+     "overall": 46.76315789473684,
+     "rank": 26,
+     "tier": "E",
+     "tied": false
+    },
+    {
+     "id": "smaug-nemotron-3.5-nvfp4",
+     "overall": 45.50526315789473,
+     "rank": 27,
+     "tier": "E",
+     "tied": false
+    },
+    {
+     "id": "nemotron-super-vl-3.5",
+     "overall": 44.45789473684211,
+     "rank": 28,
+     "tier": "E",
+     "tied": false
+    },
+    {
+     "id": "nemotron-super-vl-3.5-nvfp4",
+     "overall": 41.22631578947368,
+     "rank": 29,
+     "tier": "E",
+     "tied": false
+    },
+    {
+     "id": "inkling",
+     "overall": 40.21578947368421,
+     "rank": 30,
+     "tier": "E",
+     "tied": false
+    },
+    {
+     "id": "mistral-large-4",
+     "overall": 34.642105263157895,
+     "rank": 31,
+     "tier": "E",
+     "tied": false
+    },
+    {
+     "id": "gemma-4-31b",
+     "overall": 30.468421052631577,
+     "rank": 32,
+     "tier": "E",
+     "tied": false
+    }
+   ],
+   "budget": [
+    {
+     "id": "gpt-6.1-sol",
+     "overall": 84.07222222222222,
+     "rank": 1,
+     "tier": "A",
+     "tied": false
+    },
+    {
+     "id": "gpt-6.1-terra",
+     "overall": 77.7888888888889,
+     "rank": 2,
+     "tier": "B",
+     "tied": false
+    },
+    {
+     "id": "deepseek-v4.1-flash-1017",
+     "overall": 72.86666666666667,
+     "rank": 3,
+     "tier": "B",
+     "tied": false
+    },
+    {
+     "id": "kimi-k3.1-pro",
+     "overall": 71.28888888888888,
+     "rank": 4,
+     "tier": "B",
+     "tied": false
+    },
+    {
+     "id": "claude-haiku-5.5",
+     "overall": 69.85,
+     "rank": 5,
+     "tier": "C",
+     "tied": false
+    },
+    {
+     "id": "mimo-v2.6-pro",
+     "overall": 68.47777777777777,
+     "rank": 6,
+     "tier": "C",
+     "tied": false
+    },
+    {
+     "id": "grok-4.6",
+     "overall": 67.75,
+     "rank": 7,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "minimax-m3.1-flash",
+     "overall": 66.89444444444445,
+     "rank": 8,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "gpt-6-luna",
+     "overall": 64.5888888888889,
+     "rank": 9,
+     "tier": "C",
+     "tied": false
+    },
+    {
+     "id": "mistral-large-4-0",
+     "overall": 63.49444444444444,
+     "rank": 10,
+     "tier": "C",
+     "tied": false
+    },
+    {
+     "id": "muse-spark-1.3",
+     "overall": 63.03333333333333,
+     "rank": 11,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "glm-5.3-flash",
+     "overall": 62.066666666666684,
+     "rank": 12,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "gemini-3.8-flash",
+     "overall": 59.20555555555557,
+     "rank": 13,
+     "tier": "D",
+     "tied": false
+    },
+    {
+     "id": "step-5-preview",
+     "overall": 58.60555555555555,
+     "rank": 14,
+     "tier": "D",
+     "tied": true
+    },
+    {
+     "id": "qwen3.8-27b",
+     "overall": 58.383333333333326,
+     "rank": 15,
+     "tier": "D",
+     "tied": true
+    },
+    {
+     "id": "muse-spark-open",
+     "overall": 51.62777777777777,
+     "rank": 16,
+     "tier": "D",
+     "tied": false
+    },
+    {
+     "id": "smaug-nemotron-3.5-nvfp4",
+     "overall": 50.30555555555556,
+     "rank": 17,
+     "tier": "D",
+     "tied": false
+    },
+    {
+     "id": "nemotron-super-vl-3.5",
+     "overall": 50.227777777777774,
+     "rank": 18,
+     "tier": "D",
+     "tied": true
+    },
+    {
+     "id": "inkling",
+     "overall": 47.05,
+     "rank": 19,
+     "tier": "E",
+     "tied": false
+    },
+    {
+     "id": "nemotron-super-vl-3.5-nvfp4",
+     "overall": 46.5,
+     "rank": 20,
+     "tier": "E",
+     "tied": true
+    },
+    {
+     "id": "mistral-large-4",
+     "overall": 43.900000000000006,
+     "rank": 21,
+     "tier": "E",
+     "tied": false
+    },
+    {
+     "id": "gemma-4-31b",
+     "overall": 38.72222222222222,
+     "rank": 22,
+     "tier": "E",
+     "tied": false
+    }
+   ]
+  }
+ },
+ {
+  "date": "20261106",
+  "view": {
+   "categories": [
+    {
+     "name": "Long Agentic",
+     "columns": [
+      "long_agentic"
+     ],
+     "weight": 2.0
+    },
+    {
+     "name": "Reasoning",
+     "columns": [
+      "reasoning"
+     ],
+     "weight": 1.0
+    },
+    {
+     "name": "Coding",
+     "columns": [
+      "coding"
+     ],
+     "weight": 1.5
+    },
+    {
+     "name": "Browser",
+     "columns": [
+      "browser"
+     ],
+     "weight": 1.0
+    },
+    {
+     "name": "Data Analysis",
+     "columns": [
+      "data_analysis"
+     ],
+     "weight": 1.0
+    },
+    {
+     "name": "Research",
+     "columns": [
+      "research"
+     ],
+     "weight": 1.0
+    },
+    {
+     "name": "Design",
+     "columns": [
+      "design"
+     ],
+     "weight": 1.5
+    }
+   ],
+   "models": [
+    {
+     "id": "gemini-4-neon",
+     "scores": {
+      "Long Agentic": 82.6,
+      "Reasoning": 89.6,
+      "Coding": 89.7,
+      "Browser": 95.6,
+      "Data Analysis": 85.3,
+      "Research": 94.5,
+      "Design": 81.5
+     },
+     "cost_per_task": 2.3205010858369097
+    },
+    {
+     "id": "claude-fable-5.2",
+     "scores": {
+      "Long Agentic": 82.9,
+      "Reasoning": 88.8,
+      "Coding": 79.2,
+      "Browser": 86.9,
+      "Data Analysis": 81.5,
+      "Research": 94.5,
+      "Design": 85.1
+     },
+     "cost_per_task": 8.36072563948498
+    },
+    {
+     "id": "gpt-6.2-astra",
+     "scores": {
+      "Long Agentic": 70.8,
+      "Reasoning": 91.6,
+      "Coding": 91.9,
+      "Browser": 93.0,
+      "Data Analysis": 84.1,
+      "Research": 91.5,
+      "Design": 82.8
+     },
+     "cost_per_task": 1.647216053648069
+    },
+    {
+     "id": "gpt-6-astra",
+     "scores": {
+      "Long Agentic": 74.7,
+      "Reasoning": 92.7,
+      "Coding": 87.5,
+      "Browser": 91.3,
+      "Data Analysis": 83.0,
+      "Research": 90.6,
+      "Design": 80.0
+     },
+     "cost_per_task": 4.490728240343348
+    },
+    {
+     "id": "claude-fable-5.1",
+     "scores": {
+      "Long Agentic": 74.2,
+      "Reasoning": 91.7,
+      "Coding": 89.7,
+      "Browser": 89.8,
+      "Data Analysis": 80.3,
+      "Research": 88.5,
+      "Design": 81.6
+     },
+     "cost_per_task": 7.022115386266094
+    },
+    {
+     "id": "claude-opus-5.5",
+     "scores": {
+      "Long Agentic": 72.8,
+      "Reasoning": 92.2,
+      "Coding": 87.1,
+      "Browser": 88.4,
+      "Data Analysis": 80.3,
+      "Research": 88.9,
+      "Design": 83.3
+     },
+     "cost_per_task": 5.609898334763948
+    },
+    {
+     "id": "gemini-4-carbon",
+     "scores": {
+      "Long Agentic": 71.8,
+      "Reasoning": 90.6,
+      "Coding": 91.0,
+      "Browser": 80.0,
+      "Data Analysis": 86.5,
+      "Research": 92.5,
+      "Design": 80.2
+     },
+     "cost_per_task": 1.6902445922746783
+    },
+    {
+     "id": "gpt-6.1-sol",
+     "scores": {
+      "Long Agentic": 64.7,
+      "Reasoning": 92.6,
+      "Coding": 82.1,
+      "Browser": 93.3,
+      "Data Analysis": 82.7,
+      "Research": 90.0,
+      "Design": 79.6
+     },
+     "cost_per_task": 0.6693998755364806
+    },
+    {
+     "id": "gpt-6.2-sol",
+     "scores": {
+      "Long Agentic": 63.6,
+      "Reasoning": 90.6,
+      "Coding": 83.7,
+      "Browser": 88.2,
+      "Data Analysis": 81.1,
+      "Research": 90.1,
+      "Design": 80.0
+     },
+     "cost_per_task": 0.4200850643776824
+    },
+    {
+     "id": "gpt-6.1-terra",
+     "scores": {
+      "Long Agentic": 55.3,
+      "Reasoning": 88.7,
+      "Coding": 89.2,
+      "Browser": 93.1,
+      "Data Analysis": 82.3,
+      "Research": 79.1,
+      "Design": 79.7
+     },
+     "cost_per_task": 0.5300598283261803
+    },
+    {
+     "id": "gemini-4-argon",
+     "scores": {
+      "Long Agentic": 58.5,
+      "Reasoning": 95.1,
+      "Coding": 85.7,
+      "Browser": 82.8,
+      "Data Analysis": 85.2,
+      "Research": 86.8,
+      "Design": 69.2
+     },
+     "cost_per_task": 1.4151247811158798
+    },
+    {
+     "id": "gemini-4-hydrogen",
+     "scores": {
+      "Long Agentic": 61.8,
+      "Reasoning": 88.6,
+      "Coding": 78.5,
+      "Browser": 77.1,
+      "Data Analysis": 83.2,
+      "Research": 86.8,
+      "Design": 77.3
+     },
+     "cost_per_task": 1.4811830987124466
+    },
+    {
+     "id": "claude-sonnet-5.5",
+     "scores": {
+      "Long Agentic": 62.5,
+      "Reasoning": 91.6,
+      "Coding": 77.2,
+      "Browser": 89.3,
+      "Data Analysis": 59.5,
+      "Research": 88.0,
+      "Design": 81.3
+     },
+     "cost_per_task": 4.467600832618026
+    },
+    {
+     "id": "qwen4-max",
+     "scores": {
+      "Long Agentic": 46.6,
+      "Reasoning": 92.2,
+      "Coding": 69.8,
+      "Browser": 80.7,
+      "Data Analysis": 83.4,
+      "Research": 84.7,
+      "Design": 79.1
+     },
+     "cost_per_task": 0.5071170965665235
+    },
+    {
+     "id": "muse-wonder-1.0",
+     "scores": {
+      "Long Agentic": 46.2,
+      "Reasoning": 90.6,
+      "Coding": 74.9,
+      "Browser": 60.0,
+      "Data Analysis": 81.6,
+      "Research": 93.0,
+      "Design": 70.9
+     },
+     "cost_per_task": 1.737162618025751
+    },
+    {
+     "id": "deepseek-v4.1-flash-1017",
+     "scores": {
+      "Long Agentic": 38.8,
+      "Reasoning": 89.1,
+      "Coding": 80.4,
+      "Browser": 67.2,
+      "Data Analysis": 79.5,
+      "Research": 78.6,
+      "Design": 79.8
+     },
+     "cost_per_task": 0.1368818433476395
+    },
+    {
+     "id": "claude-haiku-5.5",
+     "scores": {
+      "Long Agentic": 47.9,
+      "Reasoning": 82.4,
+      "Coding": 77.6,
+      "Browser": 69.5,
+      "Data Analysis": 53.1,
+      "Research": 84.3,
+      "Design": 79.3
+     },
+     "cost_per_task": 0.8715548948497853
+    },
+    {
+     "id": "kimi-k3.1-pro",
+     "scores": {
+      "Long Agentic": 38.7,
+      "Reasoning": 91.1,
+      "Coding": 67.8,
+      "Browser": 75.9,
+      "Data Analysis": 79.1,
+      "Research": 82.1,
+      "Design": 73.7
+     },
+     "cost_per_task": 0.7370154849785407
+    },
+    {
+     "id": "muse-spark-1.3",
+     "scores": {
+      "Long Agentic": 47.9,
+      "Reasoning": 89.7,
+      "Coding": 84.4,
+      "Browser": 30.9,
+      "Data Analysis": 79.6,
+      "Research": 82.5,
+      "Design": 74.8
+     },
+     "cost_per_task": 0.9710513540772533
+    },
+    {
+     "id": "grok-4.7",
+     "scores": {
+      "Long Agentic": 45.3,
+      "Reasoning": 82.7,
+      "Coding": 73.1,
+      "Browser": 49.3,
+      "Data Analysis": 76.9,
+      "Research": 89.5,
+      "Design": 75.0
+     },
+     "cost_per_task": 2.8349682832618024
+    },
+    {
+     "id": "gpt-5.6-terra",
+     "scores": {
+      "Long Agentic": 25.9,
+      "Reasoning": 90.6,
+      "Coding": 84.2,
+      "Browser": 70.3,
+      "Data Analysis": 79.3,
+      "Research": 79.7,
+      "Design": 70.9
+     },
+     "cost_per_task": 1.4021145622317597
+    },
+    {
+     "id": "mimo-v2.6-pro",
+     "scores": {
+      "Long Agentic": 36.4,
+      "Reasoning": 79.6,
+      "Coding": 64.5,
+      "Browser": 77.3,
+      "Data Analysis": 72.3,
+      "Research": 84.8,
+      "Design": 74.3
+     },
+     "cost_per_task": 0.11596453004291846
+    },
+    {
+     "id": "kimi-k3",
+     "scores": {
+      "Long Agentic": 36.0,
+      "Reasoning": 90.7,
+      "Coding": 53.1,
+      "Browser": 75.2,
+      "Data Analysis": 78.7,
+      "Research": 79.8,
+      "Design": 72.5
+     },
+     "cost_per_task": 1.4098545901287554
+    },
+    {
+     "id": "minimax-m3.1-flash",
+     "scores": {
+      "Long Agentic": 25.7,
+      "Reasoning": 82.9,
+      "Coding": 68.8,
+      "Browser": 80.6,
+      "Data Analysis": 71.4,
+      "Research": 76.7,
+      "Design": 71.2
+     },
+     "cost_per_task": 0.1100023669527897
+    },
+    {
+     "id": "grok-4.6",
+     "scores": {
+      "Long Agentic": 18.7,
+      "Reasoning": 91.2,
+      "Coding": 76.7,
+      "Browser": 49.4,
+      "Data Analysis": 75.3,
+      "Research": 88.8,
+      "Design": 76.3
+     },
+     "cost_per_task": 1.2209293905579401
+    },
+    {
+     "id": "inkling-2-small",
+     "scores": {
+      "Long Agentic": 28.8,
+      "Reasoning": 87.1,
+      "Coding": 78.9,
+      "Browser": 37.1,
+      "Data Analysis": 78.2,
+      "Research": 88.5,
+      "Design": 65.7
+     },
+     "cost_per_task": 0.18506069957081542
+    },
+    {
+     "id": "qwen3.8-max",
+     "scores": {
+      "Long Agentic": 26.6,
+      "Reasoning": 88.2,
+      "Coding": 60.9,
+      "Browser": 49.4,
+      "Data Analysis": 78.4,
+      "Research": 72.8,
+      "Design": 76.6
+     },
+     "cost_per_task": 1.2276001244635193
+    },
+    {
+     "id": "glm-5.3-flash",
+     "scores": {
+      "Long Agentic": 20.7,
+      "Reasoning": 77.6,
+      "Coding": 70.9,
+      "Browser": 59.8,
+      "Data Analysis": 76.4,
+      "Research": 73.9,
+      "Design": 73.7
+     },
+     "cost_per_task": 0.10594082832618025
+    },
+    {
+     "id": "gpt-6-luna",
+     "scores": {
+      "Long Agentic": 24.7,
+      "Reasoning": 81.8,
+      "Coding": 70.8,
+      "Browser": 70.3,
+      "Data Analysis": 73.4,
+      "Research": 48.5,
+      "Design": 76.1
+     },
+     "cost_per_task": 0.07949040557939914
+    },
+    {
+     "id": "mistral-large-4-0",
+     "scores": {
+      "Long Agentic": 24.7,
+      "Reasoning": 85.2,
+      "Coding": 79.4,
+      "Browser": 17.4,
+      "Data Analysis": 76.6,
+      "Research": 80.3,
+      "Design": 76.3
+     },
+     "cost_per_task": 0.36372804935622316
+    },
+    {
+     "id": "gemini-3.8-flash",
+     "scores": {
+      "Long Agentic": 16.5,
+      "Reasoning": 89.3,
+      "Coding": 73.3,
+      "Browser": 45.1,
+      "Data Analysis": 54.0,
+      "Research": 79.4,
+      "Design": 69.7
+     },
+     "cost_per_task": 0.9165071738197426
+    },
+    {
+     "id": "inkling-2-mini",
+     "scores": {
+      "Long Agentic": 18.9,
+      "Reasoning": 78.9,
+      "Coding": 59.0,
+      "Browser": 35.7,
+      "Data Analysis": 71.6,
+      "Research": 71.8,
+      "Design": 73.4
+     },
+     "cost_per_task": 0.08677382832618026
+    },
+    {
+     "id": "step-5-preview",
+     "scores": {
+      "Long Agentic": 19.4,
+      "Reasoning": 83.8,
+      "Coding": 67.6,
+      "Browser": 24.8,
+      "Data Analysis": 63.5,
+      "Research": 75.5,
+      "Design": 70.8
+     },
+     "cost_per_task": 0.7462488776824033
+    },
+    {
+     "id": "qwen3.8-27b",
+     "scores": {
+      "Long Agentic": 15.9,
+      "Reasoning": 80.0,
+      "Coding": 69.3,
+      "Browser": 24.2,
+      "Data Analysis": 76.6,
+      "Research": 61.3,
+      "Design": 72.4
+     },
+     "cost_per_task": 0.5711314678111589
+    },
+    {
+     "id": "muse-spark-open",
+     "scores": {
+      "Long Agentic": 12.1,
+      "Reasoning": 73.7,
+      "Coding": 55.1,
+      "Browser": 26.2,
+      "Data Analysis": 60.2,
+      "Research": 82.7,
+      "Design": 58.1
+     },
+     "cost_per_task": 0.5524859849785407
+    },
+    {
+     "id": "smaug-nemotron-3.5-nvfp4",
+     "scores": {
+      "Long Agentic": 11.3,
+      "Reasoning": 75.1,
+      "Coding": 51.5,
+      "Browser": 25.6,
+      "Data Analysis": 65.1,
+      "Research": 66.8,
+      "Design": 60.6
+     },
+     "cost_per_task": 0.08469387768240343
+    },
+    {
+     "id": "nemotron-super-vl-3.5",
+     "scores": {
+      "Long Agentic": 12.0,
+      "Reasoning": 74.6,
+      "Coding": 54.1,
+      "Browser": 21.6,
+      "Data Analysis": 64.6,
+      "Research": 67.1,
+      "Design": 60.0
+     },
+     "cost_per_task": 0.14481683261802572
+    },
+    {
+     "id": "inkling",
+     "scores": {
+      "Long Agentic": 9.8,
+      "Reasoning": 78.3,
+      "Coding": 48.7,
+      "Browser": 12.0,
+      "Data Analysis": 72.8,
+      "Research": 60.3,
+      "Design": 55.2
+     },
+     "cost_per_task": 0.8621487896995708
+    },
+    {
+     "id": "nemotron-super-vl-3.5-nvfp4",
+     "scores": {
+      "Long Agentic": 11.0,
+      "Reasoning": 71.7,
+      "Coding": 34.8,
+      "Browser": 18.0,
+      "Data Analysis": 65.7,
+      "Research": 67.4,
+      "Design": 55.6
+     },
+     "cost_per_task": 0.07402614163090128
+    },
+    {
+     "id": "mistral-large-4",
+     "scores": {
+      "Long Agentic": 9.2,
+      "Reasoning": 83.9,
+      "Coding": 44.4,
+      "Browser": 0.6,
+      "Data Analysis": 76.5,
+      "Research": 30.8,
+      "Design": 60.7
+     },
+     "cost_per_task": 0.4252434699570815
+    },
+    {
+     "id": "gemma-4-31b",
+     "scores": {
+      "Long Agentic": 8.5,
+      "Reasoning": 68.3,
+      "Coding": 20.3,
+      "Browser": 0.0,
+      "Data Analysis": 53.3,
+      "Research": 38.1,
+      "Design": 56.5
+     },
+     "cost_per_task": 0.0705694957081545
+    }
+   ]
+  },
+  "expected": {
+   "official": [
+    {
+     "id": "gemini-4-neon",
+     "overall": 87.44444444444444,
+     "rank": 1,
+     "tier": "S",
+     "tied": false
+    },
+    {
+     "id": "claude-fable-5.2",
+     "overall": 84.88333333333334,
+     "rank": 2,
+     "tier": "A",
+     "tied": false
+    },
+    {
+     "id": "gpt-6.2-astra",
+     "overall": 84.8722222222222,
+     "rank": 3,
+     "tier": "A",
+     "tied": true
+    },
+    {
+     "id": "gpt-6-astra",
+     "overall": 84.25000000000001,
+     "rank": 4,
+     "tier": "A",
+     "tied": true
+    },
+    {
+     "id": "claude-fable-5.1",
+     "overall": 83.96111111111111,
+     "rank": 5,
+     "tier": "A",
+     "tied": true
+    },
+    {
+     "id": "claude-opus-5.5",
+     "overall": 83.44444444444444,
+     "rank": 6,
+     "tier": "A",
+     "tied": true
+    },
+    {
+     "id": "gemini-4-carbon",
+     "overall": 83.33333333333333,
+     "rank": 7,
+     "tier": "A",
+     "tied": true
+    },
+    {
+     "id": "gpt-6.1-sol",
+     "overall": 81.17222222222222,
+     "rank": 8,
+     "tier": "A",
+     "tied": false
+    },
+    {
+     "id": "gpt-6.2-sol",
+     "overall": 80.30555555555556,
+     "rank": 9,
+     "tier": "A",
+     "tied": true
+    },
+    {
+     "id": "gpt-6.1-terra",
+     "overall": 78.57222222222224,
+     "rank": 10,
+     "tier": "B",
+     "tied": false
+    },
+    {
+     "id": "gemini-4-argon",
+     "overall": 77.69444444444444,
+     "rank": 11,
+     "tier": "B",
+     "tied": true
+    },
+    {
+     "id": "gemini-4-hydrogen",
+     "overall": 77.0,
+     "rank": 12,
+     "tier": "B",
+     "tied": true
+    },
+    {
+     "id": "claude-sonnet-5.5",
+     "overall": 76.79444444444445,
+     "rank": 13,
+     "tier": "B",
+     "tied": true
+    },
+    {
+     "id": "qwen4-max",
+     "overall": 73.06111111111112,
+     "rank": 14,
+     "tier": "B",
+     "tied": false
+    },
+    {
+     "id": "muse-wonder-1.0",
+     "overall": 70.7,
+     "rank": 15,
+     "tier": "B",
+     "tied": false
+    },
+    {
+     "id": "deepseek-v4.1-flash-1017",
+     "overall": 70.25555555555555,
+     "rank": 16,
+     "tier": "B",
+     "tied": true
+    },
+    {
+     "id": "claude-haiku-5.5",
+     "overall": 68.9388888888889,
+     "rank": 17,
+     "tier": "C",
+     "tied": false
+    },
+    {
+     "id": "kimi-k3.1-pro",
+     "overall": 68.65000000000002,
+     "rank": 18,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "muse-spark-1.3",
+     "overall": 68.58888888888889,
+     "rank": 19,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "grok-4.7",
+     "overall": 67.90555555555555,
+     "rank": 20,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "gpt-5.6-terra",
+     "overall": 67.15,
+     "rank": 21,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "mimo-v2.6-pro",
+     "overall": 66.11111111111111,
+     "rank": 22,
+     "tier": "C",
+     "tied": false
+    },
+    {
+     "id": "kimi-k3",
+     "overall": 64.97777777777777,
+     "rank": 23,
+     "tier": "C",
+     "tied": false
+    },
+    {
+     "id": "minimax-m3.1-flash",
+     "overall": 63.666666666666664,
+     "rank": 24,
+     "tier": "C",
+     "tied": false
+    },
+    {
+     "id": "grok-4.6",
+     "overall": 63.51111111111111,
+     "rank": 25,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "inkling-2-small",
+     "overall": 62.82222222222223,
+     "rank": 26,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "qwen3.8-max",
+     "overall": 60.916666666666664,
+     "rank": 27,
+     "tier": "C",
+     "tied": false
+    },
+    {
+     "id": "glm-5.3-flash",
+     "overall": 60.666666666666664,
+     "rank": 28,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "gpt-6-luna",
+     "overall": 60.416666666666664,
+     "rank": 29,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "mistral-large-4-0",
+     "overall": 60.27222222222221,
+     "rank": 30,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "gemini-3.8-flash",
+     "overall": 57.25555555555555,
+     "rank": 31,
+     "tier": "D",
+     "tied": false
+    },
+    {
+     "id": "inkling-2-mini",
+     "overall": 54.93333333333334,
+     "rank": 32,
+     "tier": "D",
+     "tied": false
+    },
+    {
+     "id": "step-5-preview",
+     "overall": 54.888888888888886,
+     "rank": 33,
+     "tier": "D",
+     "tied": true
+    },
+    {
+     "id": "qwen3.8-27b",
+     "overall": 54.05,
+     "rank": 34,
+     "tier": "D",
+     "tied": true
+    },
+    {
+     "id": "muse-spark-open",
+     "overall": 48.53333333333333,
+     "rank": 35,
+     "tier": "E",
+     "tied": false
+    },
+    {
+     "id": "smaug-nemotron-3.5-nvfp4",
+     "overall": 47.03888888888889,
+     "rank": 36,
+     "tier": "E",
+     "tied": false
+    },
+    {
+     "id": "nemotron-super-vl-3.5",
+     "overall": 47.00555555555555,
+     "rank": 37,
+     "tier": "E",
+     "tied": true
+    },
+    {
+     "id": "inkling",
+     "overall": 44.31666666666667,
+     "rank": 38,
+     "tier": "E",
+     "tied": false
+    },
+    {
+     "id": "nemotron-super-vl-3.5-nvfp4",
+     "overall": 42.266666666666666,
+     "rank": 39,
+     "tier": "E",
+     "tied": false
+    },
+    {
+     "id": "mistral-large-4",
+     "overall": 40.87222222222223,
+     "rank": 40,
+     "tier": "E",
+     "tied": false
+    },
+    {
+     "id": "gemma-4-31b",
+     "overall": 32.43333333333333,
+     "rank": 41,
+     "tier": "E",
+     "tied": false
+    }
+   ],
+   "equal": [
+    {
+     "id": "gemini-4-neon",
+     "overall": 88.39999999999999,
+     "rank": 1,
+     "tier": "S",
+     "tied": false
+    },
+    {
+     "id": "gpt-6.2-astra",
+     "overall": 86.52857142857142,
+     "rank": 2,
+     "tier": "S",
+     "tied": false
+    },
+    {
+     "id": "gpt-6-astra",
+     "overall": 85.68571428571428,
+     "rank": 3,
+     "tier": "S",
+     "tied": true
+    },
+    {
+     "id": "claude-fable-5.2",
+     "overall": 85.55714285714285,
+     "rank": 4,
+     "tier": "S",
+     "tied": true
+    },
+    {
+     "id": "claude-fable-5.1",
+     "overall": 85.11428571428573,
+     "rank": 5,
+     "tier": "S",
+     "tied": true
+    },
+    {
+     "id": "claude-opus-5.5",
+     "overall": 84.71428571428571,
+     "rank": 6,
+     "tier": "A",
+     "tied": true
+    },
+    {
+     "id": "gemini-4-carbon",
+     "overall": 84.65714285714286,
+     "rank": 7,
+     "tier": "A",
+     "tied": true
+    },
+    {
+     "id": "gpt-6.1-sol",
+     "overall": 83.57142857142857,
+     "rank": 8,
+     "tier": "A",
+     "tied": false
+    },
+    {
+     "id": "gpt-6.2-sol",
+     "overall": 82.47142857142856,
+     "rank": 9,
+     "tier": "A",
+     "tied": false
+    },
+    {
+     "id": "gpt-6.1-terra",
+     "overall": 81.05714285714285,
+     "rank": 10,
+     "tier": "A",
+     "tied": false
+    },
+    {
+     "id": "gemini-4-argon",
+     "overall": 80.47142857142858,
+     "rank": 11,
+     "tier": "A",
+     "tied": true
+    },
+    {
+     "id": "gemini-4-hydrogen",
+     "overall": 79.04285714285713,
+     "rank": 12,
+     "tier": "B",
+     "tied": false
+    },
+    {
+     "id": "claude-sonnet-5.5",
+     "overall": 78.48571428571428,
+     "rank": 13,
+     "tier": "B",
+     "tied": true
+    },
+    {
+     "id": "qwen4-max",
+     "overall": 76.64285714285714,
+     "rank": 14,
+     "tier": "B",
+     "tied": false
+    },
+    {
+     "id": "muse-wonder-1.0",
+     "overall": 73.88571428571429,
+     "rank": 15,
+     "tier": "B",
+     "tied": false
+    },
+    {
+     "id": "deepseek-v4.1-flash-1017",
+     "overall": 73.34285714285714,
+     "rank": 16,
+     "tier": "B",
+     "tied": true
+    },
+    {
+     "id": "kimi-k3.1-pro",
+     "overall": 72.62857142857143,
+     "rank": 17,
+     "tier": "B",
+     "tied": true
+    },
+    {
+     "id": "gpt-5.6-terra",
+     "overall": 71.55714285714285,
+     "rank": 18,
+     "tier": "B",
+     "tied": false
+    },
+    {
+     "id": "claude-haiku-5.5",
+     "overall": 70.58571428571429,
+     "rank": 19,
+     "tier": "B",
+     "tied": true
+    },
+    {
+     "id": "grok-4.7",
+     "overall": 70.25714285714285,
+     "rank": 20,
+     "tier": "B",
+     "tied": true
+    },
+    {
+     "id": "muse-spark-1.3",
+     "overall": 69.97142857142858,
+     "rank": 21,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "mimo-v2.6-pro",
+     "overall": 69.88571428571429,
+     "rank": 22,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "kimi-k3",
+     "overall": 69.42857142857143,
+     "rank": 23,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "minimax-m3.1-flash",
+     "overall": 68.18571428571428,
+     "rank": 24,
+     "tier": "C",
+     "tied": false
+    },
+    {
+     "id": "grok-4.6",
+     "overall": 68.05714285714286,
+     "rank": 25,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "inkling-2-small",
+     "overall": 66.32857142857144,
+     "rank": 26,
+     "tier": "C",
+     "tied": false
+    },
+    {
+     "id": "glm-5.3-flash",
+     "overall": 64.71428571428571,
+     "rank": 27,
+     "tier": "C",
+     "tied": false
+    },
+    {
+     "id": "qwen3.8-max",
+     "overall": 64.7,
+     "rank": 28,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "gpt-6-luna",
+     "overall": 63.65714285714286,
+     "rank": 29,
+     "tier": "C",
+     "tied": false
+    },
+    {
+     "id": "mistral-large-4-0",
+     "overall": 62.84285714285715,
+     "rank": 30,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "gemini-3.8-flash",
+     "overall": 61.042857142857144,
+     "rank": 31,
+     "tier": "C",
+     "tied": false
+    },
+    {
+     "id": "inkling-2-mini",
+     "overall": 58.47142857142858,
+     "rank": 32,
+     "tier": "D",
+     "tied": false
+    },
+    {
+     "id": "step-5-preview",
+     "overall": 57.91428571428572,
+     "rank": 33,
+     "tier": "D",
+     "tied": true
+    },
+    {
+     "id": "qwen3.8-27b",
+     "overall": 57.10000000000001,
+     "rank": 34,
+     "tier": "D",
+     "tied": true
+    },
+    {
+     "id": "muse-spark-open",
+     "overall": 52.58571428571429,
+     "rank": 35,
+     "tier": "D",
+     "tied": false
+    },
+    {
+     "id": "smaug-nemotron-3.5-nvfp4",
+     "overall": 50.857142857142854,
+     "rank": 36,
+     "tier": "D",
+     "tied": false
+    },
+    {
+     "id": "nemotron-super-vl-3.5",
+     "overall": 50.57142857142857,
+     "rank": 37,
+     "tier": "D",
+     "tied": true
+    },
+    {
+     "id": "inkling",
+     "overall": 48.15714285714286,
+     "rank": 38,
+     "tier": "E",
+     "tied": false
+    },
+    {
+     "id": "nemotron-super-vl-3.5-nvfp4",
+     "overall": 46.314285714285724,
+     "rank": 39,
+     "tier": "E",
+     "tied": false
+    },
+    {
+     "id": "mistral-large-4",
+     "overall": 43.728571428571435,
+     "rank": 40,
+     "tier": "E",
+     "tied": false
+    },
+    {
+     "id": "gemma-4-31b",
+     "overall": 34.99999999999999,
+     "rank": 41,
+     "tier": "E",
+     "tied": false
+    }
+   ],
+   "coding": [
+    {
+     "id": "gemini-4-neon",
+     "overall": 88.08,
+     "rank": 1,
+     "tier": "S",
+     "tied": false
+    },
+    {
+     "id": "gpt-6.2-astra",
+     "overall": 86.03,
+     "rank": 2,
+     "tier": "S",
+     "tied": false
+    },
+    {
+     "id": "gpt-6-astra",
+     "overall": 84.95,
+     "rank": 3,
+     "tier": "A",
+     "tied": false
+    },
+    {
+     "id": "claude-fable-5.1",
+     "overall": 84.94,
+     "rank": 4,
+     "tier": "A",
+     "tied": true
+    },
+    {
+     "id": "gemini-4-carbon",
+     "overall": 84.64000000000001,
+     "rank": 5,
+     "tier": "A",
+     "tied": true
+    },
+    {
+     "id": "claude-fable-5.2",
+     "overall": 84.02000000000001,
+     "rank": 6,
+     "tier": "A",
+     "tied": true
+    },
+    {
+     "id": "claude-opus-5.5",
+     "overall": 83.99999999999999,
+     "rank": 7,
+     "tier": "A",
+     "tied": true
+    },
+    {
+     "id": "gpt-6.1-sol",
+     "overall": 81.39,
+     "rank": 8,
+     "tier": "A",
+     "tied": false
+    },
+    {
+     "id": "gpt-6.2-sol",
+     "overall": 80.83000000000001,
+     "rank": 9,
+     "tier": "A",
+     "tied": true
+    },
+    {
+     "id": "gpt-6.1-terra",
+     "overall": 80.11,
+     "rank": 10,
+     "tier": "A",
+     "tied": true
+    },
+    {
+     "id": "gemini-4-argon",
+     "overall": 79.32000000000001,
+     "rank": 11,
+     "tier": "B",
+     "tied": true
+    },
+    {
+     "id": "gemini-4-hydrogen",
+     "overall": 77.21,
+     "rank": 12,
+     "tier": "B",
+     "tied": false
+    },
+    {
+     "id": "claude-sonnet-5.5",
+     "overall": 76.63,
+     "rank": 13,
+     "tier": "B",
+     "tied": true
+    },
+    {
+     "id": "qwen4-max",
+     "overall": 72.27000000000001,
+     "rank": 14,
+     "tier": "B",
+     "tied": false
+    },
+    {
+     "id": "muse-wonder-1.0",
+     "overall": 71.32000000000001,
+     "rank": 15,
+     "tier": "B",
+     "tied": true
+    },
+    {
+     "id": "deepseek-v4.1-flash-1017",
+     "overall": 71.29999999999998,
+     "rank": 16,
+     "tier": "B",
+     "tied": true
+    },
+    {
+     "id": "muse-spark-1.3",
+     "overall": 70.65,
+     "rank": 17,
+     "tier": "B",
+     "tied": true
+    },
+    {
+     "id": "claude-haiku-5.5",
+     "overall": 69.72,
+     "rank": 18,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "gpt-5.6-terra",
+     "overall": 69.52000000000001,
+     "rank": 19,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "grok-4.7",
+     "overall": 68.33000000000001,
+     "rank": 20,
+     "tier": "C",
+     "tied": false
+    },
+    {
+     "id": "kimi-k3.1-pro",
+     "overall": 68.27000000000001,
+     "rank": 21,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "mimo-v2.6-pro",
+     "overall": 65.46,
+     "rank": 22,
+     "tier": "C",
+     "tied": false
+    },
+    {
+     "id": "inkling-2-small",
+     "overall": 65.09,
+     "rank": 23,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "grok-4.6",
+     "overall": 64.85,
+     "rank": 24,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "minimax-m3.1-flash",
+     "overall": 64.06,
+     "rank": 25,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "kimi-k3",
+     "overall": 62.81999999999999,
+     "rank": 26,
+     "tier": "C",
+     "tied": false
+    },
+    {
+     "id": "mistral-large-4-0",
+     "overall": 62.33999999999999,
+     "rank": 27,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "glm-5.3-flash",
+     "overall": 61.55000000000001,
+     "rank": 28,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "gpt-6-luna",
+     "overall": 61.19,
+     "rank": 29,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "qwen3.8-max",
+     "overall": 60.129999999999995,
+     "rank": 30,
+     "tier": "C",
+     "tied": false
+    },
+    {
+     "id": "gemini-3.8-flash",
+     "overall": 59.040000000000006,
+     "rank": 31,
+     "tier": "D",
+     "tied": false
+    },
+    {
+     "id": "step-5-preview",
+     "overall": 56.0,
+     "rank": 32,
+     "tier": "D",
+     "tied": false
+    },
+    {
+     "id": "qwen3.8-27b",
+     "overall": 55.42,
+     "rank": 33,
+     "tier": "D",
+     "tied": true
+    },
+    {
+     "id": "inkling-2-mini",
+     "overall": 54.620000000000005,
+     "rank": 34,
+     "tier": "D",
+     "tied": true
+    },
+    {
+     "id": "muse-spark-open",
+     "overall": 49.040000000000006,
+     "rank": 35,
+     "tier": "E",
+     "tied": false
+    },
+    {
+     "id": "nemotron-super-vl-3.5",
+     "overall": 47.42,
+     "rank": 36,
+     "tier": "E",
+     "tied": false
+    },
+    {
+     "id": "smaug-nemotron-3.5-nvfp4",
+     "overall": 47.03,
+     "rank": 37,
+     "tier": "E",
+     "tied": true
+    },
+    {
+     "id": "inkling",
+     "overall": 44.43,
+     "rank": 38,
+     "tier": "E",
+     "tied": false
+    },
+    {
+     "id": "nemotron-super-vl-3.5-nvfp4",
+     "overall": 40.480000000000004,
+     "rank": 39,
+     "tier": "E",
+     "tied": false
+    },
+    {
+     "id": "mistral-large-4",
+     "overall": 40.410000000000004,
+     "rank": 40,
+     "tier": "E",
+     "tied": true
+    },
+    {
+     "id": "gemma-4-31b",
+     "overall": 29.410000000000004,
+     "rank": 41,
+     "tier": "E",
+     "tied": false
+    }
+   ],
+   "research": [
+    {
+     "id": "gemini-4-neon",
+     "overall": 89.33636363636363,
+     "rank": 1,
+     "tier": "S",
+     "tied": false
+    },
+    {
+     "id": "gpt-6.2-astra",
+     "overall": 87.67272727272726,
+     "rank": 2,
+     "tier": "S",
+     "tied": false
+    },
+    {
+     "id": "claude-fable-5.2",
+     "overall": 87.10909090909091,
+     "rank": 3,
+     "tier": "S",
+     "tied": true
+    },
+    {
+     "id": "gpt-6-astra",
+     "overall": 86.97272727272728,
+     "rank": 4,
+     "tier": "S",
+     "tied": true
+    },
+    {
+     "id": "gemini-4-carbon",
+     "overall": 86.7909090909091,
+     "rank": 5,
+     "tier": "S",
+     "tied": true
+    },
+    {
+     "id": "claude-fable-5.1",
+     "overall": 85.89090909090909,
+     "rank": 6,
+     "tier": "S",
+     "tied": true
+    },
+    {
+     "id": "claude-opus-5.5",
+     "overall": 85.75454545454545,
+     "rank": 7,
+     "tier": "S",
+     "tied": true
+    },
+    {
+     "id": "gpt-6.1-sol",
+     "overall": 85.48181818181818,
+     "rank": 8,
+     "tier": "S",
+     "tied": true
+    },
+    {
+     "id": "gpt-6.2-sol",
+     "overall": 84.47272727272727,
+     "rank": 9,
+     "tier": "A",
+     "tied": false
+    },
+    {
+     "id": "gemini-4-argon",
+     "overall": 83.38181818181819,
+     "rank": 10,
+     "tier": "A",
+     "tied": false
+    },
+    {
+     "id": "gemini-4-hydrogen",
+     "overall": 81.69999999999999,
+     "rank": 11,
+     "tier": "A",
+     "tied": false
+    },
+    {
+     "id": "gpt-6.1-terra",
+     "overall": 81.50909090909092,
+     "rank": 12,
+     "tier": "A",
+     "tied": true
+    },
+    {
+     "id": "qwen4-max",
+     "overall": 80.13636363636364,
+     "rank": 13,
+     "tier": "A",
+     "tied": false
+    },
+    {
+     "id": "claude-sonnet-5.5",
+     "overall": 79.68181818181819,
+     "rank": 14,
+     "tier": "B",
+     "tied": true
+    },
+    {
+     "id": "muse-wonder-1.0",
+     "overall": 79.58181818181818,
+     "rank": 15,
+     "tier": "B",
+     "tied": true
+    },
+    {
+     "id": "kimi-k3.1-pro",
+     "overall": 76.61818181818181,
+     "rank": 16,
+     "tier": "B",
+     "tied": false
+    },
+    {
+     "id": "deepseek-v4.1-flash-1017",
+     "overall": 76.29090909090907,
+     "rank": 17,
+     "tier": "B",
+     "tied": true
+    },
+    {
+     "id": "grok-4.7",
+     "overall": 75.49090909090908,
+     "rank": 18,
+     "tier": "B",
+     "tied": true
+    },
+    {
+     "id": "gpt-5.6-terra",
+     "overall": 75.47272727272728,
+     "rank": 19,
+     "tier": "B",
+     "tied": true
+    },
+    {
+     "id": "muse-spark-1.3",
+     "overall": 74.91818181818181,
+     "rank": 20,
+     "tier": "B",
+     "tied": true
+    },
+    {
+     "id": "grok-4.6",
+     "overall": 74.59090909090908,
+     "rank": 21,
+     "tier": "B",
+     "tied": true
+    },
+    {
+     "id": "kimi-k3",
+     "overall": 74.0909090909091,
+     "rank": 22,
+     "tier": "B",
+     "tied": true
+    },
+    {
+     "id": "mimo-v2.6-pro",
+     "overall": 73.69999999999999,
+     "rank": 23,
+     "tier": "B",
+     "tied": true
+    },
+    {
+     "id": "inkling-2-small",
+     "overall": 73.32727272727273,
+     "rank": 24,
+     "tier": "B",
+     "tied": true
+    },
+    {
+     "id": "claude-haiku-5.5",
+     "overall": 72.56363636363636,
+     "rank": 25,
+     "tier": "B",
+     "tied": true
+    },
+    {
+     "id": "minimax-m3.1-flash",
+     "overall": 71.36363636363636,
+     "rank": 26,
+     "tier": "B",
+     "tied": false
+    },
+    {
+     "id": "qwen3.8-max",
+     "overall": 69.55454545454546,
+     "rank": 27,
+     "tier": "C",
+     "tied": false
+    },
+    {
+     "id": "mistral-large-4-0",
+     "overall": 69.3,
+     "rank": 28,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "glm-5.3-flash",
+     "overall": 68.61818181818182,
+     "rank": 29,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "gemini-3.8-flash",
+     "overall": 66.30909090909091,
+     "rank": 30,
+     "tier": "C",
+     "tied": false
+    },
+    {
+     "id": "step-5-preview",
+     "overall": 63.97272727272727,
+     "rank": 31,
+     "tier": "C",
+     "tied": false
+    },
+    {
+     "id": "inkling-2-mini",
+     "overall": 63.945454545454545,
+     "rank": 32,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "gpt-6-luna",
+     "overall": 63.436363636363645,
+     "rank": 33,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "qwen3.8-27b",
+     "overall": 61.71818181818182,
+     "rank": 34,
+     "tier": "C",
+     "tied": false
+    },
+    {
+     "id": "muse-spark-open",
+     "overall": 60.67272727272727,
+     "rank": 35,
+     "tier": "C",
+     "tied": false
+    },
+    {
+     "id": "smaug-nemotron-3.5-nvfp4",
+     "overall": 57.25454545454545,
+     "rank": 36,
+     "tier": "D",
+     "tied": false
+    },
+    {
+     "id": "nemotron-super-vl-3.5",
+     "overall": 57.03636363636363,
+     "rank": 37,
+     "tier": "D",
+     "tied": true
+    },
+    {
+     "id": "inkling",
+     "overall": 55.34545454545455,
+     "rank": 38,
+     "tier": "D",
+     "tied": false
+    },
+    {
+     "id": "nemotron-super-vl-3.5-nvfp4",
+     "overall": 54.218181818181826,
+     "rank": 39,
+     "tier": "D",
+     "tied": false
+    },
+    {
+     "id": "mistral-large-4",
+     "overall": 48.00909090909091,
+     "rank": 40,
+     "tier": "E",
+     "tied": false
+    },
+    {
+     "id": "gemma-4-31b",
+     "overall": 40.25454545454546,
+     "rank": 41,
+     "tier": "E",
+     "tied": false
+    }
+   ],
+   "browser": [
+    {
+     "id": "gemini-4-neon",
+     "overall": 89.61052631578947,
+     "rank": 1,
+     "tier": "S",
+     "tied": false
+    },
+    {
+     "id": "gpt-6.2-astra",
+     "overall": 87.06315789473685,
+     "rank": 2,
+     "tier": "S",
+     "tied": false
+    },
+    {
+     "id": "gpt-6-astra",
+     "overall": 86.28947368421052,
+     "rank": 3,
+     "tier": "S",
+     "tied": true
+    },
+    {
+     "id": "claude-fable-5.2",
+     "overall": 85.7,
+     "rank": 4,
+     "tier": "S",
+     "tied": true
+    },
+    {
+     "id": "claude-fable-5.1",
+     "overall": 85.52631578947367,
+     "rank": 5,
+     "tier": "S",
+     "tied": true
+    },
+    {
+     "id": "claude-opus-5.5",
+     "overall": 84.86315789473683,
+     "rank": 6,
+     "tier": "A",
+     "tied": true
+    },
+    {
+     "id": "gpt-6.1-sol",
+     "overall": 84.6263157894737,
+     "rank": 7,
+     "tier": "A",
+     "tied": true
+    },
+    {
+     "id": "gemini-4-carbon",
+     "overall": 83.0,
+     "rank": 8,
+     "tier": "A",
+     "tied": false
+    },
+    {
+     "id": "gpt-6.2-sol",
+     "overall": 82.6842105263158,
+     "rank": 9,
+     "tier": "A",
+     "tied": true
+    },
+    {
+     "id": "gpt-6.1-terra",
+     "overall": 82.23684210526315,
+     "rank": 10,
+     "tier": "A",
+     "tied": true
+    },
+    {
+     "id": "claude-sonnet-5.5",
+     "overall": 79.92105263157895,
+     "rank": 11,
+     "tier": "B",
+     "tied": false
+    },
+    {
+     "id": "gemini-4-argon",
+     "overall": 79.80526315789474,
+     "rank": 12,
+     "tier": "B",
+     "tied": true
+    },
+    {
+     "id": "gemini-4-hydrogen",
+     "overall": 77.72631578947367,
+     "rank": 13,
+     "tier": "B",
+     "tied": false
+    },
+    {
+     "id": "qwen4-max",
+     "overall": 75.91578947368423,
+     "rank": 14,
+     "tier": "B",
+     "tied": false
+    },
+    {
+     "id": "kimi-k3.1-pro",
+     "overall": 71.53157894736843,
+     "rank": 15,
+     "tier": "B",
+     "tied": false
+    },
+    {
+     "id": "deepseek-v4.1-flash-1017",
+     "overall": 70.23157894736842,
+     "rank": 16,
+     "tier": "B",
+     "tied": false
+    },
+    {
+     "id": "mimo-v2.6-pro",
+     "overall": 69.68421052631578,
+     "rank": 17,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "muse-wonder-1.0",
+     "overall": 69.50526315789473,
+     "rank": 18,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "claude-haiku-5.5",
+     "overall": 69.16315789473684,
+     "rank": 19,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "gpt-5.6-terra",
+     "overall": 68.88947368421051,
+     "rank": 20,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "kimi-k3",
+     "overall": 68.88421052631578,
+     "rank": 21,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "minimax-m3.1-flash",
+     "overall": 68.56315789473685,
+     "rank": 22,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "grok-4.7",
+     "overall": 64.53157894736842,
+     "rank": 23,
+     "tier": "C",
+     "tied": false
+    },
+    {
+     "id": "gpt-6-luna",
+     "overall": 63.00526315789473,
+     "rank": 24,
+     "tier": "C",
+     "tied": false
+    },
+    {
+     "id": "grok-4.6",
+     "overall": 61.531578947368416,
+     "rank": 25,
+     "tier": "C",
+     "tied": false
+    },
+    {
+     "id": "glm-5.3-flash",
+     "overall": 61.363157894736844,
+     "rank": 26,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "muse-spark-1.3",
+     "overall": 60.584210526315786,
+     "rank": 27,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "qwen3.8-max",
+     "overall": 59.473684210526315,
+     "rank": 28,
+     "tier": "D",
+     "tied": false
+    },
+    {
+     "id": "inkling-2-small",
+     "overall": 58.199999999999996,
+     "rank": 29,
+     "tier": "D",
+     "tied": false
+    },
+    {
+     "id": "gemini-3.8-flash",
+     "overall": 55.3421052631579,
+     "rank": 30,
+     "tier": "D",
+     "tied": false
+    },
+    {
+     "id": "inkling-2-mini",
+     "overall": 51.59473684210527,
+     "rank": 31,
+     "tier": "D",
+     "tied": false
+    },
+    {
+     "id": "mistral-large-4-0",
+     "overall": 51.26842105263158,
+     "rank": 32,
+     "tier": "D",
+     "tied": true
+    },
+    {
+     "id": "step-5-preview",
+     "overall": 48.91578947368421,
+     "rank": 33,
+     "tier": "E",
+     "tied": false
+    },
+    {
+     "id": "qwen3.8-27b",
+     "overall": 48.00526315789473,
+     "rank": 34,
+     "tier": "E",
+     "tied": true
+    },
+    {
+     "id": "muse-spark-open",
+     "overall": 44.9,
+     "rank": 35,
+     "tier": "E",
+     "tied": false
+    },
+    {
+     "id": "smaug-nemotron-3.5-nvfp4",
+     "overall": 43.457894736842114,
+     "rank": 36,
+     "tier": "E",
+     "tied": false
+    },
+    {
+     "id": "nemotron-super-vl-3.5",
+     "overall": 42.4421052631579,
+     "rank": 37,
+     "tier": "E",
+     "tied": false
+    },
+    {
+     "id": "inkling",
+     "overall": 38.526315789473685,
+     "rank": 38,
+     "tier": "E",
+     "tied": false
+    },
+    {
+     "id": "nemotron-super-vl-3.5-nvfp4",
+     "overall": 38.49473684210527,
+     "rank": 39,
+     "tier": "E",
+     "tied": true
+    },
+    {
+     "id": "mistral-large-4",
+     "overall": 32.83157894736843,
+     "rank": 40,
+     "tier": "E",
+     "tied": false
+    },
+    {
+     "id": "gemma-4-31b",
+     "overall": 26.236842105263154,
+     "rank": 41,
+     "tier": "E",
+     "tied": false
+    }
+   ],
+   "budget": [
+    {
+     "id": "gpt-6.1-sol",
+     "overall": 81.17222222222222,
+     "rank": 1,
+     "tier": "A",
+     "tied": false
+    },
+    {
+     "id": "gpt-6.2-sol",
+     "overall": 80.30555555555556,
+     "rank": 2,
+     "tier": "A",
+     "tied": true
+    },
+    {
+     "id": "gpt-6.1-terra",
+     "overall": 78.57222222222224,
+     "rank": 3,
+     "tier": "B",
+     "tied": false
+    },
+    {
+     "id": "qwen4-max",
+     "overall": 73.06111111111112,
+     "rank": 4,
+     "tier": "B",
+     "tied": false
+    },
+    {
+     "id": "deepseek-v4.1-flash-1017",
+     "overall": 70.25555555555555,
+     "rank": 5,
+     "tier": "B",
+     "tied": false
+    },
+    {
+     "id": "claude-haiku-5.5",
+     "overall": 68.9388888888889,
+     "rank": 6,
+     "tier": "C",
+     "tied": false
+    },
+    {
+     "id": "kimi-k3.1-pro",
+     "overall": 68.65000000000002,
+     "rank": 7,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "muse-spark-1.3",
+     "overall": 68.58888888888889,
+     "rank": 8,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "mimo-v2.6-pro",
+     "overall": 66.11111111111111,
+     "rank": 9,
+     "tier": "C",
+     "tied": false
+    },
+    {
+     "id": "minimax-m3.1-flash",
+     "overall": 63.666666666666664,
+     "rank": 10,
+     "tier": "C",
+     "tied": false
+    },
+    {
+     "id": "inkling-2-small",
+     "overall": 62.82222222222223,
+     "rank": 11,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "glm-5.3-flash",
+     "overall": 60.666666666666664,
+     "rank": 12,
+     "tier": "C",
+     "tied": false
+    },
+    {
+     "id": "gpt-6-luna",
+     "overall": 60.416666666666664,
+     "rank": 13,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "mistral-large-4-0",
+     "overall": 60.27222222222221,
+     "rank": 14,
+     "tier": "C",
+     "tied": true
+    },
+    {
+     "id": "gemini-3.8-flash",
+     "overall": 57.25555555555555,
+     "rank": 15,
+     "tier": "D",
+     "tied": false
+    },
+    {
+     "id": "inkling-2-mini",
+     "overall": 54.93333333333334,
+     "rank": 16,
+     "tier": "D",
+     "tied": false
+    },
+    {
+     "id": "step-5-preview",
+     "overall": 54.888888888888886,
+     "rank": 17,
+     "tier": "D",
+     "tied": true
+    },
+    {
+     "id": "qwen3.8-27b",
+     "overall": 54.05,
+     "rank": 18,
+     "tier": "D",
+     "tied": true
+    },
+    {
+     "id": "muse-spark-open",
+     "overall": 48.53333333333333,
+     "rank": 19,
+     "tier": "E",
+     "tied": false
+    },
+    {
+     "id": "smaug-nemotron-3.5-nvfp4",
+     "overall": 47.03888888888889,
+     "rank": 20,
+     "tier": "E",
+     "tied": false
+    },
+    {
+     "id": "nemotron-super-vl-3.5",
+     "overall": 47.00555555555555,
+     "rank": 21,
+     "tier": "E",
+     "tied": true
+    },
+    {
+     "id": "inkling",
+     "overall": 44.31666666666667,
+     "rank": 22,
+     "tier": "E",
+     "tied": false
+    },
+    {
+     "id": "nemotron-super-vl-3.5-nvfp4",
+     "overall": 42.266666666666666,
+     "rank": 23,
+     "tier": "E",
+     "tied": false
+    },
+    {
+     "id": "mistral-large-4",
+     "overall": 40.87222222222223,
+     "rank": 24,
+     "tier": "E",
+     "tied": false
+    },
+    {
+     "id": "gemma-4-31b",
+     "overall": 32.43333333333333,
+     "rank": 25,
+     "tier": "E",
+     "tied": false
+    }
+   ]
+  }
+ }
+]

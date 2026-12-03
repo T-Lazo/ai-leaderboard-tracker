@@ -42,6 +42,8 @@ class ModelTypes(_Strict):
 class CategoryText(_Strict):
     specialist: str
     phrase: str
+    description: str  # shown on the site; a category missing here still works, with a generic text and icon
+    icon: str
 
 
 class Events(_Strict):
@@ -64,6 +66,22 @@ class Preset(_Strict):
     max_cost_per_task: float | None = None
 
 
+class Explain(_Strict):
+    """The plain-English step: which model writes the text, and the checks every text must pass."""
+
+    provider: str
+    base_url: str  # any OpenAI-compatible chat completions API
+    model: str
+    api_key_env: str  # name of the environment variable holding the key; the key itself never goes in config
+    timeout_seconds: float
+    max_calls_per_run: int
+    max_failed_attempts: int  # per facts: after this many failed runs, stop asking and keep the template text
+    min_words: int
+    max_words: int
+    banned_words: list[str]
+    known_names: list[str]  # companies and products the text may only name if they appear in the facts
+
+
 class Config(_Strict):
     tie_line: float
     tiers: list[Tier]
@@ -75,6 +93,7 @@ class Config(_Strict):
     families: list[Family]
     fallback_family_colors: list[str]
     presets: list[Preset]
+    explain: Explain
 
     def preset(self, preset_id: str) -> Preset:
         for preset in self.presets:
