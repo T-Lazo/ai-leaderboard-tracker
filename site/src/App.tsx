@@ -67,7 +67,7 @@ function Footer() {
             </>
           )}
           . Each model is tested once. Model types and one-liners are written by code from the scores. Not affiliated
-          with LiveBench.
+          with LiveBench. Visits are counted anonymously by Vercel Web Analytics, without cookies.
         </span>
         <span>
           Pixel effects: <a href="https://github.com/patch-gg/pixelfx">pixelfx</a> (MIT) · <a href={REPO}>Source</a>

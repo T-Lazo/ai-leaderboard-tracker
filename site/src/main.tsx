@@ -7,6 +7,7 @@ import "@fontsource/ibm-plex-mono/600.css";
 import "@fontsource/ibm-plex-sans/400.css";
 import "@fontsource/ibm-plex-sans/600.css";
 import "./styles.css";
+import { Analytics } from "@vercel/analytics/react";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { RouterProvider } from "react-router-dom";
@@ -20,6 +21,7 @@ createRoot(root).render(
   <StrictMode>
     <MotionProvider>
       <RouterProvider router={router} />
+      <Analytics />
     </MotionProvider>
   </StrictMode>,
 );
