@@ -38,6 +38,20 @@ jobs:
         if: steps.run.outputs.commit_message != ''
         run: uv run python -m pipeline.guard
 
+      - uses: actions/setup-node@v4
+        if: steps.run.outputs.commit_message != ''
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - name: Test-build the site with the new data
+        if: steps.run.outputs.commit_message != ''
+        working-directory: site
+        run: |
+          npm ci
+          npm run build
+
       - name: Commit data
         if: steps.run.outputs.commit_message != ''
         env:
@@ -48,6 +62,13 @@ jobs:
           git add data
           git commit -m "$MESSAGE"
           git push
+
+      - name: Ask Vercel to deploy (only if the Git integration ever stops)
+        if: steps.run.outputs.commit_message != ''
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          if [ -n "$HOOK" ]; then curl --fail --silent --show-error -X POST "$HOOK" > /dev/null && echo "deploy hook called"; else echo "no VERCEL_DEPLOY_HOOK secret: Vercel's Git integration deploys this commit"; fi
 
       - name: Open or update the blocked-update issue
         if: steps.run.outputs.status == 'blocked'
