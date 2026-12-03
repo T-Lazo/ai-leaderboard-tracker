@@ -1,0 +1,932 @@
+{
+  "$defs": {
+    "Band": {
+      "additionalProperties": false,
+      "description": "A label for values `at_most` (inclusive) or `below` (exclusive) a limit; no limit matches anything.",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "at_most": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "below": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "type": "object"
+    },
+    "BreakdownCategory": {
+      "properties": {
+        "parts": {
+          "items": {
+            "$ref": "#/$defs/BreakdownPart"
+          },
+          "type": "array"
+        },
+        "scores": {
+          "additionalProperties": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "parts",
+        "scores"
+      ],
+      "type": "object"
+    },
+    "BreakdownPart": {
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "gloss": {
+          "default": "",
+          "type": "string"
+        },
+        "tasks": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "name",
+        "tasks"
+      ],
+      "type": "object"
+    },
+    "Category": {
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "columns": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "weight": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "name",
+        "columns",
+        "weight"
+      ],
+      "type": "object"
+    },
+    "CategoryText": {
+      "additionalProperties": false,
+      "properties": {
+        "specialist": {
+          "type": "string"
+        },
+        "phrase": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "icon": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "specialist",
+        "phrase",
+        "description",
+        "icon"
+      ],
+      "type": "object"
+    },
+    "Config": {
+      "additionalProperties": false,
+      "properties": {
+        "tie_line": {
+          "type": "number"
+        },
+        "tiers": {
+          "items": {
+            "$ref": "#/$defs/Tier"
+          },
+          "type": "array"
+        },
+        "price_labels": {
+          "items": {
+            "$ref": "#/$defs/Band"
+          },
+          "type": "array"
+        },
+        "speed_labels": {
+          "items": {
+            "$ref": "#/$defs/Band"
+          },
+          "type": "array"
+        },
+        "model_types": {
+          "$ref": "#/$defs/ModelTypes"
+        },
+        "category_text": {
+          "additionalProperties": {
+            "$ref": "#/$defs/CategoryText"
+          },
+          "type": "object"
+        },
+        "events": {
+          "$ref": "#/$defs/Events"
+        },
+        "families": {
+          "items": {
+            "$ref": "#/$defs/Family"
+          },
+          "type": "array"
+        },
+        "fallback_family_colors": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "presets": {
+          "items": {
+            "$ref": "#/$defs/Preset"
+          },
+          "type": "array"
+        },
+        "explain": {
+          "$ref": "#/$defs/Explain"
+        }
+      },
+      "required": [
+        "tie_line",
+        "tiers",
+        "price_labels",
+        "speed_labels",
+        "model_types",
+        "category_text",
+        "events",
+        "families",
+        "fallback_family_colors",
+        "presets",
+        "explain"
+      ],
+      "type": "object"
+    },
+    "DerivedRelease": {
+      "properties": {
+        "date": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "integer"
+        },
+        "view": {
+          "$ref": "#/$defs/ReleaseView"
+        },
+        "events": {
+          "items": {
+            "$ref": "#/$defs/Event"
+          },
+          "type": "array"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "breakdown": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "$ref": "#/$defs/BreakdownCategory"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "explanations": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Explanation"
+          },
+          "default": {},
+          "type": "object"
+        }
+      },
+      "required": [
+        "date",
+        "revision",
+        "view",
+        "events",
+        "warnings",
+        "notes",
+        "breakdown"
+      ],
+      "type": "object"
+    },
+    "Event": {
+      "properties": {
+        "kind": {
+          "type": "string"
+        },
+        "data": {
+          "additionalProperties": true,
+          "type": "object"
+        }
+      },
+      "required": [
+        "kind",
+        "data"
+      ],
+      "type": "object"
+    },
+    "Events": {
+      "additionalProperties": false,
+      "properties": {
+        "new_leader_margin": {
+          "type": "number"
+        },
+        "category_leader_margin": {
+          "type": "number"
+        },
+        "big_move_min": {
+          "type": "number"
+        },
+        "harder_release_median": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "new_leader_margin",
+        "category_leader_margin",
+        "big_move_min",
+        "harder_release_median"
+      ],
+      "type": "object"
+    },
+    "Explain": {
+      "additionalProperties": false,
+      "description": "The plain-English step: which model writes the text, and the checks every text must pass.",
+      "properties": {
+        "provider": {
+          "type": "string"
+        },
+        "base_url": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "api_key_env": {
+          "type": "string"
+        },
+        "timeout_seconds": {
+          "type": "number"
+        },
+        "max_calls_per_run": {
+          "type": "integer"
+        },
+        "max_failed_attempts": {
+          "type": "integer"
+        },
+        "min_words": {
+          "type": "integer"
+        },
+        "max_words": {
+          "type": "integer"
+        },
+        "banned_words": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "known_names": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "provider",
+        "base_url",
+        "model",
+        "api_key_env",
+        "timeout_seconds",
+        "max_calls_per_run",
+        "max_failed_attempts",
+        "min_words",
+        "max_words",
+        "banned_words",
+        "known_names"
+      ],
+      "type": "object"
+    },
+    "ExplainRecord": {
+      "properties": {
+        "provider": {
+          "type": "string"
+        },
+        "writer": {
+          "type": "string"
+        },
+        "prompt_version": {
+          "type": "integer"
+        },
+        "sources": {
+          "additionalProperties": {
+            "enum": [
+              "cache",
+              "llm",
+              "template"
+            ],
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "calls": {
+          "type": "integer"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "provider",
+        "writer",
+        "prompt_version",
+        "sources",
+        "calls",
+        "warnings"
+      ],
+      "type": "object"
+    },
+    "Explanation": {
+      "description": "A model's plain-English profile text. `source` says whether an LLM wrote it or the template did.",
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "llm",
+            "template"
+          ],
+          "type": "string"
+        },
+        "writer": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "prompt_version": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "text",
+        "source",
+        "writer",
+        "prompt_version"
+      ],
+      "type": "object"
+    },
+    "Family": {
+      "additionalProperties": false,
+      "properties": {
+        "prefix": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "color": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "prefix",
+        "name",
+        "color"
+      ],
+      "type": "object"
+    },
+    "FileRecord": {
+      "properties": {
+        "url": {
+          "type": "string"
+        },
+        "present": {
+          "type": "boolean"
+        },
+        "etag": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "last_modified": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "bytes": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "url",
+        "present"
+      ],
+      "type": "object"
+    },
+    "Manifest": {
+      "properties": {
+        "date": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "integer"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "upstream": {
+          "additionalProperties": {
+            "$ref": "#/$defs/FileRecord"
+          },
+          "type": "object"
+        },
+        "rules_version": {
+          "type": "integer"
+        },
+        "config_sha256": {
+          "type": "string"
+        },
+        "pipeline_commit": {
+          "type": "string"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "explain": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ExplainRecord"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "build": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "date",
+        "revision",
+        "fetched_at",
+        "upstream",
+        "rules_version",
+        "config_sha256",
+        "pipeline_commit",
+        "warnings"
+      ],
+      "type": "object"
+    },
+    "ModelResult": {
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "family": {
+          "type": "string"
+        },
+        "family_color": {
+          "type": "string"
+        },
+        "crest": {
+          "items": {
+            "type": "boolean"
+          },
+          "type": "array"
+        },
+        "scores": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "type": "object"
+        },
+        "overall": {
+          "type": "number"
+        },
+        "rank": {
+          "type": "integer"
+        },
+        "tier": {
+          "type": "string"
+        },
+        "tier_name": {
+          "type": "string"
+        },
+        "tied": {
+          "type": "boolean"
+        },
+        "cost_per_task": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "minutes_per_task": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "price_label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "speed_label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "model_type": {
+          "type": "string"
+        },
+        "best_category": {
+          "type": "string"
+        },
+        "weakest_category": {
+          "type": "string"
+        },
+        "one_liner": {
+          "type": "string"
+        },
+        "field_ranks": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "type": "object"
+        },
+        "joint_field_ranks": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "previous_rank": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rank_change": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "is_new": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "family",
+        "family_color",
+        "crest",
+        "scores",
+        "overall",
+        "rank",
+        "tier",
+        "tier_name",
+        "tied",
+        "cost_per_task",
+        "minutes_per_task",
+        "price_label",
+        "speed_label",
+        "model_type",
+        "best_category",
+        "weakest_category",
+        "one_liner",
+        "field_ranks",
+        "joint_field_ranks",
+        "previous_rank",
+        "rank_change",
+        "is_new"
+      ],
+      "type": "object"
+    },
+    "ModelTypes": {
+      "additionalProperties": false,
+      "properties": {
+        "all_rounder_min_overall": {
+          "type": "number"
+        },
+        "all_rounder_max_spread": {
+          "type": "number"
+        },
+        "specialist_min_overall": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "all_rounder_min_overall",
+        "all_rounder_max_spread",
+        "specialist_min_overall"
+      ],
+      "type": "object"
+    },
+    "Preset": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "weights": {
+          "anyOf": [
+            {
+              "const": "livebench",
+              "type": "string"
+            },
+            {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "type": "object"
+            }
+          ]
+        },
+        "max_cost_per_task": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "weights"
+      ],
+      "type": "object"
+    },
+    "ReleaseEntry": {
+      "properties": {
+        "date": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "integer"
+        },
+        "models": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "date",
+        "revision",
+        "models"
+      ],
+      "type": "object"
+    },
+    "ReleaseIndex": {
+      "properties": {
+        "latest": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "releases": {
+          "items": {
+            "$ref": "#/$defs/ReleaseEntry"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "latest",
+        "releases"
+      ],
+      "type": "object"
+    },
+    "ReleaseView": {
+      "properties": {
+        "date": {
+          "type": "string"
+        },
+        "categories": {
+          "items": {
+            "$ref": "#/$defs/Category"
+          },
+          "type": "array"
+        },
+        "models": {
+          "items": {
+            "$ref": "#/$defs/ModelResult"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "date",
+        "categories",
+        "models"
+      ],
+      "type": "object"
+    },
+    "Standing": {
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "overall": {
+          "type": "number"
+        },
+        "rank": {
+          "type": "integer"
+        },
+        "tier": {
+          "type": "string"
+        },
+        "tied": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "overall",
+        "rank",
+        "tier",
+        "tied"
+      ],
+      "type": "object"
+    },
+    "Tier": {
+      "additionalProperties": false,
+      "properties": {
+        "letter": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "min": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "letter",
+        "name",
+        "min"
+      ],
+      "type": "object"
+    }
+  }
+}
