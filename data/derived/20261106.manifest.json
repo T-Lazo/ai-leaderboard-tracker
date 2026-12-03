@@ -1,0 +1,113 @@
+{
+  "date": "20261106",
+  "revision": 1,
+  "fetched_at": "2026-12-03T17:58:50+00:00",
+  "upstream": {
+    "table.csv": {
+      "url": "https://livebench.ai/data/20261106/table.csv",
+      "present": true,
+      "etag": "W/\"6b10d5ad-8a4\"",
+      "last_modified": "Thu, 03 Dec 2026 02:36:29 GMT",
+      "sha256": "c7579f662d73d0b552d90a647665e170e930d31ff1b6f9dbbf64b9b5c080b2a9",
+      "bytes": 2212
+    },
+    "categories.json": {
+      "url": "https://livebench.ai/data/20261106/categories.json",
+      "present": true,
+      "etag": "W/\"6b10d5ad-140\"",
+      "last_modified": "Thu, 03 Dec 2026 02:36:29 GMT",
+      "sha256": "b5366a69719445fa91e970de6f248c666115bbc5d8b8d134f33bb5fcc399a7ce",
+      "bytes": 320
+    },
+    "cost.csv": {
+      "url": "https://livebench.ai/data/20261106/cost.csv",
+      "present": true,
+      "etag": "W/\"6b10d5ad-1d39\"",
+      "last_modified": "Thu, 03 Dec 2026 02:36:29 GMT",
+      "sha256": "f80487aa7d893fec059184285c8dede3c89b90bc8acb4ab0dfcea70ed37b5ea7",
+      "bytes": 7481
+    },
+    "llm_time.csv": {
+      "url": "https://livebench.ai/data/20261106/llm_time.csv",
+      "present": true,
+      "etag": "W/\"6b10d5ad-108f\"",
+      "last_modified": "Thu, 03 Dec 2026 02:36:29 GMT",
+      "sha256": "bf30ccff4eb345d26da8b70c66ec704bee505f131787ed982ec696e1edc725e7",
+      "bytes": 4239
+    },
+    "breakdown.json": {
+      "url": "https://livebench.ai/data/20261106/breakdown.json",
+      "present": true,
+      "etag": "W/\"6b10d5ad-fbeb\"",
+      "last_modified": "Thu, 03 Dec 2026 02:36:29 GMT",
+      "sha256": "a7e7f3d46faad2f560c3aae9a9549a50beecd5c5bf68b66fda21b533c8e703ba",
+      "bytes": 64491
+    },
+    "notes.json": {
+      "url": "https://livebench.ai/data/20261106/notes.json",
+      "present": true,
+      "etag": "W/\"6b10d5ad-79b\"",
+      "last_modified": "Thu, 03 Dec 2026 02:36:29 GMT",
+      "sha256": "812556975b3e6306ad413a5be8918bd7990a8b43291e6955ee737939c4cc3a10",
+      "bytes": 1947
+    }
+  },
+  "rules_version": 2,
+  "config_sha256": "029682e7fb2e86ef9ea6123c66e0b2a6f6d77ac99b7fc363e8beb1bb62608a06",
+  "pipeline_commit": "ab5dc27eb11860da8f6a44f3a618a1a493315f42",
+  "warnings": [],
+  "explain": {
+    "provider": "DeepSeek",
+    "writer": "deepseek-v4-flash",
+    "prompt_version": 2,
+    "sources": {
+      "gemini-4-neon": "llm",
+      "claude-fable-5.2": "llm",
+      "gpt-6.2-astra": "llm",
+      "gpt-6-astra": "llm",
+      "claude-fable-5.1": "llm",
+      "claude-opus-5.5": "llm",
+      "gemini-4-carbon": "llm",
+      "gpt-6.1-sol": "llm",
+      "gpt-6.2-sol": "llm",
+      "gpt-6.1-terra": "llm",
+      "gemini-4-argon": "llm",
+      "gemini-4-hydrogen": "llm",
+      "claude-sonnet-5.5": "llm",
+      "qwen4-max": "llm",
+      "muse-wonder-1.0": "llm",
+      "deepseek-v4.1-flash-1017": "llm",
+      "claude-haiku-5.5": "llm",
+      "kimi-k3.1-pro": "llm",
+      "muse-spark-1.3": "llm",
+      "glm-5.4": "llm",
+      "grok-4.7": "llm",
+      "gpt-5.6-terra": "llm",
+      "mimo-v2.6-pro": "llm",
+      "kimi-k3": "llm",
+      "minimax-m3.1-flash": "llm",
+      "grok-4.6": "llm",
+      "ergo-1.0": "llm",
+      "inkling-2-small": "llm",
+      "qwen3.8-max": "llm",
+      "glm-5.3-flash": "llm",
+      "gpt-6-luna": "llm",
+      "mistral-large-4-0": "llm",
+      "gemini-3.8-flash": "llm",
+      "inkling-2-mini": "llm",
+      "step-5-preview": "llm",
+      "qwen3.8-27b": "llm",
+      "muse-spark-open": "llm",
+      "smaug-nemotron-3.5-nvfp4": "llm",
+      "nemotron-super-vl-3.5": "llm",
+      "inkling": "llm",
+      "nemotron-super-vl-3.5-nvfp4": "llm",
+      "mistral-large-4": "llm",
+      "gemma-4-31b": "llm"
+    },
+    "calls": 43,
+    "retried": {},
+    "warnings": []
+  },
+  "build": null
+}

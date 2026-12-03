@@ -1,0 +1,20 @@
+{
+  "latest": "20261106",
+  "releases": [
+    {
+      "date": "20261014",
+      "revision": 1,
+      "models": 55
+    },
+    {
+      "date": "20261025",
+      "revision": 1,
+      "models": 32
+    },
+    {
+      "date": "20261106",
+      "revision": 1,
+      "models": 43
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "date": "20261014",
+  "revision": 1,
+  "fetched_at": "2026-12-03T17:58:49+00:00",
+  "upstream": {
+    "table.csv": {
+      "url": "https://livebench.ai/data/20261014/table.csv",
+      "present": true,
+      "etag": "W/\"6b10d5ad-b05\"",
+      "last_modified": "Thu, 03 Dec 2026 02:36:29 GMT",
+      "sha256": "f2f686ada64729800685c42c3c14c3fb1713585132d99f5149748ffb7472ca8c",
+      "bytes": 2821
+    },
+    "categories.json": {
+      "url": "https://livebench.ai/data/20261014/categories.json",
+      "present": true,
+      "etag": "\"6b10d5ad-ed\"",
+      "last_modified": "Thu, 03 Dec 2026 02:36:29 GMT",
+      "sha256": "b1e46eedc4a461e8ad8a414c24203c35aa760e759096b4211826b40a45f97279",
+      "bytes": 237
+    },
+    "cost.csv": {
+      "url": "https://livebench.ai/data/20261014/cost.csv",
+      "present": true,
+      "etag": "W/\"6b10d5ad-24b2\"",
+      "last_modified": "Thu, 03 Dec 2026 02:36:29 GMT",
+      "sha256": "16c22212316a05e36775ac74d1971a2f20230dc7e2f617490bd9e9d5cc6e215d",
+      "bytes": 9394
+    },
+    "llm_time.csv": {
+      "url": "https://livebench.ai/data/20261014/llm_time.csv",
+      "present": false,
+      "etag": null,
+      "last_modified": null,
+      "sha256": null,
+      "bytes": null
+    },
+    "breakdown.json": {
+      "url": "https://livebench.ai/data/20261014/breakdown.json",
+      "present": true,
+      "etag": "W/\"6b10d5ad-12e51\"",
+      "last_modified": "Thu, 03 Dec 2026 02:36:29 GMT",
+      "sha256": "5164828355c65cb4a56f5dfed1f1f6e387fa91c9cc1e2243bdb29736fa209dbe",
+      "bytes": 77393
+    },
+    "notes.json": {
+      "url": "https://livebench.ai/data/20261014/notes.json",
+      "present": true,
+      "etag": "W/\"6b10d5ad-6cd\"",
+      "last_modified": "Thu, 03 Dec 2026 02:36:29 GMT",
+      "sha256": "a6bd6c8fe1ba7ce26dbdb46e20df6e270ce87e5e6677b90ac51fbe809da6fdbc",
+      "bytes": 1741
+    }
+  },
+  "rules_version": 2,
+  "config_sha256": "029682e7fb2e86ef9ea6123c66e0b2a6f6d77ac99b7fc363e8beb1bb62608a06",
+  "pipeline_commit": "ab5dc27eb11860da8f6a44f3a618a1a493315f42",
+  "warnings": [
+    "optional file llm_time.csv is missing"
+  ],
+  "explain": null,
+  "build": null
+}
