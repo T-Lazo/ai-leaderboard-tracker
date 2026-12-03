@@ -74,6 +74,7 @@ class Explain(_Strict):
     model: str
     api_key_env: str  # name of the environment variable holding the key; the key itself never goes in config
     timeout_seconds: float
+    max_output_tokens: int  # includes any thinking the model does before it writes; too low gives an empty reply
     max_calls_per_run: int
     max_failed_attempts: int  # per facts: after this many failed runs, stop asking and keep the template text
     min_words: int

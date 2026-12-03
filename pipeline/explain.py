@@ -20,7 +20,7 @@ from .config import Config, Explain
 from .rules import ModelResult, ReleaseView
 from .store import CachedText, ExplainCache, ExplainRecord, Explanation, FailedFacts
 
-PROMPT_VERSION = 1  # bump when the prompt or the facts change shape, so every model is rewritten
+PROMPT_VERSION = 2  # bump when the prompt or the facts change shape, so every model is rewritten
 STOP_AFTER_ERRORS = 3  # network errors in a row before this run stops asking (keeps an outage to minutes)
 TIME_BUDGET_SECONDS = 8 * 60  # stop asking after this, so a slow provider never runs the update job out of time
 
@@ -35,7 +35,8 @@ in compared_with.
 
 What the facts mean:
 - rank is its overall position out of `of` models; tier and tier_name group similar overall scores.
-- tied_with: the model directly above is less than 1 point ahead, which is within LiveBench's margin of error.
+- tied_with: the model directly above is less than tie_margin_points ahead, which is within LiveBench's margin of \
+error, so the two are effectively level.
 - field_rank is its position among all models in one category.
 - stands_out_most_in is the category where it is furthest ahead of the field compared with its own other \
 categories; its type is based on this. relative_weak_spot is the opposite.
@@ -62,7 +63,7 @@ EDGE_PUNCTUATION = "\"'‘’“”()[],.;:!?$#"
 # --- facts ---------------------------------------------------------------------------------------
 
 
-def build_facts(view: ReleaseView, model_id: str) -> Facts:
+def build_facts(view: ReleaseView, model_id: str, tie_line: float) -> Facts:
     """The only information the LLM sees about a model; every value is computed by the ranking rules."""
     models = view.models
     by_id = {m.id: m for m in models}
@@ -79,6 +80,7 @@ def build_facts(view: ReleaseView, model_id: str) -> Facts:
     }
     if m.tied and m.rank > 1:
         facts["tied_with"] = models[m.rank - 2].id
+        facts["tie_margin_points"] = tie_line
     if m.cost_per_task is not None:
         facts["price"] = m.price_label
         facts["cost_per_task"] = round(m.cost_per_task, 2)
@@ -223,13 +225,20 @@ def check(text: str, facts: Facts, settings: Explain, family_names: list[str]) -
         token = re.sub(r"['’]s$", "", token).strip(EDGE_PUNCTUATION)
         if not token or token in ids:
             continue
-        if LETTER.search(token) and NUMBER.search(token):
+        if token[0].isalpha() and NUMBER.search(token):  # looks like a model id; "17th" and "100-minute" don't
             problems.append(f'it names "{token}", which is not a model in the facts')
             continue
         for number in NUMBER.findall(token):
             if not _number_allowed(number, allowed):
                 problems.append(f"it uses the number {number}, which is not in the facts")
     return list(dict.fromkeys(problems))
+
+
+def exact_ids(text: str, facts: Facts) -> str:
+    """Writes model ids exactly as in the facts, e.g. "Gemini-4-neon" at the start of a sentence."""
+    for model_id in sorted(_model_ids(facts), key=len, reverse=True):
+        text = re.sub(rf"(?<![\w.-]){re.escape(model_id)}(?![\w-]|\.\w)", model_id, text, flags=re.IGNORECASE)
+    return text
 
 
 def _model_ids(facts: Facts) -> set[str]:
@@ -290,7 +299,7 @@ class ChatWriter:
             response = self.client.post(
                 f"{self.settings.base_url.rstrip('/')}/chat/completions",
                 headers={"Authorization": f"Bearer {self.api_key}"},
-                json={"model": self.settings.model, "messages": messages, "temperature": 0.4, "max_tokens": 1000},
+                json={"model": self.settings.model, "messages": messages, "temperature": 0.4, "max_tokens": self.settings.max_output_tokens},
                 timeout=self.settings.timeout_seconds,
             )
         except httpx.HTTPError as error:
@@ -298,11 +307,12 @@ class ChatWriter:
         if response.status_code != 200:
             raise WriteFailed(f"HTTP {response.status_code}")
         try:
-            content = response.json()["choices"][0]["message"]["content"]
+            choice = response.json()["choices"][0]
+            content = choice["message"]["content"]
         except (ValueError, KeyError, IndexError, TypeError):
             raise WriteFailed("unexpected response shape") from None
         if not isinstance(content, str) or not content.strip():
-            raise WriteFailed("empty reply")
+            raise WriteFailed(f"empty reply (finish_reason {choice.get('finish_reason')})")
         return " ".join(content.split())
 
 
@@ -327,6 +337,7 @@ def explain_view(
     family_names = sorted({f.name for f in config.families})
     texts: dict[str, Explanation] = {}
     sources: dict[str, Any] = {}
+    retried: dict[str, str] = {}
     warnings: list[str] = []
     kept = ExplainCache()
     calls = 0
@@ -336,7 +347,7 @@ def explain_view(
         warnings.append(f"no API key in {settings.api_key_env}: models without stored text use the template")
 
     for model in view.models:
-        facts = build_facts(view, model.id)
+        facts = build_facts(view, model.id, config.tie_line)
         key = cache_key(facts, settings.model)
         if cached := cache.texts.get(key):
             kept.texts[key] = cached
@@ -360,6 +371,8 @@ def explain_view(
             answer = _ask(writer, facts, settings, family_names)
             calls += answer.calls
             errors_in_a_row = errors_in_a_row + 1 if answer.error else 0
+            if answer.first_problems:
+                retried[model.id] = answer.first_problems
             if answer.text is not None:
                 kept.texts[key] = CachedText(text=answer.text, writer=writer.name, prompt_version=PROMPT_VERSION)
                 texts[model.id] = Explanation(
@@ -384,6 +397,7 @@ def explain_view(
         prompt_version=PROMPT_VERSION,
         sources=sources,
         calls=calls,
+        retried=retried,
         warnings=warnings,
     )
     return texts, record, kept
@@ -394,6 +408,7 @@ class _Answer(NamedTuple):
     calls: int
     problem: str | None = None  # the text failed the checks, even after the retry
     error: str | None = None  # the LLM couldn't be reached or gave no reply
+    first_problems: str | None = None  # why the first text was rejected, when there was a retry
 
 
 def _ask(writer: Writer, facts: Facts, settings: Explain, family_names: list[str]) -> _Answer:
@@ -403,16 +418,19 @@ def _ask(writer: Writer, facts: Facts, settings: Explain, family_names: list[str
         {"role": "user", "content": json.dumps(facts, indent=1)},
     ]
     problems: list[str] = []
+    first: str | None = None
     for attempt in (1, 2):
         try:
             text = writer.write(messages)
         except WriteFailed as failure:
-            return _Answer(None, attempt, error=str(failure))
+            return _Answer(None, attempt, error=str(failure), first_problems=first)
+        text = exact_ids(text, facts)
         problems = check(text, facts, settings, family_names)
         if not problems:
-            return _Answer(text, attempt)
+            return _Answer(text, attempt, first_problems=first)
+        first = first or "; ".join(problems)
         messages += [
             {"role": "assistant", "content": text},
             {"role": "user", "content": RETRY_PROMPT.format(problems="\n".join(f"- {p}" for p in problems))},
         ]
-    return _Answer(None, 2, problem="failed the checks twice: " + "; ".join(problems))
+    return _Answer(None, 2, problem="failed the checks twice: " + "; ".join(problems), first_problems=first)

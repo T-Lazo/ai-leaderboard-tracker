@@ -63,6 +63,7 @@ class ExplainRecord(BaseModel):
     prompt_version: int
     sources: dict[str, Literal["cache", "llm", "template"]]  # per model, where this run's text came from
     calls: int
+    retried: dict[str, str] = {}  # per model, why the LLM's first text was rejected (for tuning the prompt)
     warnings: list[str]
 
 
