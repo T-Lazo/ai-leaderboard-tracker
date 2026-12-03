@@ -94,13 +94,6 @@ function Profile({ bundle, model }: { bundle: ReleaseBundle; model: ModelResult 
               ))}
             </div>
           )}
-          {explanation && (
-            <p className="source-note muted">
-              {explanation.source === "llm"
-                ? `Written by an AI model (${explanation.writer}) from the numbers on this page, and checked against them.`
-                : "Written by code from the numbers on this page."}
-            </p>
-          )}
         </div>
         <div className="cats panel px">
           <h2>
