@@ -853,11 +853,6 @@ p {
   line-height: 1.6;
   color: var(--text);
 }
-.source-note {
-  font-size: 13px;
-  line-height: 1.45;
-  margin-top: auto;
-}
 .cats {
   padding: 24px 26px;
   display: flex;
