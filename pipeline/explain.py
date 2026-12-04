@@ -38,8 +38,9 @@ What the facts mean:
 - tied_with: the model directly above is less than tie_margin_points ahead, which is within LiveBench's margin of \
 error, so the two are effectively level.
 - field_rank is its position among all models in one category.
-- stands_out_most_in is the category where it is furthest ahead of the field compared with its own other \
-categories; its type is based on this. relative_weak_spot is the opposite.
+- stands_out_most_in is the category where it places highest in the field (a tie goes to the one where it is \
+furthest ahead compared with its own other categories); a specialist is named after it. relative_weak_spot is the \
+category where it is furthest behind the field compared with its own other categories.
 - best_in_field lists categories where it has the top score; joint_with names models with the same score.
 - cost_per_task is in US dollars, minutes_per_task in minutes. In compared_with, the first value of each pair is \
 this model's and the second is the other model's.
@@ -144,8 +145,8 @@ def template_text(facts: Facts) -> str:
     kind = facts["type"]
     if kind == "All-rounder":
         sentences.append(
-            f"It is an all-rounder: no category lags far behind its others, and it stands out most in "
-            f"{stand['category']}, where it is #{stand['field_rank']}."
+            f"It is an all-rounder: no category lags far behind its others, and its best place in the field is in "
+            f"{stand['category']}, at #{stand['field_rank']}."
         )
     elif kind == "Entry-level":
         sentences.append(
@@ -154,7 +155,7 @@ def template_text(facts: Facts) -> str:
         )
     else:
         sentences.append(
-            f"It is a {kind.lower()}: {stand['category']} is where it pulls furthest ahead of the field, "
+            f"It is a {kind.lower()}: {stand['category']} is where it places highest in the field, "
             f"at #{stand['field_rank']} of {of}."
         )
 

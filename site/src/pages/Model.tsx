@@ -216,21 +216,22 @@ function facts(model: ModelResult, field: ModelResult[]): ReactNode[] {
     out.push(
       <>
         <strong>Why “all-rounder”:</strong> it scores {rules.all_rounder_min_overall} or more overall and no category
-        lags far behind its others. Its relative best is {model.best_category} ({where(model.best_category)}).
+        lags far behind its others. Its best place in the field is in {model.best_category} ({where(model.best_category)}).
       </>,
     );
   } else if (model.model_type === "Entry-level") {
     out.push(
       <>
         <strong>Why “entry-level”:</strong> its overall score is under {rules.specialist_min_overall}, below most of the
-        field. Its strongest category is {model.best_category} ({where(model.best_category)}).
+        field. Its best place in the field is in {model.best_category} ({where(model.best_category)}).
       </>,
     );
   } else {
     out.push(
       <>
-        <strong>Why “{model.model_type.toLowerCase()}”:</strong> {model.best_category} is where it beats the field by
-        the most, compared with its other categories: {where(model.best_category)} there.
+        <strong>Why “{model.model_type.toLowerCase()}”:</strong> it scores {rules.specialist_min_overall} or more
+        overall without being an all-rounder, and {model.best_category} is where it places highest in the field:{" "}
+        {where(model.best_category)}.
       </>,
     );
   }

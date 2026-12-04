@@ -10,7 +10,7 @@ from pydantic import BaseModel
 from .config import Band, Config, Preset, Tier
 from .release import Category, Release
 
-RULES_VERSION = 2  # bump whenever a change here alters any output, so manifests show which rules built a page
+RULES_VERSION = 4  # bump whenever a change here alters any output, so manifests show which rules built a page
 
 
 class FamilyInfo(BaseModel):
@@ -34,7 +34,7 @@ class ModelResult(BaseModel):
     price_label: str | None
     speed_label: str | None
     model_type: str
-    best_category: str  # strongest relative to the field, even for all-rounders
+    best_category: str  # highest place in the field (a tie goes to the relatively strongest), even for all-rounders
     weakest_category: str
     one_liner: str
     field_ranks: dict[str, int]
@@ -202,26 +202,43 @@ def _phrase(category: str, config: Config) -> str:
     return text.phrase if text else category.lower()
 
 
-def _one_liner(model_type: str, best: str, price: str | None, speed: str | None, config: Config) -> str:
-    phrase = _phrase(best, config)
+def _join(items: list[str]) -> str:
+    return items[0] if len(items) == 1 else f"{', '.join(items[:-1])} and {items[-1]}"
+
+
+def _one_liner(
+    model_type: str, best: str, places: dict[str, int], price: str | None, speed: str | None, config: Config
+) -> str:
+    """Price and speed, then where the model places highest in the field (the same places the site's gold marks)."""
+    top = min(places.values(), default=None)
+    at = _join([_phrase(c, config) for c, p in places.items() if p == top]) if top else _phrase(best, config)
+    place = f"#{top}" if top else "its top place"
     if model_type == "Entry-level":
         lead = " and ".join(x for x in (price, speed) if x)
-        body = f"An entry-level model; its best category is {phrase}."
+        body = f"An entry-level model; its best place is {place}, at {at}."
         return f"{lead[:1].upper()}{lead[1:]}. {body}" if lead else body
     lead = " and ".join(x for x in (speed, price) if x)
     body = (
-        "Strong in every category, with no big weak spot."
+        f"Strong in every category; best at {at}, {place} in the field."
         if model_type == "All-rounder"
-        else f"Stands out at {phrase}."
+        else f"Best at {at}, {place} in the field."
     )
     return f"{lead[:1].upper()}{lead[1:]}. {body}" if lead else body
 
 
-def _model_type(score: float, rel: dict[str, float], config: Config) -> tuple[str, str, str]:
-    best = max(rel, key=lambda name: rel[name])
+def _model_type(score: float, rel: dict[str, float], places: dict[str, int], config: Config) -> tuple[str, str, str]:
+    """The type label, the best category and the relative weak spot.
+
+    The best category is the model's highest place in the field, so the label agrees with the gold and the
+    one-liner; a tie at that place goes to the category it stands out most in. Whether a model is an all-rounder
+    still depends on how even its relative strengths are.
+    """
+    top = min(places.values(), default=None)
+    best = max([c for c in rel if places.get(c) == top] or rel, key=lambda name: rel[name])
+    strongest = max(rel, key=lambda name: rel[name])
     weakest = min(rel, key=lambda name: rel[name])
     rules = config.model_types
-    spread = rel[best] - rel[weakest]
+    spread = rel[strongest] - rel[weakest]
     if score >= rules.all_rounder_min_overall and spread < rules.all_rounder_max_spread:
         return "All-rounder", best, weakest
     if score >= rules.specialist_min_overall:
@@ -259,10 +276,10 @@ def compute_release(release: Release, config: Config, previous: Release | None =
         seconds = release.seconds_per_task.get(model_id) if release.seconds_per_task else None
         price = band_label(config.price_labels, cost_per_task)
         speed = band_label(config.speed_labels, seconds)
-        model_type, best, weakest = _model_type(score, relative[model_id], config)
+        field_ranks, joint = _field_ranks(release, model_id)
+        model_type, best, weakest = _model_type(score, relative[model_id], field_ranks, config)
         tier = tier_for(score, config)
         family = family_for(model_id, config)
-        field_ranks, joint = _field_ranks(release, model_id)
         previous_rank = previous_ranks.get(model_id)
 
         models.append(
@@ -284,7 +301,7 @@ def compute_release(release: Release, config: Config, previous: Release | None =
                 model_type=model_type,
                 best_category=best,
                 weakest_category=weakest,
-                one_liner=_one_liner(model_type, best, price, speed, config),
+                one_liner=_one_liner(model_type, best, field_ranks, price, speed, config),
                 field_ranks=field_ranks,
                 joint_field_ranks=sorted(joint),
                 previous_rank=previous_rank,

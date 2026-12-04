@@ -71,8 +71,9 @@ export function HowPage() {
         <h2>Model types and one-liners</h2>
         <p>
           Each model's type and one-line description are worked out by code from its scores, never invented. A{" "}
-          <strong>specialist</strong> is a model whose best category stands out from its others more than the rest of
-          the field's do. An <strong>all-rounder</strong> scores {config.model_types.all_rounder_min_overall} or more
+          <strong>specialist</strong> scores {config.model_types.specialist_min_overall} or more without being an
+          all-rounder, and is named after the category where it places highest among all models (the places the gold
+          marks). An <strong>all-rounder</strong> scores {config.model_types.all_rounder_min_overall} or more
           with no big weak spot. Below {config.model_types.specialist_min_overall} overall, a model is{" "}
           <strong>entry-level</strong>. Price and speed labels come from LiveBench's cost and time per task.
         </p>
