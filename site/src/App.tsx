@@ -32,10 +32,10 @@ function Layout() {
             </NavLink>
             <NavLink to="/releases">Release log</NavLink>
             <NavLink to="/how">How scoring works</NavLink>
-            <button type="button" className="pill" onClick={toggle} aria-pressed={!reduce}>
-              Motion: {reduce ? "off" : "on"}
-            </button>
           </nav>
+          <button type="button" className="motion-toggle" onClick={toggle} aria-pressed={!reduce}>
+            Motion: {reduce ? "off" : "on"}
+          </button>
         </div>
       </header>
       <main id="main" tabIndex={-1} style={{ outline: "none" }}>

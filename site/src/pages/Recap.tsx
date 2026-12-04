@@ -1,13 +1,17 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { Link, useParams } from "react-router-dom";
 import { config } from "../config";
 import { type ReleaseEvents, readEvents } from "../data/events";
 import { loadBundle, type ReleaseBundle, useLoaded } from "../data/load";
 import * as fmt from "../format";
 import type { ModelResult } from "../generated/pipeline";
-import { Crest, Fx, Segments } from "../ui/pixel";
+import { useMotion } from "../motion";
+import { TiltCard } from "../ui/tilt";
+import { Dethrone, hitTime, LAST_HIT } from "../ui/dethrone";
+import { rumble, stamp } from "../ui/fx";
+import { Crest, Segments } from "../ui/pixel";
 import { Await, Problem } from "../ui/Status";
-import { modelPath } from "./Leaderboard";
+import { findModel, modelPath } from "./Leaderboard";
 
 export function RecapPage() {
   const { date } = useParams();
@@ -38,13 +42,13 @@ function Recap({ bundle }: { bundle: ReleaseBundle }) {
   const previousTop = previous?.view.models.find((m) => m.id === leader?.previousLeader);
 
   return (
-    <div className="wrap page" style={{ gap: 36 }}>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: "12px 18px", alignItems: "center" }}>
-        <Link to="/" className="pixel-font" style={{ fontSize: 16, textDecoration: "none" }}>
+    <div className="wrap page" style={{ gap: 40 }}>
+      <div className="recap-head">
+        <Link to="/" className="back-link">
           ← Leaderboard
         </Link>
         <span className="eyebrow">Release recap · LiveBench, {fmt.releaseDate(release.date)}</span>
-        {release.revision > 1 && <span className="chip">UPDATED BY LIVEBENCH AFTER RELEASE</span>}
+        {release.revision > 1 && <span className="chip">Updated by LiveBench after release</span>}
       </div>
 
       <Hero bundle={bundle} events={events} top={top} />
@@ -74,7 +78,6 @@ function Recap({ bundle }: { bundle: ReleaseBundle }) {
               className="pill pill-choice"
               aria-pressed={r.date === release.date}
               aria-current={r.date === release.date ? "page" : undefined}
-              style={{ display: "inline-flex", alignItems: "center", textDecoration: "none" }}
             >
               {fmt.releaseDate(r.date)} · {r.models} models
             </Link>
@@ -87,13 +90,20 @@ function Recap({ bundle }: { bundle: ReleaseBundle }) {
 
 function Hero({ bundle, events, top }: { bundle: ReleaseBundle; events: ReleaseEvents; top: ModelResult }) {
   const leader = events.leader;
-  const dethroned = leader?.kind === "new_leader";
+  const loser = leader ? findModel(bundle, leader.previousLeader) : undefined;
+  const dethroned = leader?.kind === "new_leader" && loser !== undefined;
+  const { reduce } = useMotion();
+  const hero = useRef<HTMLElement>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (dethroned && !reduce) stamp(heading.current, hitTime(LAST_HIT) * 1000);
+  }, [dethroned, reduce]);
   let title: string;
   let text: React.ReactNode;
   const name = (id: string) => <strong className="mono">{id}</strong>;
 
   if (leader && dethroned) {
-    title = "DETHRONED!";
+    title = "Dethroned";
     text = (
       <>
         {top.is_new ? "A newcomer, " : ""}
@@ -102,7 +112,7 @@ function Hero({ bundle, events, top }: { bundle: ReleaseBundle; events: ReleaseE
       </>
     );
   } else if (leader) {
-    title = "TIED AT THE TOP";
+    title = "Tied at the top";
     text = (
       <>
         {name(leader.model)} moves into #1 ahead of {name(leader.previousLeader)}, but leads by only{" "}
@@ -110,27 +120,33 @@ function Hero({ bundle, events, top }: { bundle: ReleaseBundle; events: ReleaseE
       </>
     );
   } else if (bundle.previous) {
-    title = "STILL #1";
+    title = "Still #1";
     text = <>{name(top.id)} keeps the top spot from the last release.</>;
   } else {
-    title = "FIRST RELEASE";
+    title = "First release";
     text = <>{name(top.id)} is #1 in the first LiveBench release AI Arena has stored.</>;
   }
 
   return (
-    <section className="recap-hero" aria-labelledby="recap-h">
+    <section ref={hero} className="recap-hero" aria-labelledby="recap-h">
       <div className="recap-stage">
-        {dethroned && <Fx name="lightning" width={240} />}
-        <Crest cells={top.crest} color={top.family_color} cell={10} className={dethroned ? "px-gold" : "px"} />
+        {dethroned && loser ? (
+          <Dethrone
+            winner={{ crest: top.crest, color: top.family_color }}
+            loser={{ crest: loser.crest, color: loser.family_color }}
+            confetti
+            onHit={(s) => rumble(hero.current, s * 4, s * 180)}
+          />
+        ) : (
+          <Crest cells={top.crest} color={top.family_color} cell={16} className="px" />
+        )}
       </div>
       <div className="recap-copy">
-        <h1 id="recap-h" className="recap-title">
+        <h1 id="recap-h" ref={heading} className="recap-title">
           {title}
         </h1>
         <p className="recap-text">{text}</p>
-        {dethroned && <Fx name="achievement" width={330} alt="Achievement unlocked" />}
       </div>
-      {dethroned && <Fx name="confetti" width={200} className="recap-confetti" />}
     </section>
   );
 }
@@ -140,23 +156,21 @@ function Duel({ winner, loser, loserBefore }: { winner: ModelResult; loser: Mode
   return (
     <div className="duel panel px">
       <div className="duel-head">
-        <div style={{ display: "flex", flexDirection: "column", gap: 2, minWidth: 0 }}>
+        <div className="duel-side">
           <Link to={modelPath(loser.id)} className="model-name">
             {loser.id}
           </Link>
-          <span className="mono muted" style={{ fontSize: 12 }}>
+          <span className="mono muted">
             Previous #1 · {fmt.score(loser.overall)} now
             {loserBefore !== null && ` (${fmt.score(loserBefore)} last release)`}
           </span>
         </div>
-        <span className="pixel-font muted" style={{ fontSize: 18, textAlign: "center" }}>
-          VS
-        </span>
-        <div style={{ display: "flex", flexDirection: "column", gap: 2, textAlign: "right", minWidth: 0 }}>
-          <Link to={modelPath(winner.id)} className="model-name" style={{ color: "var(--gold)" }}>
+        <span className="duel-vs">vs</span>
+        <div className="duel-side" style={{ textAlign: "right" }}>
+          <Link to={modelPath(winner.id)} className="model-name gold">
             {winner.id}
           </Link>
-          <span className="mono muted" style={{ fontSize: 12 }}>
+          <span className="mono muted">
             New #1 · {fmt.score(winner.overall)}{" "}
             {winner.is_new ? "(new this release)" : winner.previous_rank ? `(was #${winner.previous_rank})` : ""}
           </span>
@@ -186,10 +200,8 @@ function Duel({ winner, loser, loserBefore }: { winner: ModelResult; loser: Mode
               <Segments value={a} count={20} highlight={!tie && diff < 0} reverse size="md" />
             </span>
             <span className="duel-mid">
-              <span className="pixel-font" style={{ fontSize: 14, whiteSpace: "nowrap" }}>
-                {c}
-              </span>
-              <span className="muted" style={{ fontSize: 10 }}>
+              <span className="name">{c}</span>
+              <span className="diff">
                 {tie ? "≈ tie" : diff > 0 ? `+${diff.toFixed(1)} ▶` : `◀ +${(-diff).toFixed(1)}`}
               </span>
             </span>
@@ -207,22 +219,16 @@ function Duel({ winner, loser, loserBefore }: { winner: ModelResult; loser: Mode
 function TopFive({ models }: { models: ModelResult[] }) {
   return (
     <div className="duel panel px">
-      <h2 className="pixel-font" style={{ fontSize: 20, fontWeight: 400 }}>
-        Top 5 this release
-      </h2>
+      <h2 className="panel-title">Top 5 this release</h2>
       {models.slice(0, 5).map((m) => (
-        <div key={m.id} style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          <span className="pixel-font" style={{ fontSize: 20, width: 24 }}>
-            {m.rank}
-          </span>
+        <div key={m.id} className="top-five-row">
+          <span style={{ width: 24 }}>{m.rank}</span>
           <Crest cells={m.crest} color={m.family_color} cell={5} />
           <Link to={modelPath(m.id)} className="model-name" style={{ flex: "1 1 auto" }}>
             {m.id}
           </Link>
           {m.tied && <span className="tied">≈ tied</span>}
-          <span className="pixel-font" style={{ fontSize: 20 }}>
-            {fmt.score(m.overall)}
-          </span>
+          <span>{fmt.score(m.overall)}</span>
         </div>
       ))}
     </div>
@@ -236,10 +242,8 @@ function LeadMeter({ lead, second, changed }: { lead: number; second: string; ch
   const clear = lead > tie;
   return (
     <div className={`meter-card panel ${clear ? "px-gold" : "px"}`}>
-      <h2 className="pixel-font" style={{ fontSize: 20, fontWeight: 400 }}>
-        {changed ? "Is it a real win?" : "How safe is #1?"}
-      </h2>
-      <p className="text-2" style={{ fontSize: 15, lineHeight: 1.5 }}>
+      <h2 className="panel-title">{changed ? "Is it a real win?" : "How safe is #1?"}</h2>
+      <p>
         LiveBench runs each test once, so scores wobble a little. We only call a new #1 when the lead is bigger than{" "}
         {tie} point.
       </p>
@@ -254,17 +258,13 @@ function LeadMeter({ lead, second, changed }: { lead: number; second: string; ch
           <span style={{ left: pct(lead), color: "var(--gold)" }}>{fmt.score(lead)}</span>
           <span style={{ right: 0, left: "auto", transform: "none" }}>{max} pts</span>
         </div>
-        <span className="mono muted" style={{ fontSize: 11 }}>
-          Striped area = tie zone (under {tie} point)
-        </span>
+        <span className="meter-note">Striped area = tie zone (under {tie} point)</span>
       </div>
-      <div style={{ display: "flex", alignItems: "baseline", gap: 12, marginTop: "auto" }}>
-        <span className={`pixel-font ${clear ? "gold" : ""}`} style={{ fontSize: 44 }}>
-          +{fmt.score(lead)}
-        </span>
-        <span className="text-2" style={{ fontSize: 15, lineHeight: 1.4 }}>
+      <div className="meter-result">
+        <span className={`lead ${clear ? "gold" : ""}`}>+{fmt.score(lead)}</span>
+        <p>
           points ahead of #2 {second}. {clear ? (changed ? "A clear win." : "A clear lead.") : "Inside the tie zone, so it's a shared lead."}
-        </span>
+        </p>
       </div>
     </div>
   );
@@ -278,7 +278,7 @@ function News({ events, byId }: { events: ReleaseEvents; byId: Map<string, Model
   if (newModels.length) {
     const shown = newModels.slice(0, 4);
     cards.push(
-      <div key="new" className="news-card panel px">
+      <TiltCard key="new" className="news-card panel px">
         <h3>
           {newModels.length} new {newModels.length === 1 ? "model" : "models"}
         </h3>
@@ -290,33 +290,30 @@ function News({ events, byId }: { events: ReleaseEvents; byId: Map<string, Model
           ))}
           {newModels.length > shown.length && <li className="muted">+{newModels.length - shown.length} more</li>}
         </ul>
-      </div>,
+      </TiltCard>,
     );
   }
   if (biggestGain) {
     cards.push(
-      <div key="gain" className="news-card panel px" style={{ flexDirection: "row", alignItems: "center", gap: 14 }}>
-        <div className="stack" style={{ gap: 8, minWidth: 0 }}>
-          <h3>Biggest gain</h3>
-          <Link to={modelPath(biggestGain.model)} className="model-name" style={{ fontSize: 14 }}>
-            {biggestGain.model}
-          </Link>
-          <p>
-            <span className="mono" style={{ color: "var(--up)" }}>
-              {fmt.points(biggestGain.change)}
-            </span>{" "}
-            points{harder ? ", while most models dropped" : ""}. Now #{rankOf(biggestGain.model)}.
-          </p>
-        </div>
-        <Fx name="level-up" width={132} className="fx" />
-      </div>,
+      <TiltCard key="gain" className="news-card panel px">
+        <h3>Biggest gain</h3>
+        <Link to={modelPath(biggestGain.model)} className="model-name">
+          {biggestGain.model}
+        </Link>
+        <p>
+          <span className="mono" style={{ color: "var(--up)" }}>
+            {fmt.points(biggestGain.change)}
+          </span>{" "}
+          points{harder ? ", while most models dropped" : ""}. Now #{rankOf(biggestGain.model)}.
+        </p>
+      </TiltCard>,
     );
   }
   if (biggestDrop) {
     cards.push(
-      <div key="drop" className="news-card panel px">
+      <TiltCard key="drop" className="news-card panel px">
         <h3>Biggest drop</h3>
-        <Link to={modelPath(biggestDrop.model)} className="model-name" style={{ fontSize: 14 }}>
+        <Link to={modelPath(biggestDrop.model)} className="model-name">
           {biggestDrop.model}
         </Link>
         <p>
@@ -325,24 +322,24 @@ function News({ events, byId }: { events: ReleaseEvents; byId: Map<string, Model
           </span>{" "}
           points. Now #{rankOf(biggestDrop.model)}.
         </p>
-      </div>,
+      </TiltCard>,
     );
   }
   if (harder) {
     cards.push(
-      <div key="harder" className="news-card panel px">
+      <TiltCard key="harder" className="news-card panel px">
         <h3>A harder release</h3>
         <p>
           {harder.lower} of {harder.returning} returning models scored lower, by about{" "}
           {Math.abs(harder.medianChange).toFixed(1)} points (median). LiveBench swapped in harder questions, so compare{" "}
           <strong>ranks</strong> within a release, not scores across releases.
         </p>
-      </div>,
+      </TiltCard>,
     );
   }
   if (categoryLeaders.length) {
     cards.push(
-      <div key="cats" className="news-card panel px">
+      <TiltCard key="cats" className="news-card panel px">
         <h3>New category leaders</h3>
         <ul>
           {categoryLeaders.map((c) => (
@@ -352,13 +349,13 @@ function News({ events, byId }: { events: ReleaseEvents; byId: Map<string, Model
             </li>
           ))}
         </ul>
-      </div>,
+      </TiltCard>,
     );
   }
 
   if (!cards.length) return null;
   return (
-    <section aria-label="What changed" className="news">
+    <section aria-label="What changed" className={`news news-${cards.length}`}>
       {cards}
     </section>
   );
