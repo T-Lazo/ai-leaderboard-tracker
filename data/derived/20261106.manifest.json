@@ -1,60 +1,60 @@
 {
   "date": "20261106",
-  "revision": 1,
-  "fetched_at": "2026-12-03T17:58:50+00:00",
+  "revision": 2,
+  "fetched_at": "2026-12-04T13:26:56+00:00",
   "upstream": {
     "table.csv": {
       "url": "https://livebench.ai/data/20261106/table.csv",
       "present": true,
-      "etag": "W/\"6b10d5ad-8a4\"",
-      "last_modified": "Thu, 03 Dec 2026 02:36:29 GMT",
-      "sha256": "c7579f662d73d0b552d90a647665e170e930d31ff1b6f9dbbf64b9b5c080b2a9",
-      "bytes": 2212
+      "etag": "W/\"6b12a900-903\"",
+      "last_modified": "Fri, 04 Dec 2026 11:50:24 GMT",
+      "sha256": "ee11484bf9cc22ace1e637f316be764e31d6581af977bd55fa10fe17b7a3b1fa",
+      "bytes": 2307
     },
     "categories.json": {
       "url": "https://livebench.ai/data/20261106/categories.json",
       "present": true,
-      "etag": "W/\"6b10d5ad-140\"",
-      "last_modified": "Thu, 03 Dec 2026 02:36:29 GMT",
+      "etag": "W/\"6b12a900-140\"",
+      "last_modified": "Fri, 04 Dec 2026 11:50:24 GMT",
       "sha256": "b5366a69719445fa91e970de6f248c666115bbc5d8b8d134f33bb5fcc399a7ce",
       "bytes": 320
     },
     "cost.csv": {
       "url": "https://livebench.ai/data/20261106/cost.csv",
       "present": true,
-      "etag": "W/\"6b10d5ad-1d39\"",
-      "last_modified": "Thu, 03 Dec 2026 02:36:29 GMT",
-      "sha256": "f80487aa7d893fec059184285c8dede3c89b90bc8acb4ab0dfcea70ed37b5ea7",
-      "bytes": 7481
+      "etag": "W/\"6b12a900-1e7f\"",
+      "last_modified": "Fri, 04 Dec 2026 11:50:24 GMT",
+      "sha256": "33776f871e2d55d57be941f66d92eb5b42f3aa4635989d4f8931036e164390c4",
+      "bytes": 7807
     },
     "llm_time.csv": {
       "url": "https://livebench.ai/data/20261106/llm_time.csv",
       "present": true,
-      "etag": "W/\"6b10d5ad-108f\"",
-      "last_modified": "Thu, 03 Dec 2026 02:36:29 GMT",
-      "sha256": "bf30ccff4eb345d26da8b70c66ec704bee505f131787ed982ec696e1edc725e7",
-      "bytes": 4239
+      "etag": "W/\"6b12a900-114e\"",
+      "last_modified": "Fri, 04 Dec 2026 11:50:24 GMT",
+      "sha256": "2402c9dbfaa23fa53ea0b6d0bf2f078860caa938ad718a52f9bf3eeb315f6cee",
+      "bytes": 4430
     },
     "breakdown.json": {
       "url": "https://livebench.ai/data/20261106/breakdown.json",
       "present": true,
-      "etag": "W/\"6b10d5ad-fbeb\"",
-      "last_modified": "Thu, 03 Dec 2026 02:36:29 GMT",
-      "sha256": "a7e7f3d46faad2f560c3aae9a9549a50beecd5c5bf68b66fda21b533c8e703ba",
-      "bytes": 64491
+      "etag": "W/\"6b12a900-10692\"",
+      "last_modified": "Fri, 04 Dec 2026 11:50:24 GMT",
+      "sha256": "8bc31eda6baa16f1a74e1dae01c29d408a30fb4d9805f70cfb950e9d979195e7",
+      "bytes": 67218
     },
     "notes.json": {
       "url": "https://livebench.ai/data/20261106/notes.json",
       "present": true,
-      "etag": "W/\"6b10d5ad-79b\"",
-      "last_modified": "Thu, 03 Dec 2026 02:36:29 GMT",
+      "etag": "W/\"6b12a900-79b\"",
+      "last_modified": "Fri, 04 Dec 2026 11:50:24 GMT",
       "sha256": "812556975b3e6306ad413a5be8918bd7990a8b43291e6955ee737939c4cc3a10",
       "bytes": 1947
     }
   },
   "rules_version": 2,
   "config_sha256": "029682e7fb2e86ef9ea6123c66e0b2a6f6d77ac99b7fc363e8beb1bb62608a06",
-  "pipeline_commit": "ab5dc27eb11860da8f6a44f3a618a1a493315f42",
+  "pipeline_commit": "5f5a8096973d6b4b4fa0fb48bba931e96de38271",
   "warnings": [],
   "explain": {
     "provider": "DeepSeek",
@@ -75,6 +75,7 @@
       "gemini-4-hydrogen": "llm",
       "claude-sonnet-5.5": "llm",
       "qwen4-max": "llm",
+      "minimax-m4": "llm",
       "muse-wonder-1.0": "llm",
       "deepseek-v4.1-flash-1017": "llm",
       "claude-haiku-5.5": "llm",
@@ -89,6 +90,7 @@
       "grok-4.6": "llm",
       "ergo-1.0": "llm",
       "inkling-2-small": "llm",
+      "qwen4-35b-a3b": "llm",
       "qwen3.8-max": "llm",
       "glm-5.3-flash": "llm",
       "gpt-6-luna": "llm",
@@ -105,7 +107,7 @@
       "mistral-large-4": "llm",
       "gemma-4-31b": "llm"
     },
-    "calls": 43,
+    "calls": 45,
     "retried": {},
     "warnings": []
   },
