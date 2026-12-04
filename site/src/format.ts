@@ -51,3 +51,14 @@ export function presetNote(preset: Preset, categories: Category[]): string {
   if (preset.max_cost_per_task != null) note += ` Only models under US$${preset.max_cost_per_task} per task.`;
   return note;
 }
+
+/** How many places in each category get a gold glow. */
+export const GLOW_PLACES = 5;
+
+/**
+ * Gold glow for a model's place in one category across the whole release: 1 (brightest) for first through
+ * `GLOW_PLACES` (faintest), 0 for everyone below and for a missing score. Models level on a score share a place.
+ */
+export function glowLevel(fieldRank: number | undefined): number {
+  return fieldRank !== undefined && fieldRank >= 1 && fieldRank <= GLOW_PLACES ? fieldRank : 0;
+}

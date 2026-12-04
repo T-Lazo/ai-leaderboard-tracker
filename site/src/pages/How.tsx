@@ -13,7 +13,7 @@ export function HowPage() {
     <div className="wrap page">
       <article className="prose">
         <p className="eyebrow">How scoring works</p>
-        <h1 className="hero-title" style={{ fontSize: 44 }}>
+        <h1 className="hero-title">
           Where the numbers come from
         </h1>
         <p>
@@ -37,7 +37,7 @@ export function HowPage() {
         <p>
           LiveBench runs each test <strong>once</strong>. Running it again would give slightly different scores, so a
           gap of a few hundredths of a point means nothing. We mark a model as <strong>≈ tied</strong> when it is less
-          than {config.tie_line} point behind the model above, and we only announce a new #1 ("Dethroned!") when the
+          than {config.tie_line} point behind the model above, and we only announce a new #1 ("Dethroned") when the
           new leader is more than {config.tie_line} point ahead.
         </p>
 

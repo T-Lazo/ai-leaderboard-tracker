@@ -46,12 +46,27 @@ export async function loadBundle(date?: string): Promise<ReleaseBundle | null> {
 
 export type Loaded<T> = { state: "loading" } | { state: "error"; error: Error } | { state: "ready"; value: T };
 
+// what each key last resolved to, so a page visited before renders in full on its first frame; that lets the
+// router put the scroll back where it was when you come back
+const settled = new Map<string, unknown>();
+
+/**
+ * Runs `load` once per `key` and reports its state. A key that has loaded before is ready straight away, with
+ * the value from last time.
+ */
 export function useLoaded<T>(load: () => Promise<T>, key: string): Loaded<T> {
-  const [result, setResult] = useState<{ key: string; loaded: Loaded<T> }>({ key, loaded: { state: "loading" } });
+  const [result, setResult] = useState<{ key: string; loaded: Loaded<T> }>(() => ({ key, loaded: known<T>(key) }));
   useEffect(() => {
+    if (settled.has(key)) {
+      setResult({ key, loaded: known<T>(key) });
+      return;
+    }
     let live = true;
     load().then(
-      (value) => live && setResult({ key, loaded: { state: "ready", value } }),
+      (value) => {
+        settled.set(key, value);
+        if (live) setResult({ key, loaded: { state: "ready", value } });
+      },
       (error: unknown) =>
         live && setResult({ key, loaded: { state: "error", error: error instanceof Error ? error : new Error(String(error)) } }),
     );
@@ -59,5 +74,9 @@ export function useLoaded<T>(load: () => Promise<T>, key: string): Loaded<T> {
       live = false;
     };
   }, [key]); // `load` is rebuilt every render; `key` says when it actually asks for something different
-  return result.key === key ? result.loaded : { state: "loading" };
+  return result.key === key ? result.loaded : known<T>(key);
+}
+
+function known<T>(key: string): Loaded<T> {
+  return settled.has(key) ? { state: "ready", value: settled.get(key) as T } : { state: "loading" };
 }

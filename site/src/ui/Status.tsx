@@ -14,7 +14,7 @@ export function Problem({ title, children }: { title: string; children?: ReactNo
   return (
     <div className="status stack" role="alert" style={{ alignItems: "center" }}>
       <p>{title}</p>
-      {children && <p className="text-2" style={{ fontFamily: "var(--sans)", fontSize: 16 }}>{children}</p>}
+      {children && <p className="text-2" style={{ fontSize: 16 }}>{children}</p>}
       <Link to="/">Back to the leaderboard</Link>
     </div>
   );

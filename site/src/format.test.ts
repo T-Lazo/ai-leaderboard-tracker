@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { presetById } from "./config";
-import { listJoin, points, presetNote, rankChange, releaseDate } from "./format";
+import { glowLevel, listJoin, points, presetNote, rankChange, releaseDate } from "./format";
 import type { Category } from "./generated/pipeline";
 
 const categories: Category[] = [
@@ -43,5 +43,22 @@ describe("format", () => {
     expect(presetNote(presetById("equal"), categories)).toBe("Every category counts the same.");
     expect(presetNote(presetById("coding"), categories)).toBe("Coding ×3, Long Agentic ×2, the rest ×1.");
     expect(presetNote(presetById("budget"), categories)).toMatch(/Only models under US\$1 per task\.$/);
+  });
+});
+
+describe("glowLevel", () => {
+  it("lights the top five in a category, brightest first", () => {
+    expect([1, 2, 3, 4, 5].map((r) => glowLevel(r))).toEqual([1, 2, 3, 4, 5]);
+  });
+
+  it("leaves the rest of the field and missing scores dark", () => {
+    expect(glowLevel(6)).toBe(0);
+    expect(glowLevel(40)).toBe(0);
+    expect(glowLevel(undefined)).toBe(0);
+  });
+
+  it("lets models level on a score share a glow", () => {
+    // two models joint first both have field rank 1; the next is rank 3
+    expect([1, 1, 3].map((r) => glowLevel(r))).toEqual([1, 1, 3]);
   });
 });
