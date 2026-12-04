@@ -104,10 +104,10 @@
         "minutes_per_task": null,
         "price_label": "pricey",
         "speed_label": null,
-        "model_type": "Long-task specialist",
-        "best_category": "Long Agentic",
+        "model_type": "Browser specialist",
+        "best_category": "Browser",
         "weakest_category": "Research",
-        "one_liner": "Pricey. Stands out at long agentic tasks.",
+        "one_liner": "Pricey. Best at browser tasks, #1 in the field.",
         "field_ranks": {
           "Long Agentic": 3,
           "Reasoning": 5,
@@ -179,7 +179,7 @@
         "model_type": "Long-task specialist",
         "best_category": "Long Agentic",
         "weakest_category": "Browser",
-        "one_liner": "Pricey. Stands out at long agentic tasks.",
+        "one_liner": "Pricey. Best at long agentic tasks and design tasks, #1 in the field.",
         "field_ranks": {
           "Long Agentic": 1,
           "Reasoning": 4,
@@ -249,7 +249,7 @@
         "model_type": "Long-task specialist",
         "best_category": "Long Agentic",
         "weakest_category": "Browser",
-        "one_liner": "Pricey. Stands out at long agentic tasks.",
+        "one_liner": "Pricey. Best at long agentic tasks, reasoning and data analysis, #2 in the field.",
         "field_ranks": {
           "Long Agentic": 2,
           "Reasoning": 2,
@@ -317,9 +317,9 @@
         "price_label": "affordable",
         "speed_label": null,
         "model_type": "All-rounder",
-        "best_category": "Long Agentic",
+        "best_category": "Data Analysis",
         "weakest_category": "Research",
-        "one_liner": "Affordable. Strong in every category, with no big weak spot.",
+        "one_liner": "Affordable. Strong in every category; best at reasoning and data analysis, #3 in the field.",
         "field_ranks": {
           "Long Agentic": 5,
           "Reasoning": 3,
@@ -386,10 +386,10 @@
         "minutes_per_task": null,
         "price_label": "mid-priced",
         "speed_label": null,
-        "model_type": "Long-task specialist",
-        "best_category": "Long Agentic",
+        "model_type": "Data specialist",
+        "best_category": "Data Analysis",
         "weakest_category": "Design",
-        "one_liner": "Mid-priced. Stands out at long agentic tasks.",
+        "one_liner": "Mid-priced. Best at reasoning and data analysis, #1 in the field.",
         "field_ranks": {
           "Long Agentic": 6,
           "Reasoning": 1,
@@ -457,9 +457,9 @@
         "price_label": "pricey",
         "speed_label": null,
         "model_type": "All-rounder",
-        "best_category": "Design",
+        "best_category": "Coding",
         "weakest_category": "Reasoning",
-        "one_liner": "Pricey. Strong in every category, with no big weak spot.",
+        "one_liner": "Pricey. Strong in every category; best at coding, #1 in the field.",
         "field_ranks": {
           "Long Agentic": 10,
           "Reasoning": 15,
@@ -527,10 +527,10 @@
         "minutes_per_task": null,
         "price_label": "mid-priced",
         "speed_label": null,
-        "model_type": "Long-task specialist",
-        "best_category": "Long Agentic",
+        "model_type": "Design specialist",
+        "best_category": "Design",
         "weakest_category": "Data Analysis",
-        "one_liner": "Mid-priced. Stands out at long agentic tasks.",
+        "one_liner": "Mid-priced. Best at design tasks, #2 in the field.",
         "field_ranks": {
           "Long Agentic": 4,
           "Reasoning": 7,
@@ -599,7 +599,7 @@
         "model_type": "Research specialist",
         "best_category": "Research",
         "weakest_category": "Data Analysis",
-        "one_liner": "Pricey. Stands out at research.",
+        "one_liner": "Pricey. Best at research, #1 in the field.",
         "field_ranks": {
           "Long Agentic": 8,
           "Reasoning": 8,
@@ -667,10 +667,10 @@
         "minutes_per_task": null,
         "price_label": "affordable",
         "speed_label": null,
-        "model_type": "Long-task specialist",
-        "best_category": "Long Agentic",
+        "model_type": "Browser specialist",
+        "best_category": "Browser",
         "weakest_category": "Research",
-        "one_liner": "Affordable. Stands out at long agentic tasks.",
+        "one_liner": "Affordable. Best at browser tasks, #4 in the field.",
         "field_ranks": {
           "Long Agentic": 7,
           "Reasoning": 21,
@@ -740,7 +740,7 @@
         "model_type": "Browser specialist",
         "best_category": "Browser",
         "weakest_category": "Long Agentic",
-        "one_liner": "Affordable. Stands out at browser tasks.",
+        "one_liner": "Affordable. Best at browser tasks, #1 in the field.",
         "field_ranks": {
           "Long Agentic": 26,
           "Reasoning": 21,
@@ -811,7 +811,7 @@
         "model_type": "All-rounder",
         "best_category": "Design",
         "weakest_category": "Reasoning",
-        "one_liner": "Low-cost. Strong in every category, with no big weak spot.",
+        "one_liner": "Low-cost. Strong in every category; best at coding and design tasks, #4 in the field.",
         "field_ranks": {
           "Long Agentic": 12,
           "Reasoning": 20,
@@ -882,7 +882,7 @@
         "model_type": "Research specialist",
         "best_category": "Research",
         "weakest_category": "Design",
-        "one_liner": "Mid-priced. Stands out at research.",
+        "one_liner": "Mid-priced. Best at research, #2 in the field.",
         "field_ranks": {
           "Long Agentic": 10,
           "Reasoning": 12,
@@ -955,7 +955,7 @@
         "model_type": "Research specialist",
         "best_category": "Research",
         "weakest_category": "Long Agentic",
-        "one_liner": "Low-cost. Stands out at research.",
+        "one_liner": "Low-cost. Best at research, #4 in the field.",
         "field_ranks": {
           "Long Agentic": 25,
           "Reasoning": 28,
@@ -1026,7 +1026,7 @@
         "model_type": "Browser specialist",
         "best_category": "Browser",
         "weakest_category": "Data Analysis",
-        "one_liner": "Pricey. Stands out at browser tasks.",
+        "one_liner": "Pricey. Best at browser tasks, #3 in the field.",
         "field_ranks": {
           "Long Agentic": 17,
           "Reasoning": 19,
@@ -1093,7 +1093,7 @@
         "model_type": "All-rounder",
         "best_category": "Reasoning",
         "weakest_category": "Coding",
-        "one_liner": "Affordable. Strong in every category, with no big weak spot.",
+        "one_liner": "Affordable. Strong in every category; best at reasoning, #10 in the field.",
         "field_ranks": {
           "Long Agentic": 14,
           "Reasoning": 10,
@@ -1159,10 +1159,10 @@
         "minutes_per_task": null,
         "price_label": "mid-priced",
         "speed_label": null,
-        "model_type": "Browser specialist",
-        "best_category": "Browser",
+        "model_type": "Reasoning specialist",
+        "best_category": "Reasoning",
         "weakest_category": "Research",
-        "one_liner": "Mid-priced. Stands out at browser tasks.",
+        "one_liner": "Mid-priced. Best at reasoning, #5 in the field.",
         "field_ranks": {
           "Long Agentic": 15,
           "Reasoning": 5,
@@ -1233,7 +1233,7 @@
         "model_type": "Design specialist",
         "best_category": "Design",
         "weakest_category": "Data Analysis",
-        "one_liner": "Affordable. Stands out at design tasks.",
+        "one_liner": "Affordable. Best at design tasks, #6 in the field.",
         "field_ranks": {
           "Long Agentic": 9,
           "Reasoning": 39,
@@ -1302,7 +1302,7 @@
         "model_type": "Browser specialist",
         "best_category": "Browser",
         "weakest_category": "Research",
-        "one_liner": "Mid-priced. Stands out at browser tasks.",
+        "one_liner": "Mid-priced. Best at browser tasks, #11 in the field.",
         "field_ranks": {
           "Long Agentic": 16,
           "Reasoning": 12,
@@ -1373,9 +1373,9 @@
         "price_label": "mid-priced",
         "speed_label": null,
         "model_type": "All-rounder",
-        "best_category": "Research",
+        "best_category": "Reasoning",
         "weakest_category": "Long Agentic",
-        "one_liner": "Mid-priced. Strong in every category, with no big weak spot.",
+        "one_liner": "Mid-priced. Strong in every category; best at reasoning, #8 in the field.",
         "field_ranks": {
           "Long Agentic": 23,
           "Reasoning": 8,
@@ -1445,7 +1445,7 @@
         "model_type": "Browser specialist",
         "best_category": "Browser",
         "weakest_category": "Reasoning",
-        "one_liner": "Low-cost. Stands out at browser tasks.",
+        "one_liner": "Low-cost. Best at browser tasks, #8 in the field.",
         "field_ranks": {
           "Long Agentic": 19,
           "Reasoning": 43,
@@ -1511,10 +1511,10 @@
         "minutes_per_task": null,
         "price_label": "affordable",
         "speed_label": null,
-        "model_type": "Browser specialist",
-        "best_category": "Browser",
+        "model_type": "Data specialist",
+        "best_category": "Data Analysis",
         "weakest_category": "Research",
-        "one_liner": "Affordable. Stands out at browser tasks.",
+        "one_liner": "Affordable. Best at data analysis, #12 in the field.",
         "field_ranks": {
           "Long Agentic": 24,
           "Reasoning": 15,
@@ -1585,7 +1585,7 @@
         "model_type": "Research specialist",
         "best_category": "Research",
         "weakest_category": "Reasoning",
-        "one_liner": "Mid-priced. Stands out at research.",
+        "one_liner": "Mid-priced. Best at research, #5 in the field.",
         "field_ranks": {
           "Long Agentic": 13,
           "Reasoning": 38,
@@ -1654,7 +1654,7 @@
         "model_type": "Browser specialist",
         "best_category": "Browser",
         "weakest_category": "Long Agentic",
-        "one_liner": "Low-cost. Stands out at browser tasks.",
+        "one_liner": "Low-cost. Best at browser tasks, #4 in the field.",
         "field_ranks": {
           "Long Agentic": 32,
           "Reasoning": 37,
@@ -1724,7 +1724,7 @@
         "model_type": "Design specialist",
         "best_category": "Design",
         "weakest_category": "Coding",
-        "one_liner": "Mid-priced. Stands out at design tasks.",
+        "one_liner": "Mid-priced. Best at design tasks, #12 in the field.",
         "field_ranks": {
           "Long Agentic": 27,
           "Reasoning": 21,
@@ -1796,7 +1796,7 @@
         "model_type": "Browser specialist",
         "best_category": "Browser",
         "weakest_category": "Reasoning",
-        "one_liner": "Low-cost. Stands out at browser tasks.",
+        "one_liner": "Low-cost. Best at browser tasks, #11 in the field.",
         "field_ranks": {
           "Long Agentic": 35,
           "Reasoning": 46,
@@ -1866,7 +1866,7 @@
         "model_type": "Research specialist",
         "best_category": "Research",
         "weakest_category": "Long Agentic",
-        "one_liner": "Affordable. Stands out at research.",
+        "one_liner": "Affordable. Best at research, #6 in the field.",
         "field_ranks": {
           "Long Agentic": 37,
           "Reasoning": 27,
@@ -1936,7 +1936,7 @@
         "model_type": "Design specialist",
         "best_category": "Design",
         "weakest_category": "Research",
-        "one_liner": "Low-cost. Stands out at design tasks.",
+        "one_liner": "Low-cost. Best at design tasks, #8 in the field.",
         "field_ranks": {
           "Long Agentic": 18,
           "Reasoning": 40,
@@ -2006,7 +2006,7 @@
         "model_type": "Coding specialist",
         "best_category": "Coding",
         "weakest_category": "Browser",
-        "one_liner": "Low-cost. Stands out at coding.",
+        "one_liner": "Low-cost. Best at coding, #19 in the field.",
         "field_ranks": {
           "Long Agentic": 29,
           "Reasoning": 26,
@@ -2075,7 +2075,7 @@
         "model_type": "Data specialist",
         "best_category": "Data Analysis",
         "weakest_category": "Research",
-        "one_liner": "Mid-priced. Stands out at data analysis.",
+        "one_liner": "Mid-priced. Best at data analysis, #5 in the field.",
         "field_ranks": {
           "Long Agentic": 20,
           "Reasoning": 15,
@@ -2146,7 +2146,7 @@
         "model_type": "Reasoning specialist",
         "best_category": "Reasoning",
         "weakest_category": "Data Analysis",
-        "one_liner": "Affordable. Stands out at reasoning.",
+        "one_liner": "Affordable. Best at reasoning, #18 in the field.",
         "field_ranks": {
           "Long Agentic": 34,
           "Reasoning": 18,
@@ -2215,7 +2215,7 @@
         "model_type": "Reasoning specialist",
         "best_category": "Reasoning",
         "weakest_category": "Long Agentic",
-        "one_liner": "Affordable. Stands out at reasoning.",
+        "one_liner": "Affordable. Best at reasoning and research, #25 in the field.",
         "field_ranks": {
           "Long Agentic": 36,
           "Reasoning": 25,
@@ -2284,7 +2284,7 @@
         "model_type": "Data specialist",
         "best_category": "Data Analysis",
         "weakest_category": "Research",
-        "one_liner": "Low-cost. Stands out at data analysis.",
+        "one_liner": "Low-cost. Best at data analysis, #21 in the field.",
         "field_ranks": {
           "Long Agentic": 33,
           "Reasoning": 31,
@@ -2355,7 +2355,7 @@
         "model_type": "Browser specialist",
         "best_category": "Browser",
         "weakest_category": "Long Agentic",
-        "one_liner": "Mid-priced. Stands out at browser tasks.",
+        "one_liner": "Mid-priced. Best at browser tasks, #25 in the field.",
         "field_ranks": {
           "Long Agentic": 41,
           "Reasoning": 29,
@@ -2421,10 +2421,10 @@
         "minutes_per_task": null,
         "price_label": "mid-priced",
         "speed_label": null,
-        "model_type": "Data specialist",
-        "best_category": "Data Analysis",
+        "model_type": "Design specialist",
+        "best_category": "Design",
         "weakest_category": "Coding",
-        "one_liner": "Mid-priced. Stands out at data analysis.",
+        "one_liner": "Mid-priced. Best at design tasks, #18 in the field.",
         "field_ranks": {
           "Long Agentic": 22,
           "Reasoning": 24,
@@ -2493,7 +2493,7 @@
         "model_type": "Data specialist",
         "best_category": "Data Analysis",
         "weakest_category": "Coding",
-        "one_liner": "Low-cost. Stands out at data analysis.",
+        "one_liner": "Low-cost. Best at data analysis, #13 in the field.",
         "field_ranks": {
           "Long Agentic": 27,
           "Reasoning": 32,
@@ -2564,7 +2564,7 @@
         "model_type": "Coding specialist",
         "best_category": "Coding",
         "weakest_category": "Browser",
-        "one_liner": "Low-cost. Stands out at coding.",
+        "one_liner": "Low-cost. Best at coding, #6 in the field.",
         "field_ranks": {
           "Long Agentic": 44,
           "Reasoning": 33,
@@ -2633,7 +2633,7 @@
         "model_type": "Reasoning specialist",
         "best_category": "Reasoning",
         "weakest_category": "Browser",
-        "one_liner": "Mid-priced. Stands out at reasoning.",
+        "one_liner": "Mid-priced. Best at reasoning, #11 in the field.",
         "field_ranks": {
           "Long Agentic": 21,
           "Reasoning": 11,
@@ -2703,7 +2703,7 @@
         "model_type": "Coding specialist",
         "best_category": "Coding",
         "weakest_category": "Research",
-        "one_liner": "Affordable. Stands out at coding.",
+        "one_liner": "Affordable. Best at coding, #20 in the field.",
         "field_ranks": {
           "Long Agentic": 37,
           "Reasoning": 42,
@@ -2774,7 +2774,7 @@
         "model_type": "Reasoning specialist",
         "best_category": "Reasoning",
         "weakest_category": "Long Agentic",
-        "one_liner": "Affordable. Stands out at reasoning.",
+        "one_liner": "Affordable. Best at reasoning, #14 in the field.",
         "field_ranks": {
           "Long Agentic": 42,
           "Reasoning": 14,
@@ -2844,7 +2844,7 @@
         "model_type": "Coding specialist",
         "best_category": "Coding",
         "weakest_category": "Data Analysis",
-        "one_liner": "Affordable. Stands out at coding.",
+        "one_liner": "Affordable. Best at coding, #23 in the field.",
         "field_ranks": {
           "Long Agentic": 39,
           "Reasoning": 36,
@@ -2913,7 +2913,7 @@
         "model_type": "Design specialist",
         "best_category": "Design",
         "weakest_category": "Browser",
-        "one_liner": "Mid-priced. Stands out at design tasks.",
+        "one_liner": "Mid-priced. Best at design tasks, #23 in the field.",
         "field_ranks": {
           "Long Agentic": 31,
           "Reasoning": 30,
@@ -2980,9 +2980,9 @@
         "price_label": "low-cost",
         "speed_label": null,
         "model_type": "Entry-level",
-        "best_category": "Research",
+        "best_category": "Browser",
         "weakest_category": "Design",
-        "one_liner": "Low-cost. An entry-level model; its best category is research.",
+        "one_liner": "Low-cost. An entry-level model; its best place is #34, at browser tasks.",
         "field_ranks": {
           "Long Agentic": 43,
           "Reasoning": 47,
@@ -3051,7 +3051,7 @@
         "model_type": "Entry-level",
         "best_category": "Research",
         "weakest_category": "Browser",
-        "one_liner": "Low-cost. An entry-level model; its best category is research.",
+        "one_liner": "Low-cost. An entry-level model; its best place is #20, at research.",
         "field_ranks": {
           "Long Agentic": 30,
           "Reasoning": 52,
@@ -3121,7 +3121,7 @@
         "model_type": "Entry-level",
         "best_category": "Research",
         "weakest_category": "Design",
-        "one_liner": "Affordable. An entry-level model; its best category is research.",
+        "one_liner": "Affordable. An entry-level model; its best place is #17, at research.",
         "field_ranks": {
           "Long Agentic": 45,
           "Reasoning": 50,
@@ -3191,7 +3191,7 @@
         "model_type": "Entry-level",
         "best_category": "Research",
         "weakest_category": "Design",
-        "one_liner": "Low-cost. An entry-level model; its best category is research.",
+        "one_liner": "Low-cost. An entry-level model; its best place is #32, at research.",
         "field_ranks": {
           "Long Agentic": 47,
           "Reasoning": 44,
@@ -3261,7 +3261,7 @@
         "model_type": "Entry-level",
         "best_category": "Coding",
         "weakest_category": "Browser",
-        "one_liner": "Affordable. An entry-level model; its best category is coding.",
+        "one_liner": "Affordable. An entry-level model; its best place is #27, at coding.",
         "field_ranks": {
           "Long Agentic": 46,
           "Reasoning": 41,
@@ -3332,7 +3332,7 @@
         "model_type": "Entry-level",
         "best_category": "Data Analysis",
         "weakest_category": "Browser",
-        "one_liner": "Affordable. An entry-level model; its best category is data analysis.",
+        "one_liner": "Affordable. An entry-level model; its best place is #19, at data analysis.",
         "field_ranks": {
           "Long Agentic": 40,
           "Reasoning": 34,
@@ -3401,7 +3401,7 @@
         "model_type": "Entry-level",
         "best_category": "Data Analysis",
         "weakest_category": "Browser",
-        "one_liner": "Affordable. An entry-level model; its best category is data analysis.",
+        "one_liner": "Affordable. An entry-level model; its best place is #28, at data analysis.",
         "field_ranks": {
           "Long Agentic": 50,
           "Reasoning": 49,
@@ -3470,7 +3470,7 @@
         "model_type": "Entry-level",
         "best_category": "Research",
         "weakest_category": "Design",
-        "one_liner": "Low-cost. An entry-level model; its best category is research.",
+        "one_liner": "Low-cost. An entry-level model; its best place is #32, at research.",
         "field_ranks": {
           "Long Agentic": 52,
           "Reasoning": 51,
@@ -3540,7 +3540,7 @@
         "model_type": "Entry-level",
         "best_category": "Data Analysis",
         "weakest_category": "Design",
-        "one_liner": "Mid-priced. An entry-level model; its best category is data analysis.",
+        "one_liner": "Mid-priced. An entry-level model; its best place is #35, at data analysis.",
         "field_ranks": {
           "Long Agentic": 48,
           "Reasoning": 45,
@@ -3609,7 +3609,7 @@
         "model_type": "Entry-level",
         "best_category": "Data Analysis",
         "weakest_category": "Research",
-        "one_liner": "Affordable. An entry-level model; its best category is data analysis.",
+        "one_liner": "Affordable. An entry-level model; its best place is #25, at data analysis.",
         "field_ranks": {
           "Long Agentic": 51,
           "Reasoning": 35,
@@ -3679,7 +3679,7 @@
         "model_type": "Entry-level",
         "best_category": "Browser",
         "weakest_category": "Reasoning",
-        "one_liner": "Affordable. An entry-level model; its best category is browser tasks.",
+        "one_liner": "Affordable. An entry-level model; its best place is #36, at browser tasks.",
         "field_ranks": {
           "Long Agentic": 54,
           "Reasoning": 54,
@@ -3746,7 +3746,7 @@
         "model_type": "Entry-level",
         "best_category": "Long Agentic",
         "weakest_category": "Data Analysis",
-        "one_liner": "Low-cost. An entry-level model; its best category is long agentic tasks.",
+        "one_liner": "Low-cost. An entry-level model; its best place is #49, at long agentic tasks and browser tasks.",
         "field_ranks": {
           "Long Agentic": 49,
           "Reasoning": 53,
@@ -3815,7 +3815,7 @@
         "model_type": "Entry-level",
         "best_category": "Reasoning",
         "weakest_category": "Coding",
-        "one_liner": "Affordable. An entry-level model; its best category is reasoning.",
+        "one_liner": "Affordable. An entry-level model; its best place is #48, at reasoning.",
         "field_ranks": {
           "Long Agentic": 53,
           "Reasoning": 48,
@@ -3882,9 +3882,9 @@
         "price_label": "low-cost",
         "speed_label": null,
         "model_type": "Entry-level",
-        "best_category": "Long Agentic",
+        "best_category": "Browser",
         "weakest_category": "Reasoning",
-        "one_liner": "Low-cost. An entry-level model; its best category is long agentic tasks.",
+        "one_liner": "Low-cost. An entry-level model; its best place is #51, at browser tasks.",
         "field_ranks": {
           "Long Agentic": 55,
           "Reasoning": 55,

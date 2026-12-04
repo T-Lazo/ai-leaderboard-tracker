@@ -52,9 +52,9 @@
       "bytes": 1741
     }
   },
-  "rules_version": 2,
+  "rules_version": 4,
   "config_sha256": "029682e7fb2e86ef9ea6123c66e0b2a6f6d77ac99b7fc363e8beb1bb62608a06",
-  "pipeline_commit": "ab5dc27eb11860da8f6a44f3a618a1a493315f42",
+  "pipeline_commit": "59c6fc65e18d94eb8d4d5abc2d20187155ad5958",
   "warnings": [
     "optional file llm_time.csv is missing"
   ],

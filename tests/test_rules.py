@@ -48,14 +48,17 @@ def test_cost_and_time_per_task(nov06_view: ReleaseView) -> None:
     assert (neon.price_label, neon.speed_label) == ("mid-priced", "slow")
 
 
+# a specialist is named after its highest place in the field, so the label agrees with the gold and the one-liner
 @pytest.mark.parametrize(
     ("model_id", "model_type"),
     [
-        ("gemini-4-neon", "Long-task specialist"),
+        # #1 at both browser and research: the tie goes to the one it stands out most in
+        ("gemini-4-neon", "Browser specialist"),
         ("gpt-6.2-astra", "All-rounder"),
         ("gpt-6.1-terra", "Browser specialist"),
         ("gemini-4-argon", "Reasoning specialist"),
-        ("glm-5.3-flash", "Data specialist"),
+        # its relative strength is data analysis (#26), but it places highest at design (#23)
+        ("glm-5.3-flash", "Design specialist"),
         ("gemma-4-31b", "Entry-level"),
     ],
 )
@@ -65,10 +68,15 @@ def test_model_types(nov06_view: ReleaseView, model_id: str, model_type: str) ->
 
 def test_one_liners(nov06_view: ReleaseView) -> None:
     models = by_id(nov06_view)
-    assert models["gemini-4-neon"].one_liner == "Slow and mid-priced. Stands out at long agentic tasks."
-    assert models["gpt-6.1-sol"].one_liner == "Fast and affordable. Strong in every category, with no big weak spot."
+    # the "best at" part names the model's highest place in the field (ties list every category at that place)
+    assert models["gemini-4-neon"].one_liner == (
+        "Slow and mid-priced. Best at browser tasks and research, #1 in the field."
+    )
+    assert models["gpt-6.1-sol"].one_liner == (
+        "Fast and affordable. Strong in every category; best at browser tasks, #2 in the field."
+    )
     assert models["gemma-4-31b"].one_liner == (
-        "Low-cost and medium speed. An entry-level model; its best category is long agentic tasks."
+        "Low-cost and medium speed. An entry-level model; its best place is #39, at design tasks."
     )
 
 
