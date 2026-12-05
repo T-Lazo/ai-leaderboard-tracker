@@ -3,6 +3,7 @@ import { useMotion } from "../motion";
 import * as effects from "../vendor/pixelfx/effects.js";
 import { type Beat, type Cue, FxStage } from "./fx";
 import { Crest, Crown } from "./pixel";
+import { Platform } from "./platform";
 import { spotlight } from "./spotlight";
 
 const HITS = effects.doubleSlash.act?.hits ?? [];
@@ -115,6 +116,7 @@ export function Dethrone({
           cues={[{ fx: spotlight, x: WINNER_X, y: FLOOR }]}
         />
       </span>
+      <Platform width={152} ground={H - FLOOR} />
       <span className="dethrone-fighter" style={at(WINNER_X)}>
         <Crest cells={winner.crest} color={winner.color} cell={cell} className="px-gold" />
       </span>

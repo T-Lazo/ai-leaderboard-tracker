@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 // In effect pixels (CSS scales them by --s): a lit gold edge, a stone face laid in bricks, and an underside
 // that steps in twice. Its top row is the ground the scene stands on (see .platform in styles.css).
 export const PLATFORM_HEIGHT = 16;
@@ -22,15 +24,18 @@ function rects(w: number): Rect[] {
   return out;
 }
 
-/** A floating stone stage for a scene's crests, `width` effect pixels wide. */
-export function Platform({ width }: { width: number }) {
+/**
+ * A floating stone stage for a scene's crests, `width` effect pixels wide, centred in the scene with its top row
+ * `ground` effect pixels up from the scene's bottom edge.
+ */
+export function Platform({ width, ground }: { width: number; ground: number }) {
   return (
     <svg
       className="platform"
       aria-hidden="true"
       viewBox={`0 0 ${width} ${PLATFORM_HEIGHT}`}
       shapeRendering="crispEdges"
-      style={{ width: `calc(${width}px * var(--s))` }}
+      style={{ width: `calc(${width}px * var(--s))`, "--ground": ground } as CSSProperties}
     >
       {rects(width).map(([x, y, w, h, fill]) => (
         <rect key={`${x}-${y}`} x={x} y={y} width={w} height={h} fill={fill} />

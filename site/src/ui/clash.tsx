@@ -1,6 +1,7 @@
 import * as effects from "../vendor/pixelfx/effects.js";
 import { FxStage } from "./fx";
 import { Crest, Crown } from "./pixel";
+import { Platform } from "./platform";
 
 // The stage is 176 by 96 effect pixels (CSS scales them by --s), with the ground 12 up from the bottom. The two
 // crests stand at either end; each beam leaves its crest's front edge at chest height and is cut off at the
@@ -8,6 +9,7 @@ import { Crest, Crown } from "./pixel";
 const W = 176;
 const H = 96;
 const MID = W / 2;
+const GROUND = 12;
 const CHEST = 70;
 const EDGE = 30; // the left crest's front edge; the right one's is W - EDGE
 // where the beam effect leaves its caster, relative to its origin
@@ -59,6 +61,7 @@ export function Clash({ left, right, className }: { left: Side; right: Side; cla
   const rightBeam = ramp(rightColor);
   return (
     <span className={`clash ${className ?? ""}`}>
+      <Platform width={172} ground={GROUND} />
       <FxStage
         className="clash-beam clash-beam-left"
         size={[MID, H]}
