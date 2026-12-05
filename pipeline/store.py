@@ -98,10 +98,19 @@ class ExplainCache(BaseModel):
     failures: dict[str, FailedFacts] = {}
 
 
+class IndexLeader(BaseModel):
+    id: str
+    family_color: str
+    crest: list[bool]
+
+
 class ReleaseEntry(BaseModel):
     date: str
     revision: int
     models: int
+    # how the #1 spot went this release: the first one stored, kept, taken clearly, or taken inside the tie zone
+    outcome: Literal["first", "held", "new_leader", "shared_lead"]
+    leader: IndexLeader | None
 
 
 class ReleaseIndex(BaseModel):

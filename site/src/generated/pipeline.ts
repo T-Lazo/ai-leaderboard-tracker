@@ -257,6 +257,15 @@ export interface FileRecord {
 }
 /**
  * This interface was referenced by `PipelineSchema`'s JSON-Schema
+ * via the `definition` "IndexLeader".
+ */
+export interface IndexLeader {
+  id: string;
+  family_color: string;
+  crest: boolean[];
+}
+/**
+ * This interface was referenced by `PipelineSchema`'s JSON-Schema
  * via the `definition` "Manifest".
  */
 export interface Manifest {
@@ -283,6 +292,8 @@ export interface ReleaseEntry {
   date: string;
   revision: number;
   models: number;
+  outcome: "first" | "held" | "new_leader" | "shared_lead";
+  leader: IndexLeader | null;
 }
 /**
  * This interface was referenced by `PipelineSchema`'s JSON-Schema
