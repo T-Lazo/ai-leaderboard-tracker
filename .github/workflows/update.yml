@@ -2,7 +2,7 @@ name: Update from LiveBench
 
 on:
   schedule:
-    - cron: "17 */6 * * *" # every 6 hours, off the hour to avoid GitHub's busiest minute
+    - cron: "17 * * * *" # hourly, off the hour to avoid GitHub's busiest minute
   workflow_dispatch:
 
 concurrency:
@@ -70,22 +70,34 @@ jobs:
         run: |
           if [ -n "$HOOK" ]; then curl --fail --silent --show-error -X POST "$HOOK" > /dev/null && echo "deploy hook called"; else echo "no VERCEL_DEPLOY_HOOK secret: Vercel's Git integration deploys this commit"; fi
 
+      # A release can stay blocked for days, so only speak up when the failed checks change: otherwise every
+      # hourly run would add a comment and a failure email saying the same thing.
       - name: Open or update the blocked-update issue
+        id: issue
         if: steps.run.outputs.status == 'blocked'
         env:
           GH_TOKEN: ${{ github.token }}
           TITLE: ${{ steps.run.outputs.issue_title }}
         run: |
+          checks() { grep -v '^Releases stored before it' | sed -e 's/[[:space:]]*$//' -e '/^$/d'; }
           number=$(gh issue list --state open --search "\"$TITLE\" in:title" --json number,title \
             --jq "map(select(.title == env.TITLE)) | .[0].number // empty")
-          if [ -n "$number" ]; then
-            gh issue comment "$number" --body-file "$RUNNER_TEMP/report.md"
-          else
+          if [ -z "$number" ]; then
             gh issue create --title "$TITLE" --body-file "$RUNNER_TEMP/report.md"
+            echo "news=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          last=$(gh issue view "$number" --json body,comments --jq '(.comments | last | .body) // .body')
+          if [ "$(printf '%s\n' "$last" | checks)" = "$(checks < "$RUNNER_TEMP/report.md")" ]; then
+            echo "Issue #$number already reports these failed checks; staying quiet."
+            echo "news=false" >> "$GITHUB_OUTPUT"
+          else
+            gh issue comment "$number" --body-file "$RUNNER_TEMP/report.md"
+            echo "news=true" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Fail the run if anything went wrong
-        if: steps.run.outputs.exit_code != '0'
+        if: steps.run.outputs.exit_code != '0' && !(steps.run.outputs.exit_code == '2' && steps.issue.outputs.news == 'false')
         run: |
           echo "pipeline exited with ${{ steps.run.outputs.exit_code }} (2 = blocked by validation)"
           exit 1

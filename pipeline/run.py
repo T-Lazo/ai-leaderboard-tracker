@@ -221,7 +221,7 @@ def _commit_message(stored: list[str], edited: str | None) -> str:
 def _blocked_report(blocked: ReleaseBlocked, stored: list[str]) -> str:
     lines = [
         f"LiveBench release **{blocked.date}** was **not published**: it failed validation.",
-        "The live site still shows the last good data. The pipeline retries on every run and comments here while it stays blocked.",
+        "The live site still shows the last good data. The pipeline retries every hour and comments here again only if the failed checks change.",
         "",
         "Failed checks:",
         *[f"- {reason}" for reason in blocked.reasons],
