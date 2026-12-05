@@ -9,6 +9,8 @@ export interface Cue {
   x: number;
   y: number;
   options?: Record<string, unknown>;
+  /** Start it again every so many seconds, so a one-shot keeps going on a looping stage. */
+  every?: number;
 }
 
 /** Something to run at a moment in the sequence, such as a shake. Skipped with motion off. */
@@ -56,11 +58,16 @@ export function FxStage({ cues, size, beats = [], freezes = [], delay = 0, still
     const frame = createFrame(w, h);
     const image = ctx.createImageData(w, h);
     const live: (FxInstance | null)[] = cues.map(() => null);
+    const born = cues.map((cue) => cue.at ?? 0);
 
     const advance = (clock: number, dt: number) => {
       cues.forEach((cue, i) => {
-        const start = cue.at ?? 0;
+        let start = born[i] ?? 0;
         if (clock < start) return;
+        if (cue.every && clock - start >= cue.every) {
+          start = born[i] = start + cue.every * Math.floor((clock - start) / cue.every);
+          live[i] = null;
+        }
         let fx = live[i];
         if (!fx) {
           fx = live[i] = createFx(cue.fx, { ...cue.options, x: cue.x, y: cue.y });
