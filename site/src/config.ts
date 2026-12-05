@@ -16,6 +16,18 @@ export function categoryText(name: string): CategoryText {
   return config.category_text[name] ?? GENERIC;
 }
 
+// the order categories are shown in on the leaderboard; one LiveBench adds later goes after these
+const DISPLAY_ORDER = ["Long Agentic", "Coding", "Design", "Reasoning", "Browser", "Data Analysis", "Research"];
+
+/** The categories in display order, whatever order the data lists them in. */
+export function inDisplayOrder<T extends { name: string }>(categories: T[]): T[] {
+  const place = (name: string) => {
+    const i = DISPLAY_ORDER.indexOf(name);
+    return i === -1 ? DISPLAY_ORDER.length : i;
+  };
+  return [...categories].sort((a, b) => place(a.name) - place(b.name));
+}
+
 export function presetById(id: string): Preset {
   const preset = config.presets.find((p) => p.id === id);
   if (!preset) throw new Error(`unknown preset ${id}`);

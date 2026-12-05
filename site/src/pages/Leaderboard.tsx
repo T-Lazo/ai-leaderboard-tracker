@@ -1,6 +1,6 @@
 import { type ReactNode, useEffect, useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { categoryText, config, presetById } from "../config";
+import { categoryText, config, inDisplayOrder, presetById } from "../config";
 import { readEvents } from "../data/events";
 import { loadBundle, type ReleaseBundle, useLoaded } from "../data/load";
 import * as fmt from "../format";
@@ -62,7 +62,8 @@ function tierRange(group: TierGroup): string {
 
 function Leaderboard({ bundle }: { bundle: ReleaseBundle }) {
   const { release } = bundle;
-  const { categories, models } = release.view;
+  const { models } = release.view;
+  const categories = useMemo(() => inDisplayOrder(release.view.categories), [release.view.categories]);
   // the chosen weights live in the address (?weights=coding), so Back returns to the same ordering
   const [params, setParams] = useSearchParams();
   const presetId = params.get("weights") ?? "official";
@@ -140,8 +141,9 @@ function Leaderboard({ bundle }: { bundle: ReleaseBundle }) {
         </p>
         <p className="legend">
           “≈ tied” means within {config.tie_line} point of the model above: LiveBench runs each test once, so we can't
-          call a winner. <span className="gold">Gold glow</span> marks the top {fmt.GLOW_PLACES} in each category
-          across all {models.length} models: brightest for #1, fading down to #{fmt.GLOW_PLACES}.
+          call a winner. <span className="gold">Gold glow</span> marks the top {fmt.GLOW_PLACES} scores, and the top{" "}
+          {fmt.GLOW_PLACES} in each category across all {models.length} models: brightest for #1, fading down to #
+          {fmt.GLOW_PLACES}.
         </p>
       </section>
 
@@ -273,10 +275,24 @@ function Delta({ model }: { model: ModelResult }) {
   );
 }
 
+const glowClass = (level: number) => (level ? `glow-${level}` : "");
+
 /** One column heading: an icon over a name, so every heading has the same shape and they line up. */
-function Head({ icon, label, title, left = false }: { icon?: string; label: string; title?: string; left?: boolean }) {
+function Head({
+  icon,
+  label,
+  title,
+  left = false,
+  className,
+}: {
+  icon?: string;
+  label: string;
+  title?: string;
+  left?: boolean;
+  className?: string;
+}) {
   return (
-    <th scope="col" title={title}>
+    <th scope="col" title={title} className={className}>
       <span className={left ? "head-cell left" : "head-cell"}>
         <span className="head-icon">{icon && <PixelIcon name={icon} />}</span>
         <span className="label">{label}</span>
@@ -286,7 +302,7 @@ function Head({ icon, label, title, left = false }: { icon?: string; label: stri
 }
 
 function Table({ categories, groups }: { categories: Category[]; groups: TierGroup[] }) {
-  const columns = 3 + categories.length + 4; // rank, crest, model · categories · cost, time, score, change
+  const columns = 4 + categories.length + 3; // rank, crest, model, score · categories · cost, time, change
   const minWidth = 52 + 46 + 260 + 76 * categories.length + 84 * 4;
   return (
     <div className="board-scroll">
@@ -295,10 +311,11 @@ function Table({ categories, groups }: { categories: Category[]; groups: TierGro
           <col style={{ width: 52 }} />
           <col style={{ width: 46 }} />
           <col />
+          <col style={{ width: 84 }} />
           {categories.map((c) => (
             <col key={c.name} style={{ width: 76 }} />
           ))}
-          {[0, 1, 2, 3].map((i) => (
+          {[0, 1, 2].map((i) => (
             <col key={i} style={{ width: 84 }} />
           ))}
         </colgroup>
@@ -309,12 +326,17 @@ function Table({ categories, groups }: { categories: Category[]; groups: TierGro
               <span className="visually-hidden">Crest</span>
             </th>
             <Head label="Model" left />
+            <Head
+              icon="sigma"
+              label="Score"
+              title="Weighted mean of the categories, using the weights picked above"
+              className="score-col"
+            />
             {categories.map((c) => (
               <Head key={c.name} icon={categoryText(c.name).icon} label={c.name} title={`${c.name}, scored 0 to 100`} />
             ))}
             <Head icon="coin" label="Cost per task" title="US dollars per task" />
             <Head icon="clock" label="Time per task" title="Minutes per task" />
-            <Head icon="sigma" label="Score" title="Weighted mean of the categories, using the weights picked above" />
             <Head icon="arrows" label="Rank change" title="Places moved since the last release" />
           </tr>
         </thead>
@@ -353,6 +375,7 @@ function Table({ categories, groups }: { categories: Category[]; groups: TierGro
                     <span className="one-liner">{model.one_liner}</span>
                   </span>
                 </td>
+                <td className={`big-score score-col ${glowClass(fmt.glowLevel(standing.rank))}`}>{fmt.score(standing.overall)}</td>
                 {categories.map((c) => {
                   const glow = fmt.glowLevel(model.field_ranks[c.name]);
                   return (
@@ -366,7 +389,6 @@ function Table({ categories, groups }: { categories: Category[]; groups: TierGro
                   {fmt.minutes(model.minutes_per_task)}
                   {model.minutes_per_task !== null && <span className="unit"> min</span>}
                 </td>
-                <td className="big-score">{fmt.score(standing.overall)}</td>
                 <td className="delta">
                   <Delta model={model} />
                 </td>

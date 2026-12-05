@@ -1027,6 +1027,10 @@ p {
   font-size: 18px;
   font-weight: 500;
 }
+/* the overall score leads the numbers: a gold heading and the same top-five glow as the categories */
+.board thead .score-col .label {
+  color: var(--gold);
+}
 .delta {
   font-family: var(--mono);
   font-size: 14px;
