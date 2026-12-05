@@ -7,6 +7,7 @@ import * as fmt from "../format";
 import type { Category, ModelResult, Standing } from "../generated/pipeline";
 import { standings } from "../ranking/standings";
 import { Dethrone } from "../ui/dethrone";
+import { Petals, Reign } from "../ui/reign";
 import { rumble } from "../ui/fx";
 import { Crest, PixelIcon, TierTile } from "../ui/pixel";
 import { TiltCard, usePointer } from "../ui/tilt";
@@ -175,17 +176,32 @@ function Headline({ bundle }: { bundle: ReleaseBundle }) {
   }
 
   const lead = second ? top.overall - second.overall : null;
+  if (!leader) {
+    return (
+      <TiltLink to={to} className="headline-card reigning panel px-gold">
+        <Petals className="headline-petals" />
+        <Reign crest={top.crest} color={top.family_color} />
+        <span className="headline-body">
+          <span className="headline-kicker">{bundle.previous ? "#1 this release · Still reigning" : "#1 this release"}</span>
+          <span className="headline-model">{top.id}</span>
+          <span className="headline-text">
+            {bundle.previous
+              ? `Keeps #1 from the last release${lead !== null ? `, ${fmt.score(lead)} points ahead of #2` : ""}.`
+              : `Leads the first release on record${lead !== null ? ` by ${fmt.score(lead)} points` : ""}.`}
+          </span>
+          <span className="headline-link">Release recap →</span>
+        </span>
+      </TiltLink>
+    );
+  }
+
   return (
     <TiltLink to={to} className="headline-card panel px">
       <span className="headline-body">
-        <span className="headline-kicker">{leader ? "New #1 · Tied at the top" : "#1 this release"}</span>
+        <span className="headline-kicker">New #1 · Tied at the top</span>
         <span className="headline-model">{top.id}</span>
         <span className="headline-text">
-          {leader
-            ? `Took #1 from ${leader.previousLeader}, but leads #2 by only ${fmt.score(leader.leadOverSecond)} points, so it's a shared lead.`
-            : bundle.previous
-              ? `Keeps #1 from the last release${lead !== null ? `, ${fmt.score(lead)} points ahead of #2` : ""}.`
-              : `Leads the first release on record${lead !== null ? ` by ${fmt.score(lead)} points` : ""}.`}
+          {`Took #1 from ${leader.previousLeader}, but leads #2 by only ${fmt.score(leader.leadOverSecond)} points, so it's a shared lead.`}
         </span>
         <span className="headline-link">Release recap →</span>
       </span>

@@ -643,6 +643,99 @@ p {
   translate: 0 0 44px;
 }
 
+/* --- the reigning #1: its crest wears the crown in front of a turning sun, blossoms drifting past -- */
+
+.reign {
+  position: relative;
+  flex: none;
+  display: block;
+  align-self: center;
+  width: calc(128px * var(--s));
+  height: calc(112px * var(--s));
+}
+/* the sun is centred behind the crest's head and crown (78 down the stage) and cut off at the ground (100
+   down), so its lower rays stay out of the text */
+.reign-sun {
+  position: absolute;
+  left: 0;
+  top: calc(14px * var(--s));
+  width: calc(128px * var(--s));
+  clip-path: inset(0 0 calc(42px * var(--s)) 0);
+}
+.reign-crest,
+.reign-crown {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+}
+.reign-crest {
+  bottom: calc(12px * var(--s));
+}
+.reign-crown {
+  --o: calc(var(--s) * 2px);
+  bottom: calc(38px * var(--s));
+  filter: drop-shadow(var(--o) 0 0 var(--on-gold)) drop-shadow(calc(var(--o) * -1) 0 0 var(--on-gold))
+    drop-shadow(0 var(--o) 0 var(--on-gold)) drop-shadow(0 calc(var(--o) * -1) 0 var(--on-gold));
+}
+/* the blossoms drift across the scene and settle on the ground the champion stands on, above the text.
+   Clipped with clip-path: overflow: hidden makes them vanish while the card tilts in 3D */
+.petals {
+  position: absolute;
+  clip-path: inset(0);
+  pointer-events: none;
+}
+.petals canvas {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--s) * -3px);
+  translate: -50% 0;
+  width: calc(320px * var(--s));
+  /* the scene is only so wide: on a card wider than it, its sides fade out in hard steps */
+  mask-image: linear-gradient(
+    to right,
+    transparent 0 3%,
+    rgb(0 0 0 / 0.33) 3% 6%,
+    rgb(0 0 0 / 0.66) 6% 9%,
+    #000 9% 91%,
+    rgb(0 0 0 / 0.66) 91% 94%,
+    rgb(0 0 0 / 0.33) 94% 97%,
+    transparent 97%
+  );
+}
+.headline-card.reigning {
+  --s: 2;
+  --pad: 24px;
+  flex-direction: column;
+  align-items: stretch;
+}
+.headline-card.reigning .headline-petals {
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(var(--pad) + 100px * var(--s));
+}
+.headline-card.reigning .headline-body {
+  position: relative;
+}
+/* just in front of the card's own background: anything behind it in 3D is hidden by it */
+.headline-card.pointer-on .headline-petals {
+  translate: 0 0 2px;
+}
+.headline-card.pointer-on .reign {
+  transform-style: preserve-3d;
+  translate: 0 0 16px;
+}
+.headline-card.pointer-on .reign-sun {
+  translate: 0 0 -8px;
+}
+.headline-card.pointer-on .reign-crest {
+  translate: -50% 0 20px;
+}
+.headline-card.pointer-on .reign-crown {
+  translate: -50% 0 36px;
+}
+
 /* --- category cards ------------------------------------------------------------------------- */
 
 .cat-grid {
@@ -1479,6 +1572,10 @@ p {
   }
   .headline-card.dethroned .dethrone {
     --s: 1.75;
+  }
+  .headline-card.reigning {
+    --s: 1.75;
+    --pad: 16px;
   }
   .cat-grid {
     grid-template-columns: minmax(0, 1fr);

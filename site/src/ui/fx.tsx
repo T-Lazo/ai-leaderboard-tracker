@@ -33,6 +33,8 @@ interface StageProps {
   delay?: number;
   /** With motion off, the moment to draw (seconds); unset draws nothing. */
   still?: number;
+  /** Keep playing looping effects for as long as the stage is on screen, instead of stopping at the end. */
+  loop?: boolean;
   className?: string;
   style?: CSSProperties;
 }
@@ -43,7 +45,7 @@ const STEP = 1 / 60;
  * Plays pixelfx effects live on one canvas, once per mount, so they replay on every visit (a finished GIF
  * doesn't). With motion off it draws a single frame and runs no beats.
  */
-export function FxStage({ cues, size, beats = [], freezes = [], delay = 0, still, className, style }: StageProps) {
+export function FxStage({ cues, size, beats = [], freezes = [], delay = 0, still, loop = false, className, style }: StageProps) {
   const { reduce } = useMotion();
   const canvas = useRef<HTMLCanvasElement>(null);
   const [w, h] = size;
@@ -80,7 +82,7 @@ export function FxStage({ cues, size, beats = [], freezes = [], delay = 0, still
       return;
     }
 
-    const end = Math.max(...cues.map((c) => (c.at ?? 0) + c.fx.meta.duration));
+    const end = loop ? Infinity : Math.max(...cues.map((c) => (c.at ?? 0) + c.fx.meta.duration));
     const pending = [...beats].sort((a, b) => a.at - b.at);
     const stops = [...freezes].sort((a, b) => a.at - b.at);
     let clock = 0;
@@ -109,13 +111,33 @@ export function FxStage({ cues, size, beats = [], freezes = [], delay = 0, still
       paint();
       if (clock < end || held > 0) raf = requestAnimationFrame(tick);
     };
-    const timer = window.setTimeout(() => (raf = requestAnimationFrame(tick)), delay * 1000);
+    let visible = true;
+    const start = () => {
+      if (raf || !visible) return;
+      last = 0;
+      raf = requestAnimationFrame(tick);
+    };
+    const timer = window.setTimeout(start, delay * 1000);
+    // a loop rests while it's scrolled out of view
+    const seen =
+      loop && typeof IntersectionObserver !== "undefined"
+      ? new IntersectionObserver(([entry]) => {
+          visible = entry?.isIntersecting ?? true;
+          if (visible) start();
+          else {
+            cancelAnimationFrame(raf);
+            raf = 0;
+          }
+        })
+      : null;
+    if (seen && canvas.current) seen.observe(canvas.current);
     return () => {
       window.clearTimeout(timer);
       cancelAnimationFrame(raf);
+      seen?.disconnect();
     };
     // cues and beats are rebuilt on each render: replay only on mount or when motion is switched
-  }, [reduce, w, h]);
+  }, [reduce, w, h, loop]);
 
   return <canvas ref={canvas} width={w} height={h} className={`pixel ${className ?? ""}`} style={style} aria-hidden="true" />;
 }
