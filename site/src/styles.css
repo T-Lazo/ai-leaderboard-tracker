@@ -472,8 +472,9 @@ p {
   bottom: 0;
   width: 100vw;
   height: 360px;
-  translate: -50% 0;
-  transform: perspective(420px) rotateX(58deg);
+  /* the centring shift lives in transform: next to a transform, the build's minifier drops a separate
+     translate, which left the floor starting at the middle of the screen */
+  transform: translateX(-50%) perspective(420px) rotateX(58deg);
   transform-origin: 50% 100%;
   overflow: hidden;
   pointer-events: none;
