@@ -87,7 +87,7 @@ export function HowPage() {
 
         <h2>Keeping it up to date</h2>
         <p>
-          A scheduled job checks LiveBench every 6 hours. A new release is checked before it's published here; if
+          A scheduled job checks LiveBench every hour. A new release is checked before it's published here; if
           anything looks wrong, the site keeps showing the last good release. AI Arena isn't affiliated with LiveBench.
         </p>
       </article>

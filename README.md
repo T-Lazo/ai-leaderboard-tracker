@@ -11,4 +11,4 @@
 AI Arena is a gamified, pixel-art leaderboard that shows which AI models are winning, and at what. It takes the
 results of [LiveBench](https://livebench.ai), a benchmark that tests every model on the same set of tasks, and
 turns them into plain-English rankings you can read in a minute, with every real score still on the page. It
-updates itself whenever LiveBench publishes a new release.
+checks LiveBench every hour and updates itself soon after a new release comes out.
