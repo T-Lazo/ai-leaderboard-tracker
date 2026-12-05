@@ -566,6 +566,24 @@ p {
 
 /* --- the dethroned moment: the successor (left, in the light) cuts down the old #1 (right) ------- */
 
+/* a scene's stone stage, floating under its crests: its top row is level with the ground they stand on */
+.platform {
+  position: absolute;
+  left: 50%;
+  bottom: calc((var(--ground) - 16) * var(--s) * 1px);
+  translate: -50% 0;
+  display: block;
+  filter: drop-shadow(0 calc(var(--s) * 6px) calc(var(--s) * 4px) rgb(0 0 0 / 0.55));
+}
+/* in a hero card the platform hangs below the scene, so the text keeps clear of it */
+.headline-card :is(.dethrone, .reign, .clash) {
+  margin-bottom: calc(var(--s) * 6px);
+}
+/* on tilt it sits just behind the crests */
+.headline-card.pointer-on .platform {
+  translate: -50% 0 4px;
+}
+
 .dethrone {
   --s: 1.75;
   position: relative;
@@ -710,11 +728,21 @@ p {
   flex-direction: column;
   align-items: stretch;
 }
+/* the blossoms drift across the whole card, but only come to rest on the champion's platform (112 wide):
+   anywhere else they're gone just before they'd land in mid-air */
 .headline-card.reigning .headline-petals {
   top: 0;
   left: 0;
   right: 0;
   height: calc(var(--pad) + 100px * var(--s));
+  mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000);
+  mask-size:
+    100% calc(100% - 6px * var(--s)),
+    calc(112px * var(--s)) calc(6px * var(--s));
+  mask-position:
+    0 0,
+    50% 100%;
+  mask-repeat: no-repeat;
 }
 .headline-card.reigning .headline-body {
   position: relative;
@@ -1144,15 +1172,6 @@ p {
 }
 .recap-stage .dethrone {
   --s: 2.5;
-}
-/* the scene's stone stage floats over the arena floor, its top row level with the ground the crests stand on */
-.recap-stage .platform {
-  position: absolute;
-  left: 50%;
-  bottom: calc((var(--ground) - 16) * var(--s) * 1px);
-  translate: -50% 0;
-  display: block;
-  filter: drop-shadow(0 calc(var(--s) * 6px) calc(var(--s) * 4px) rgb(0 0 0 / 0.55));
 }
 /* the blossoms fall around the champion and settle on its ground, fading out in hard steps at the sides */
 /* exactly as wide as the platform (112), so they come to rest on its stone, not in mid-air: in the air they

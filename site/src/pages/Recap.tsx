@@ -11,7 +11,6 @@ import { Dethrone, hitTime, LAST_HIT } from "../ui/dethrone";
 import { rumble, stamp } from "../ui/fx";
 import { NightSky } from "../ui/night";
 import { Crest, Segments } from "../ui/pixel";
-import { Platform } from "../ui/platform";
 import { Petals, Reign } from "../ui/reign";
 import { Await, Problem } from "../ui/Status";
 import { TiltCard } from "../ui/tilt";
@@ -144,10 +143,7 @@ function Hero({ bundle, events, top }: { bundle: ReleaseBundle; events: ReleaseE
 
   const rival = leader && !dethroned ? findModel(bundle, leader.second) : undefined;
   let scene: React.ReactNode;
-  // each scene's own stone stage: [width, ground height] in effect pixels
-  let stage: [number, number] | null = null;
   if (dethroned && loser) {
-    stage = [152, 10];
     scene = (
       <Dethrone
         winner={{ crest: top.crest, color: top.family_color }}
@@ -157,10 +153,8 @@ function Hero({ bundle, events, top }: { bundle: ReleaseBundle; events: ReleaseE
       />
     );
   } else if (rival) {
-    stage = [172, 12];
     scene = <Clash left={{ crest: top.crest, color: top.family_color }} right={{ crest: rival.crest, color: rival.family_color }} />;
   } else if (!leader) {
-    stage = [112, 12];
     scene = (
       <>
         <Petals className="recap-petals" />
@@ -174,10 +168,7 @@ function Hero({ bundle, events, top }: { bundle: ReleaseBundle; events: ReleaseE
   return (
     <section ref={hero} className="recap-hero" aria-labelledby="recap-h">
       <NightSky />
-      <div className="recap-stage" style={stage ? ({ "--ground": stage[1] } as React.CSSProperties) : undefined}>
-        {stage && <Platform width={stage[0]} />}
-        {scene}
-      </div>
+      <div className="recap-stage">{scene}</div>
       <div className="recap-copy">
         <h1 id="recap-h" ref={heading} className="recap-title">
           {title}
