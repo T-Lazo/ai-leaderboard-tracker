@@ -6,6 +6,7 @@ import { loadBundle, type ReleaseBundle, useLoaded } from "../data/load";
 import * as fmt from "../format";
 import type { Category, ModelResult, Standing } from "../generated/pipeline";
 import { standings } from "../ranking/standings";
+import { Clash } from "../ui/clash";
 import { Dethrone } from "../ui/dethrone";
 import { Petals, Reign } from "../ui/reign";
 import { rumble } from "../ui/fx";
@@ -195,13 +196,19 @@ function Headline({ bundle }: { bundle: ReleaseBundle }) {
     );
   }
 
+  const rival = findModel(bundle, leader.second);
   return (
-    <TiltLink to={to} className="headline-card panel px">
+    <TiltLink to={to} className={`headline-card panel px ${rival ? "clashing" : ""}`}>
+      {rival && (
+        <Clash left={{ crest: top.crest, color: top.family_color }} right={{ crest: rival.crest, color: rival.family_color }} />
+      )}
       <span className="headline-body">
         <span className="headline-kicker">New #1 · Tied at the top</span>
         <span className="headline-model">{top.id}</span>
         <span className="headline-text">
-          {`Took #1 from ${leader.previousLeader}, but leads #2 by only ${fmt.score(leader.leadOverSecond)} points, so it's a shared lead.`}
+          {leader.second === leader.previousLeader
+            ? `Took #1 from ${leader.previousLeader}, but leads it by only ${fmt.score(leader.leadOverSecond)} points, so it's a shared lead.`
+            : `Took #1 from ${leader.previousLeader}, but ${leader.second} is only ${fmt.score(leader.leadOverSecond)} points behind, so it's a shared lead.`}
         </span>
         <span className="headline-link">Release recap →</span>
       </span>

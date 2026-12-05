@@ -736,6 +736,81 @@ p {
   translate: -50% 0 36px;
 }
 
+/* --- tied at the top: two beams meet halfway and keep exploding, neither side gaining ---------- */
+
+.clash {
+  position: relative;
+  flex: none;
+  display: block;
+  align-self: center;
+  width: calc(176px * var(--s));
+  height: calc(96px * var(--s));
+}
+/* each beam runs on its own half, so it stops dead at the middle */
+.clash-beam {
+  position: absolute;
+  top: 0;
+  width: calc(88px * var(--s));
+}
+.clash-beam-left {
+  left: 0;
+}
+.clash-beam-right {
+  left: calc(88px * var(--s));
+}
+/* the explosion has room above the stage for its rings and is cut off at the ground */
+.clash-boom {
+  position: absolute;
+  left: 0;
+  top: calc(-48px * var(--s));
+  width: calc(176px * var(--s));
+  clip-path: inset(0 0 calc(12px * var(--s)) 0);
+  pointer-events: none;
+}
+.clash-crest,
+.clash-crown {
+  position: absolute;
+  translate: -50% 0;
+  display: flex;
+}
+.clash-crest {
+  bottom: calc(12px * var(--s));
+}
+.clash-crest-left {
+  left: calc(20px * var(--s));
+}
+.clash-crest-right {
+  left: calc(156px * var(--s));
+}
+.clash-crown {
+  --o: calc(var(--s) * 2px);
+  left: 50%;
+  bottom: calc(70px * var(--s));
+  filter: drop-shadow(var(--o) 0 0 var(--on-gold)) drop-shadow(calc(var(--o) * -1) 0 0 var(--on-gold))
+    drop-shadow(0 var(--o) 0 var(--on-gold)) drop-shadow(0 calc(var(--o) * -1) 0 var(--on-gold));
+}
+.headline-card.clashing {
+  --s: 2;
+  flex-direction: column;
+  align-items: stretch;
+}
+.headline-card.pointer-on .clash {
+  transform-style: preserve-3d;
+  translate: 0 0 16px;
+}
+.headline-card.pointer-on .clash-beam {
+  translate: 0 0 8px;
+}
+.headline-card.pointer-on .clash-crest {
+  translate: -50% 0 20px;
+}
+.headline-card.pointer-on .clash-boom {
+  translate: 0 0 28px;
+}
+.headline-card.pointer-on .clash-crown {
+  translate: -50% 0 36px;
+}
+
 /* --- category cards ------------------------------------------------------------------------- */
 
 .cat-grid {
@@ -1576,6 +1651,9 @@ p {
   .headline-card.reigning {
     --s: 1.75;
     --pad: 16px;
+  }
+  .headline-card.clashing {
+    --s: 1.75;
   }
   .cat-grid {
     grid-template-columns: minmax(0, 1fr);
