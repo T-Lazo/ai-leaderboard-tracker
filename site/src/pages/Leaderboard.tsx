@@ -8,6 +8,7 @@ import type { Category, ModelResult, Standing } from "../generated/pipeline";
 import { standings } from "../ranking/standings";
 import { Clash } from "../ui/clash";
 import { Dethrone } from "../ui/dethrone";
+import { NightSky } from "../ui/night";
 import { Petals, Reign } from "../ui/reign";
 import { rumble } from "../ui/fx";
 import { Crest, PixelIcon, TierTile } from "../ui/pixel";
@@ -79,12 +80,7 @@ function Leaderboard({ bundle }: { bundle: ReleaseBundle }) {
   return (
     <div className="wrap page">
       <section className="hero">
-        <div className="hero-sky" aria-hidden="true">
-          <div className="hero-stars" />
-        </div>
-        <div className="hero-floor" aria-hidden="true">
-          <div className="hero-floor-grid" />
-        </div>
+        <NightSky />
         <div className="hero-text">
           <p className="eyebrow">
             Latest LiveBench release · {fmt.releaseDate(release.date)} · {models.length} models

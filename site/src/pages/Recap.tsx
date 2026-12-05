@@ -4,13 +4,17 @@ import { config } from "../config";
 import { type ReleaseEvents, readEvents } from "../data/events";
 import { loadBundle, type ReleaseBundle, useLoaded } from "../data/load";
 import * as fmt from "../format";
-import type { ModelResult } from "../generated/pipeline";
+import type { ModelResult, ReleaseEntry } from "../generated/pipeline";
 import { useMotion } from "../motion";
-import { TiltCard } from "../ui/tilt";
+import { Clash } from "../ui/clash";
 import { Dethrone, hitTime, LAST_HIT } from "../ui/dethrone";
 import { rumble, stamp } from "../ui/fx";
+import { NightSky } from "../ui/night";
 import { Crest, Segments } from "../ui/pixel";
+import { Platform } from "../ui/platform";
+import { Petals, Reign } from "../ui/reign";
 import { Await, Problem } from "../ui/Status";
+import { TiltCard } from "../ui/tilt";
 import { findModel, modelPath } from "./Leaderboard";
 
 export function RecapPage() {
@@ -70,19 +74,13 @@ function Recap({ bundle }: { bundle: ReleaseBundle }) {
         <h2 id="log-h" className="section-title">
           Release log <small>· every LiveBench release AI Arena has stored</small>
         </h2>
-        <div className="release-list">
+        <ol className="release-log">
           {[...index.releases].reverse().map((r) => (
-            <Link
-              key={r.date}
-              to={`/releases/${r.date}`}
-              className="pill pill-choice"
-              aria-pressed={r.date === release.date}
-              aria-current={r.date === release.date ? "page" : undefined}
-            >
-              {fmt.releaseDate(r.date)} · {r.models} models
-            </Link>
+            <li key={r.date}>
+              <LogRow entry={r} current={r.date === release.date} />
+            </li>
           ))}
-        </div>
+        </ol>
       </section>
     </div>
   );
@@ -113,33 +111,72 @@ function Hero({ bundle, events, top }: { bundle: ReleaseBundle; events: ReleaseE
     );
   } else if (leader) {
     title = "Tied at the top";
-    text = (
-      <>
-        {name(leader.model)} moves into #1 ahead of {name(leader.previousLeader)}, but leads by only{" "}
-        {fmt.score(leader.leadOverSecond)} points: inside the {config.tie_line}-point tie zone, so it's a shared lead.
-      </>
-    );
+    const by = fmt.score(leader.leadOverSecond);
+    text =
+      leader.second === leader.previousLeader ? (
+        <>
+          {name(leader.model)} takes #1 from {name(leader.previousLeader)}, but leads it by only {by} points: inside
+          the {config.tie_line}-point tie zone, so it's a shared lead.
+        </>
+      ) : (
+        <>
+          {name(leader.model)} takes #1 from {name(leader.previousLeader)}, but {name(leader.second)} is only {by}{" "}
+          points behind: inside the {config.tie_line}-point tie zone, so it's a shared lead.
+        </>
+      );
   } else if (bundle.previous) {
     title = "Still #1";
-    text = <>{name(top.id)} keeps the top spot from the last release.</>;
+    const second = bundle.release.view.models[1];
+    const lead = second ? top.overall - second.overall : null;
+    text =
+      lead !== null && second && lead <= config.tie_line ? (
+        <>
+          {name(top.id)} keeps the top spot from the last release, but {name(second.id)} is only {fmt.score(lead)}{" "}
+          points behind: inside the {config.tie_line}-point tie zone, so it's a shared lead.
+        </>
+      ) : (
+        <>{name(top.id)} keeps the top spot from the last release.</>
+      );
   } else {
     title = "First release";
     text = <>{name(top.id)} is #1 in the first LiveBench release AI Arena has stored.</>;
   }
 
+  const rival = leader && !dethroned ? findModel(bundle, leader.second) : undefined;
+  let scene: React.ReactNode;
+  // each scene's own stone stage: [width, ground height] in effect pixels
+  let stage: [number, number] | null = null;
+  if (dethroned && loser) {
+    stage = [152, 10];
+    scene = (
+      <Dethrone
+        winner={{ crest: top.crest, color: top.family_color }}
+        loser={{ crest: loser.crest, color: loser.family_color }}
+        confetti
+        onHit={(s) => rumble(hero.current, s * 4, s * 180)}
+      />
+    );
+  } else if (rival) {
+    stage = [172, 12];
+    scene = <Clash left={{ crest: top.crest, color: top.family_color }} right={{ crest: rival.crest, color: rival.family_color }} />;
+  } else if (!leader) {
+    stage = [112, 12];
+    scene = (
+      <>
+        <Petals className="recap-petals" />
+        <Reign crest={top.crest} color={top.family_color} />
+      </>
+    );
+  } else {
+    scene = <Crest cells={top.crest} color={top.family_color} cell={16} className="px" />;
+  }
+
   return (
     <section ref={hero} className="recap-hero" aria-labelledby="recap-h">
-      <div className="recap-stage">
-        {dethroned && loser ? (
-          <Dethrone
-            winner={{ crest: top.crest, color: top.family_color }}
-            loser={{ crest: loser.crest, color: loser.family_color }}
-            confetti
-            onHit={(s) => rumble(hero.current, s * 4, s * 180)}
-          />
-        ) : (
-          <Crest cells={top.crest} color={top.family_color} cell={16} className="px" />
-        )}
+      <NightSky />
+      <div className="recap-stage" style={stage ? ({ "--ground": stage[1] } as React.CSSProperties) : undefined}>
+        {stage && <Platform width={stage[0]} />}
+        {scene}
       </div>
       <div className="recap-copy">
         <h1 id="recap-h" ref={heading} className="recap-title">
@@ -148,6 +185,37 @@ function Hero({ bundle, events, top }: { bundle: ReleaseBundle; events: ReleaseE
         <p className="recap-text">{text}</p>
       </div>
     </section>
+  );
+}
+
+const OUTCOMES: Record<ReleaseEntry["outcome"], string> = {
+  first: "First release",
+  held: "Still #1",
+  new_leader: "Dethroned",
+  shared_lead: "Tied at the top",
+};
+
+/** One release in the log: when, who was #1 and how they got there, and how many models took part. */
+function LogRow({ entry, current }: { entry: ReleaseEntry; current: boolean }) {
+  const { leader } = entry;
+  return (
+    <Link
+      to={`/releases/${entry.date}`}
+      className={`log-row panel ${current ? "px-gold" : "px"}`}
+      aria-current={current ? "page" : undefined}
+    >
+      <span className="log-date">{fmt.releaseDate(entry.date)}</span>
+      <span className="log-leader">
+        <span className="log-rank">#1</span>
+        {leader && <Crest cells={leader.crest} color={leader.family_color} cell={4} className="px" />}
+        <span className="log-name">{leader ? leader.id : "No models"}</span>
+      </span>
+      <span className={`log-outcome ${entry.outcome}`}>{OUTCOMES[entry.outcome]}</span>
+      <span className="log-size">
+        {entry.models} models{entry.revision > 1 && <span className="log-updated"> · updated</span>}
+      </span>
+      {current && <span className="log-here">You're here</span>}
+    </Link>
   );
 }
 
