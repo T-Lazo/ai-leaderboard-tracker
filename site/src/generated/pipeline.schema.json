@@ -524,6 +524,28 @@
       ],
       "type": "object"
     },
+    "IndexLeader": {
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "family_color": {
+          "type": "string"
+        },
+        "crest": {
+          "items": {
+            "type": "boolean"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "family_color",
+        "crest"
+      ],
+      "type": "object"
+    },
     "Manifest": {
       "properties": {
         "date": {
@@ -826,12 +848,33 @@
         },
         "models": {
           "type": "integer"
+        },
+        "outcome": {
+          "enum": [
+            "first",
+            "held",
+            "new_leader",
+            "shared_lead"
+          ],
+          "type": "string"
+        },
+        "leader": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/IndexLeader"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "required": [
         "date",
         "revision",
-        "models"
+        "models",
+        "outcome",
+        "leader"
       ],
       "type": "object"
     },

@@ -35,13 +35,13 @@ from pydantic import BaseModel
 
 from .config import DEFAULT_CONFIG, Config, load_config
 from .detect import detect
-from .diff import release_events
+from .diff import Event, release_events
 from .explain import ChatWriter, Writer, explain_view
 from .fakesite import FakeLiveBench
 from .livebench import ALL_FILES, FileRecord, download, make_client
 from .release import ReleaseBlocked, load_release
-from .rules import RULES_VERSION, compute_release
-from .store import DerivedRelease, Manifest, ReleaseEntry, Store
+from .rules import RULES_VERSION, ReleaseView, compute_release
+from .store import DerivedRelease, IndexLeader, Manifest, ReleaseEntry, Store
 
 EXIT_BLOCKED = 2
 
@@ -117,6 +117,15 @@ def _update(
     return Outcome(status="updated", stored=stored, commit_message=commit_message, report=_updated_report(store, stored, edited))
 
 
+def _index_entry(day: str, revision: int, models: int, view: ReleaseView, events: list[Event], first: bool) -> ReleaseEntry:
+    """One line of the release index: its size, its #1, and how that #1 got there."""
+    kinds = {e.kind for e in events}
+    outcome = "first" if first else next((k for k in ("new_leader", "shared_lead") if k in kinds), "held")
+    top = view.models[0] if view.models else None
+    leader = IndexLeader(id=top.id, family_color=top.family_color, crest=top.crest) if top else None
+    return ReleaseEntry(date=day, revision=revision, models=models, outcome=outcome, leader=leader)
+
+
 def _fetch_validate_store(client: httpx.Client, store: Store, day: str, sleep: Callable[[float], None]) -> None:
     previous_day = max((d for d in store.known_dates() if d < day), default=None)
     previous = store.load(previous_day) if previous_day else None
@@ -141,12 +150,12 @@ def rebuild_derived(store: Store, config: Config, from_date: str, pipeline_commi
     for i, day in enumerate(dates):
         release = releases[day]
         revision = store.revision(day)
-        entries.append(ReleaseEntry(date=day, revision=revision, models=len(release.scores)))
-        if day < from_date:
-            continue
         previous = releases[dates[i - 1]] if i else None
         view = compute_release(release, config, previous=previous)
         events = release_events(compute_release(previous, config), view, config) if previous else []
+        entries.append(_index_entry(day, revision, len(release.scores), view, events, first=previous is None))
+        if day < from_date:
+            continue
         meta = store.meta(day)
         if meta is None:
             raise RuntimeError(f"snapshot {day} has no _meta.json; the data folder is inconsistent")

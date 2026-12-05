@@ -4,17 +4,113 @@
     {
       "date": "20261014",
       "revision": 1,
-      "models": 55
+      "models": 55,
+      "outcome": "first",
+      "leader": {
+        "id": "claude-fable-5.1",
+        "family_color": "#E39A6E",
+        "crest": [
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          false,
+          true,
+          false,
+          false,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ]
+      }
     },
     {
       "date": "20261025",
       "revision": 1,
-      "models": 32
+      "models": 32,
+      "outcome": "held",
+      "leader": {
+        "id": "claude-fable-5.1",
+        "family_color": "#E39A6E",
+        "crest": [
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          false,
+          true,
+          false,
+          false,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ]
+      }
     },
     {
       "date": "20261106",
       "revision": 3,
-      "models": 45
+      "models": 45,
+      "outcome": "new_leader",
+      "leader": {
+        "id": "gemini-4-neon",
+        "family_color": "#7FAEFF",
+        "crest": [
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          true,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          true
+        ]
+      }
     }
   ]
 }

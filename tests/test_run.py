@@ -41,6 +41,8 @@ def test_first_run_backfills_every_release(site: FakeLiveBench, store: Store, co
 
     index = json.loads((store.root / "releases.json").read_text())
     assert index["latest"] == "20261106"
+    assert [r["outcome"] for r in index["releases"]] == ["first", "new_leader"]
+    assert index["releases"][-1]["leader"]["id"] == "gemini-4-neon"
     derived = json.loads((store.derived / "20261106.json").read_text())
     assert derived["view"]["models"][0]["id"] == "gemini-4-neon"
     assert "new_leader" in [e["kind"] for e in derived["events"]]
