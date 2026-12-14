@@ -9,18 +9,18 @@ type Rect = [x: number, y: number, w: number, h: number, fill: string];
 
 function rects(w: number): Rect[] {
   const out: Rect[] = [
-    [0, 0, w, 1, "#ffe29a"],
-    [0, 1, w, 2, "#f2c14e"],
-    [0, 3, w, 1, "#a36a12"],
-    [0, 4, w, 7, "#262233"],
-    [0, 7, w, 1, "#15141d"],
-    [0, 11, w, 1, "#5c3a0a"],
-    [4, 12, w - 8, 2, "#1b1720"],
-    [10, 14, w - 20, 2, "#121119"],
+    [0, 0, w, 1, "var(--plat-hi)"],
+    [0, 1, w, 2, "var(--plat-gold)"],
+    [0, 3, w, 1, "var(--plat-shadow)"],
+    [0, 4, w, 7, "var(--plat-stone)"],
+    [0, 7, w, 1, "var(--plat-mortar)"],
+    [0, 11, w, 1, "var(--plat-trim)"],
+    [4, 12, w - 8, 2, "var(--plat-under-1)"],
+    [10, 14, w - 20, 2, "var(--plat-under-2)"],
   ];
   // brick joints, every other course shifted by half a brick
-  for (let x = BRICK; x < w; x += BRICK) out.push([x, 4, 1, 3, "#15141d"]);
-  for (let x = BRICK / 2; x < w; x += BRICK) out.push([x, 8, 1, 3, "#15141d"]);
+  for (let x = BRICK; x < w; x += BRICK) out.push([x, 4, 1, 3, "var(--plat-mortar)"]);
+  for (let x = BRICK / 2; x < w; x += BRICK) out.push([x, 8, 1, 3, "var(--plat-mortar)"]);
   return out;
 }
 

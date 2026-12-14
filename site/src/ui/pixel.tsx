@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 
-const OFF = "var(--seg-off)";
+const OFF = "var(--crest-off)";
 
 /** 7×7 bitmaps for the table and category icons; category ones are keyed by the icon name in config.json. */
 const ICONS: Record<string, string[]> = {
@@ -15,6 +15,8 @@ const ICONS: Record<string, string[]> = {
   clock: ["0011100", "0100010", "1001001", "1001101", "1000001", "0100010", "0011100"],
   sigma: ["1111111", "0100000", "0010000", "0001000", "0010000", "0100000", "1111111"],
   arrows: ["0100010", "1110010", "0100010", "0100010", "0100010", "0100111", "0100010"],
+  sun: ["0001000", "1000001", "0011100", "1011101", "0011100", "1000001", "0001000"],
+  moon: ["0011100", "0111000", "1110000", "1110000", "1111000", "0111110", "0011100"],
   generic: ["1111111", "1000001", "1011101", "1010101", "1011101", "1000001", "1111111"],
 };
 
@@ -44,7 +46,7 @@ export function PixelIcon({ name, color = "var(--text-2)", cell = 3 }: { name: s
 }
 
 export function Crown({ cell = 5 }: { cell?: Cell }) {
-  return <Bitmap rows={CROWN} color="var(--gold)" cell={cell} />;
+  return <Bitmap rows={CROWN} color="var(--gold-fill)" cell={cell} />;
 }
 
 /** The model's 5×5 badge; `cells` comes from the pipeline, already mirrored. */
