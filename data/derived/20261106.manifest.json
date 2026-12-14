@@ -1,7 +1,7 @@
 {
   "date": "20261106",
-  "revision": 8,
-  "fetched_at": "2026-12-14T01:54:37+00:00",
+  "revision": 9,
+  "fetched_at": "2026-12-14T17:22:59+00:00",
   "upstream": {
     "table.csv": {
       "url": "https://livebench.ai/data/20261106/table.csv",
@@ -38,8 +38,8 @@
     "breakdown.json": {
       "url": "https://livebench.ai/data/20261106/breakdown.json",
       "present": true,
-      "etag": "W/\"6b1c9d19-1115b\"",
-      "last_modified": "Sat, 12 Dec 2026 01:02:17 GMT",
+      "etag": "W/\"6b1c9d1a-1115b\"",
+      "last_modified": "Sat, 12 Dec 2026 01:02:18 GMT",
       "sha256": "33e828326f390cc84b15748e5f1a8f231ca0b7c6ce7cd64da6838b8a1eff0610",
       "bytes": 69979
     },
@@ -54,7 +54,7 @@
   },
   "rules_version": 4,
   "config_sha256": "029682e7fb2e86ef9ea6123c66e0b2a6f6d77ac99b7fc363e8beb1bb62608a06",
-  "pipeline_commit": "7c0dd8939cdd8d4481876ea787a3d3cabb564eda",
+  "pipeline_commit": "7bc8cef9f4177da1b48d6125b240ce06c93e7bda",
   "warnings": [],
   "explain": {
     "provider": "DeepSeek",
