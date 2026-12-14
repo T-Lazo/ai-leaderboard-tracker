@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { type MouseEvent, useEffect } from "react";
 import { createBrowserRouter, Link, NavLink, Outlet, ScrollRestoration, useLocation, useRouteError } from "react-router-dom";
 import { loadIndex, loadManifest, useLoaded } from "./data/load";
 import { isoDate, releaseDate } from "./format";
@@ -7,15 +7,25 @@ import { HowPage } from "./pages/How";
 import { LeaderboardPage } from "./pages/Leaderboard";
 import { ModelPage } from "./pages/Model";
 import { RecapPage } from "./pages/Recap";
-import { Crown } from "./ui/pixel";
+import { useTheme } from "./theme";
+import { Crown, PixelIcon } from "./ui/pixel";
 import { Problem } from "./ui/Status";
 
 function Layout() {
   const { reduce, toggle } = useMotion();
+  const { theme, toggle: toggleTheme } = useTheme();
   const { pathname } = useLocation();
   useEffect(() => {
     document.getElementById("main")?.focus({ preventScroll: true });
   }, [pathname]);
+
+  const isLight = theme === "light";
+  const handleThemeToggle = (e: MouseEvent<HTMLButtonElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX || rect.left + rect.width / 2;
+    const y = e.clientY || rect.top + rect.height / 2;
+    toggleTheme({ x, y });
+  };
 
   return (
     <>
@@ -33,9 +43,21 @@ function Layout() {
             <NavLink to="/releases">Release log</NavLink>
             <NavLink to="/how">How scoring works</NavLink>
           </nav>
-          <button type="button" className="motion-toggle" onClick={toggle} aria-pressed={!reduce}>
-            Motion: {reduce ? "off" : "on"}
-          </button>
+          <div className="header-controls">
+            <button
+              type="button"
+              className="theme-toggle"
+              onClick={handleThemeToggle}
+              aria-pressed={isLight}
+              aria-label={isLight ? "Switch to dark night theme" : "Switch to light day theme"}
+            >
+              <PixelIcon name={isLight ? "sun" : "moon"} color="var(--gold)" cell={2} />
+              <span>{isLight ? "Day" : "Night"}</span>
+            </button>
+            <button type="button" className="motion-toggle" onClick={toggle} aria-pressed={!reduce}>
+              Motion: {reduce ? "off" : "on"}
+            </button>
+          </div>
         </div>
       </header>
       <main id="main" tabIndex={-1} style={{ outline: "none" }}>

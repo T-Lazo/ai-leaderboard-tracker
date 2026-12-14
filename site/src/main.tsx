@@ -11,15 +11,18 @@ import { createRoot } from "react-dom/client";
 import { RouterProvider } from "react-router-dom";
 import { router } from "./App";
 import { MotionProvider } from "./motion";
+import { ThemeProvider } from "./theme";
 
 const root = document.getElementById("root");
 if (!root) throw new Error("index.html is missing #root");
 
 createRoot(root).render(
   <StrictMode>
-    <MotionProvider>
-      <RouterProvider router={router} />
-      <Analytics />
-    </MotionProvider>
+    <ThemeProvider>
+      <MotionProvider>
+        <RouterProvider router={router} />
+        <Analytics />
+      </MotionProvider>
+    </ThemeProvider>
   </StrictMode>,
 );
