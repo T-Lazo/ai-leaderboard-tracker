@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useLocation, useParams } from "react-router-dom";
 import { config } from "../config";
 import { type ReleaseEvents, readEvents } from "../data/events";
 import { loadBundle, type ReleaseBundle, useLoaded } from "../data/load";
@@ -28,6 +28,9 @@ export function RecapPage() {
 
 function Recap({ bundle }: { bundle: ReleaseBundle }) {
   const { release, previous, index } = bundle;
+  const location = useLocation();
+  const fromSearch = (location.state as { fromSearch?: unknown } | null)?.fromSearch;
+  const backTo = typeof fromSearch === "string" && fromSearch.startsWith("?") ? `/${fromSearch}` : "/";
   const models = release.view.models;
   const events = readEvents(release.events);
   const byId = new Map(models.map((m) => [m.id, m]));
@@ -47,7 +50,7 @@ function Recap({ bundle }: { bundle: ReleaseBundle }) {
   return (
     <div className="wrap page" style={{ gap: 40 }}>
       <div className="recap-head">
-        <Link to="/" className="back-link">
+        <Link to={backTo} className="back-link">
           ← Leaderboard
         </Link>
         <span className="eyebrow">Release recap · LiveBench, {fmt.releaseDate(release.date)}</span>

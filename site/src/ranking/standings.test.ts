@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { config, presetById } from "../config";
+import { config, presetById, resolvePreset } from "../config";
 import parity from "../generated/parity.json";
 import type { Category, Standing } from "../generated/pipeline";
 import { type RankInput, standings } from "./standings";
@@ -28,4 +28,12 @@ describe("preset re-sort matches the pipeline exactly", () => {
       });
     }
   }
+});
+
+describe("resolvePreset", () => {
+  it("falls back to official for null or unknown query values", () => {
+    expect(resolvePreset(null).id).toBe("official");
+    expect(resolvePreset("not-a-preset").id).toBe("official");
+    expect(resolvePreset("budget").id).toBe("budget");
+  });
 });

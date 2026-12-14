@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { createBrowserRouter, Link, NavLink, Outlet, ScrollRestoration, useLocation } from "react-router-dom";
+import { createBrowserRouter, Link, NavLink, Outlet, ScrollRestoration, useLocation, useRouteError } from "react-router-dom";
 import { loadIndex, loadManifest, useLoaded } from "./data/load";
 import { isoDate, releaseDate } from "./format";
 import { useMotion } from "./motion";
@@ -72,16 +72,27 @@ function Footer() {
   );
 }
 
+function RouteError() {
+  const err = useRouteError();
+  const detail = err instanceof Error ? err.message : undefined;
+  return <Problem title="Something went wrong rendering this page.">{detail}</Problem>;
+}
+
 export const router = createBrowserRouter([
   {
     element: <Layout />,
     children: [
-      { path: "/", element: <LeaderboardPage /> },
-      { path: "/releases", element: <RecapPage /> },
-      { path: "/releases/:date", element: <RecapPage /> },
-      { path: "/models/:id", element: <ModelPage /> },
-      { path: "/how", element: <HowPage /> },
-      { path: "*", element: <Problem title="There's nothing at this address." /> },
+      {
+        errorElement: <RouteError />,
+        children: [
+          { path: "/", element: <LeaderboardPage /> },
+          { path: "/releases", element: <RecapPage /> },
+          { path: "/releases/:date", element: <RecapPage /> },
+          { path: "/models/:id", element: <ModelPage /> },
+          { path: "/how", element: <HowPage /> },
+          { path: "*", element: <Problem title="There's nothing at this address." /> },
+        ],
+      },
     ],
   },
 ]);
