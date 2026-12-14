@@ -33,3 +33,8 @@ export function presetById(id: string): Preset {
   if (!preset) throw new Error(`unknown preset ${id}`);
   return preset;
 }
+
+/** Looks up a preset from URL query input, falling back to the official preset on unknown values. */
+export function resolvePreset(id: string | null): Preset {
+  return (id ? config.presets.find((p) => p.id === id) : undefined) ?? presetById("official");
+}

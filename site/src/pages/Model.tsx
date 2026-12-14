@@ -1,5 +1,5 @@
-import { type ReactNode, useEffect } from "react";
-import { Link, useParams } from "react-router-dom";
+import { type ReactNode, useEffect, useState } from "react";
+import { Link, useLocation, useParams } from "react-router-dom";
 import { categoryText, config } from "../config";
 import { loadBundle, type ReleaseBundle, useLoaded } from "../data/load";
 import * as fmt from "../format";
@@ -27,6 +27,9 @@ export function ModelPage() {
 
 function Profile({ bundle, model }: { bundle: ReleaseBundle; model: ModelResult }) {
   const { release } = bundle;
+  const location = useLocation();
+  const fromSearch = (location.state as { fromSearch?: unknown } | null)?.fromSearch;
+  const backTo = typeof fromSearch === "string" && fromSearch.startsWith("?") ? `/${fromSearch}` : "/";
   const total = release.view.models.length;
   const explanation = release.explanations?.[model.id];
   const change = fmt.rankChange(model);
@@ -39,7 +42,7 @@ function Profile({ bundle, model }: { bundle: ReleaseBundle; model: ModelResult 
 
   return (
     <div className="wrap page" style={{ gap: 32 }}>
-      <Link to="/" className="back-link">
+      <Link to={backTo} className="back-link">
         ← Leaderboard
       </Link>
 
@@ -123,6 +126,7 @@ function Profile({ bundle, model }: { bundle: ReleaseBundle; model: ModelResult 
 }
 
 function Breakdown({ bundle, model }: { bundle: ReleaseBundle; model: ModelResult }) {
+  const [openKey, setOpenKey] = useState<string | null>(null);
   const breakdown = bundle.release.breakdown;
   if (!breakdown) return null;
   const cards = bundle.release.view.categories.flatMap((c) => {
@@ -148,29 +152,54 @@ function Breakdown({ bundle, model }: { bundle: ReleaseBundle; model: ModelResul
               <PixelIcon name={categoryText(card.name).icon} />
               {card.name}
             </div>
-            {card.parts.map((p) => (
-              <div key={p.name} className="part" title={p.gloss || undefined}>
-                <div className="part-line">
-                  <span className="part-name">{p.name}</span>
-                  <span className="part-value">
-                    {p.value === null ? "–" : p.value.toFixed(0)}{" "}
-                    <span className="muted">
-                      · {p.tasks} {p.tasks === 1 ? "task" : "tasks"}
+            {card.parts.map((p) => {
+              const key = `${card.name}:${p.name}`;
+              const expanded = openKey === key;
+              const body = (
+                <>
+                  <span className="part-line">
+                    <span className="part-name">{p.name}</span>
+                    <span className="part-value">
+                      {p.value === null ? "–" : p.value.toFixed(0)}{" "}
+                      <span className="muted">
+                        · {p.tasks} {p.tasks === 1 ? "task" : "tasks"}
+                      </span>
                     </span>
                   </span>
+                  <span className="mini" aria-hidden="true">
+                    <span className={p.value !== null && p.value >= 95 ? "best" : undefined} style={{ width: `${p.value ?? 0}%` }} />
+                  </span>
+                </>
+              );
+              if (!p.gloss) {
+                return (
+                  <div key={p.name} className="part">
+                    {body}
+                  </div>
+                );
+              }
+              return (
+                <div key={p.name} className="part">
+                  <button
+                    type="button"
+                    className="part-btn"
+                    title={p.gloss}
+                    aria-expanded={expanded}
+                    onClick={() => setOpenKey(expanded ? null : key)}
+                  >
+                    {body}
+                  </button>
+                  {expanded && <p className="part-gloss">{p.gloss}</p>}
                 </div>
-                <div className="mini" aria-hidden="true">
-                  <span className={p.value !== null && p.value >= 95 ? "best" : undefined} style={{ width: `${p.value ?? 0}%` }} />
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         ))}
         <div className="reading">
           <strong>Reading this</strong>
           <span>
             Each line is a group of related tasks inside the category, scored 0–100. The number after the dot is how many
-            tasks it covers. Hover a line for what it tests.
+            tasks it covers. Select or hover a line for what it tests.
           </span>
           <span>Bright bars are the groups where it scored 95 or more.</span>
         </div>

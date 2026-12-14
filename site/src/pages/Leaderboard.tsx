@@ -1,6 +1,6 @@
-import { type ReactNode, useEffect, useMemo } from "react";
-import { Link, useSearchParams } from "react-router-dom";
-import { categoryText, config, inDisplayOrder, presetById } from "../config";
+import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
+import { Link, useLocation, useSearchParams } from "react-router-dom";
+import { categoryText, config, inDisplayOrder, resolvePreset } from "../config";
 import { readEvents } from "../data/events";
 import { loadBundle, type ReleaseBundle, useLoaded } from "../data/load";
 import * as fmt from "../format";
@@ -65,11 +65,13 @@ function Leaderboard({ bundle }: { bundle: ReleaseBundle }) {
   const { models } = release.view;
   const categories = useMemo(() => inDisplayOrder(release.view.categories), [release.view.categories]);
   // the chosen weights live in the address (?weights=coding), so Back returns to the same ordering
+  const location = useLocation();
   const [params, setParams] = useSearchParams();
-  const presetId = params.get("weights") ?? "official";
+  const preset = resolvePreset(params.get("weights"));
+  const presetId = preset.id;
+  const fromSearch = presetId === "official" ? "" : location.search;
   const setPresetId = (id: string) =>
     setParams(id === "official" ? {} : { weights: id }, { replace: true, preventScrollReset: true });
-  const preset = presetById(presetId);
   const byId = useMemo(() => new Map(models.map((m) => [m.id, m])), [models]);
   const ranking = useMemo(() => standings(categories, models, preset, config), [categories, models, preset]);
   const groups = useMemo(() => groupByTier(ranking, byId), [ranking, byId]);
@@ -97,7 +99,7 @@ function Leaderboard({ bundle }: { bundle: ReleaseBundle }) {
             and every real number is still on the page.
           </p>
         </div>
-        <Headline bundle={bundle} />
+        <Headline bundle={bundle} fromSearch={fromSearch} />
       </section>
 
       <section aria-labelledby="cats-h" className="stack">
@@ -148,14 +150,14 @@ function Leaderboard({ bundle }: { bundle: ReleaseBundle }) {
       </section>
 
       <section aria-label="Leaderboard">
-        <Table categories={categories} groups={groups} />
-        <Cards categories={categories} groups={groups} />
+        <Table categories={categories} groups={groups} fromSearch={fromSearch} />
+        <Cards categories={categories} groups={groups} fromSearch={fromSearch} />
       </section>
     </div>
   );
 }
 
-function Headline({ bundle }: { bundle: ReleaseBundle }) {
+function Headline({ bundle, fromSearch }: { bundle: ReleaseBundle; fromSearch: string }) {
   const { release } = bundle;
   const events = readEvents(release.events);
   const leader = events.leader;
@@ -163,11 +165,12 @@ function Headline({ bundle }: { bundle: ReleaseBundle }) {
   const second = release.view.models[1];
   if (!top) return null;
   const to = `/releases/${release.date}`;
+  const linkState = fromSearch ? { fromSearch } : undefined;
 
   const loser = leader ? findModel(bundle, leader.previousLeader) : undefined;
   if (leader?.kind === "new_leader" && loser) {
     return (
-      <DethronedCard to={to} model={top} loser={loser}>
+      <DethronedCard to={to} state={linkState} model={top} loser={loser}>
         Took #1 from {leader.previousLeader} and leads #2 by {fmt.score(leader.leadOverSecond)} points. That's a clear
         lead, not a tie.
       </DethronedCard>
@@ -177,7 +180,7 @@ function Headline({ bundle }: { bundle: ReleaseBundle }) {
   const lead = second ? top.overall - second.overall : null;
   if (!leader) {
     return (
-      <TiltLink to={to} className="headline-card reigning panel px-gold">
+      <TiltLink to={to} state={linkState} className="headline-card reigning panel px-gold">
         <Petals className="headline-petals" />
         <Reign crest={top.crest} color={top.family_color} />
         <span className="headline-body">
@@ -196,7 +199,7 @@ function Headline({ bundle }: { bundle: ReleaseBundle }) {
 
   const rival = findModel(bundle, leader.second);
   return (
-    <TiltLink to={to} className={`headline-card panel px ${rival ? "clashing" : ""}`}>
+    <TiltLink to={to} state={linkState} className={`headline-card panel px ${rival ? "clashing" : ""}`}>
       {rival && (
         <Clash left={{ crest: top.crest, color: top.family_color }} right={{ crest: rival.crest, color: rival.family_color }} />
       )}
@@ -220,19 +223,31 @@ export function findModel(bundle: ReleaseBundle, id: string): ModelResult | unde
 }
 
 /** The hero card as a link that turns toward the pointer wherever it is on screen. */
-function TiltLink({ to, className, children }: { to: string; className: string; children: ReactNode }) {
+function TiltLink({ to, state, className, children }: { to: string; state?: { fromSearch: string }; className: string; children: ReactNode }) {
   const ref = usePointer<HTMLAnchorElement>({ follow: "screen" });
   return (
-    <Link ref={ref} to={to} className={`tilt ${className}`}>
+    <Link ref={ref} to={to} state={state} className={`tilt ${className}`}>
       {children}
     </Link>
   );
 }
 
-function DethronedCard({ to, model, loser, children }: { to: string; model: ModelResult; loser: ModelResult; children: ReactNode }) {
+function DethronedCard({
+  to,
+  state,
+  model,
+  loser,
+  children,
+}: {
+  to: string;
+  state?: { fromSearch: string };
+  model: ModelResult;
+  loser: ModelResult;
+  children: ReactNode;
+}) {
   const card = usePointer<HTMLAnchorElement>({ follow: "screen" });
   return (
-    <Link ref={card} to={to} className="tilt headline-card dethroned panel px-gold">
+    <Link ref={card} to={to} state={state} className="tilt headline-card dethroned panel px-gold">
       <Dethrone
         winner={{ crest: model.crest, color: model.family_color }}
         loser={{ crest: loser.crest, color: loser.family_color }}
@@ -301,107 +316,136 @@ function Head({
   );
 }
 
-function Table({ categories, groups }: { categories: Category[]; groups: TierGroup[] }) {
+function Table({ categories, groups, fromSearch }: { categories: Category[]; groups: TierGroup[]; fromSearch: string }) {
   const columns = 4 + categories.length + 3; // rank, crest, model, score · categories · cost, time, change
   const minWidth = 52 + 46 + 260 + 76 * categories.length + 84 * 4;
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [scrollState, setScrollState] = useState({ left: false, right: false });
+  const linkState = fromSearch ? { fromSearch } : undefined;
+
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const sync = () => {
+      const left = el.scrollLeft > 2;
+      const right = el.scrollWidth - el.clientWidth - el.scrollLeft > 2;
+      setScrollState((prev) => (prev.left === left && prev.right === right ? prev : { left, right }));
+    };
+    sync();
+    el.addEventListener("scroll", sync, { passive: true });
+    const ro = new ResizeObserver(sync);
+    ro.observe(el);
+    return () => {
+      el.removeEventListener("scroll", sync);
+      ro.disconnect();
+    };
+  }, [categories.length, groups.length]);
+
   return (
-    <div className="board-scroll">
-      <table className="board" style={{ minWidth }}>
-        <colgroup>
-          <col style={{ width: 52 }} />
-          <col style={{ width: 46 }} />
-          <col />
-          <col style={{ width: 84 }} />
-          {categories.map((c) => (
-            <col key={c.name} style={{ width: 76 }} />
-          ))}
-          {[0, 1, 2].map((i) => (
-            <col key={i} style={{ width: 84 }} />
-          ))}
-        </colgroup>
-        <thead>
-          <tr>
-            <Head label="Rank" />
-            <th scope="col">
-              <span className="visually-hidden">Crest</span>
-            </th>
-            <Head label="Model" left />
-            <Head
-              icon="sigma"
-              label="Score"
-              title="Weighted mean of the categories, using the weights picked above"
-              className="score-col"
-            />
+    <div
+      className="board-scroll-wrap"
+      data-scroll-left={scrollState.left ? "true" : undefined}
+      data-scroll-right={scrollState.right ? "true" : undefined}
+    >
+      <div ref={scrollRef} className="board-scroll">
+        <table className="board" style={{ minWidth }}>
+          <colgroup>
+            <col style={{ width: 52 }} />
+            <col style={{ width: 46 }} />
+            <col />
+            <col style={{ width: 84 }} />
             {categories.map((c) => (
-              <Head key={c.name} icon={categoryText(c.name).icon} label={c.name} title={`${c.name}, scored 0 to 100`} />
+              <col key={c.name} style={{ width: 76 }} />
             ))}
-            <Head icon="coin" label="Cost per task" title="US dollars per task" />
-            <Head icon="clock" label="Time per task" title="Minutes per task" />
-            <Head icon="arrows" label="Rank change" title="Places moved since the last release" />
-          </tr>
-        </thead>
-        {groups.map((group) => (
-          <tbody key={group.letter}>
-            <tr className="tier-row">
-              <th scope="rowgroup" colSpan={columns}>
-                <span className="tier-heading">
-                  <TierTile letter={group.letter} />
-                  <span className="name">{group.name}</span>
-                  <span className="range">{tierRange(group)}</span>
-                </span>
+            {[0, 1, 2].map((i) => (
+              <col key={i} style={{ width: 84 }} />
+            ))}
+          </colgroup>
+          <thead>
+            <tr>
+              <Head label="Rank" className="sticky-col sticky-rank" />
+              <th scope="col" className="sticky-col sticky-crest">
+                <span className="visually-hidden">Crest</span>
               </th>
+              <Head label="Model" left className="sticky-col sticky-model" />
+              <Head
+                icon="sigma"
+                label="Score"
+                title="Weighted mean of the categories, using the weights picked above"
+                className="score-col"
+              />
+              {categories.map((c) => (
+                <Head key={c.name} icon={categoryText(c.name).icon} label={c.name} title={`${c.name}, scored 0 to 100`} />
+              ))}
+              <Head icon="coin" label="Cost per task" title="US dollars per task" />
+              <Head icon="clock" label="Time per task" title="Minutes per task" />
+              <Head icon="arrows" label="Rank change" title="Places moved since the last release" />
             </tr>
-            {group.rows.map(({ standing, model }) => (
-              <tr key={model.id} className="model-row">
-                <td>
-                  <span className="rank">
-                    {standing.rank}
-                    {standing.tied && <span className="tied">≈ tied</span>}
+          </thead>
+          {groups.map((group) => (
+            <tbody key={group.letter}>
+              <tr className="tier-row">
+                <th scope="rowgroup" colSpan={columns}>
+                  <span className="tier-heading">
+                    <TierTile letter={group.letter} />
+                    <span className="name">{group.name}</span>
+                    <span className="range">{tierRange(group)}</span>
                   </span>
-                </td>
-                <td>
-                  <Crest cells={model.crest} color={model.family_color} />
-                </td>
-                <td className="model-col">
-                  <span className="model-cell">
-                    <span className="model-line">
-                      <Link to={modelPath(model.id)} className="model-name">
-                        {model.id}
-                      </Link>
-                      <span className="model-meta">
-                        {model.model_type} · {model.family} family
-                      </span>
-                    </span>
-                    <span className="one-liner">{model.one_liner}</span>
-                  </span>
-                </td>
-                <td className={`big-score score-col ${glowClass(fmt.glowLevel(standing.rank))}`}>{fmt.score(standing.overall)}</td>
-                {categories.map((c) => {
-                  const glow = fmt.glowLevel(model.field_ranks[c.name]);
-                  return (
-                    <td key={c.name} className={glow ? `num glow-${glow}` : "num"}>
-                      <CategoryValue model={model} category={c} />
-                    </td>
-                  );
-                })}
-                <td className="num">{fmt.cost(model.cost_per_task)}</td>
-                <td className="num text-2">
-                  {fmt.minutes(model.minutes_per_task)}
-                  {model.minutes_per_task !== null && <span className="unit"> min</span>}
-                </td>
-                <td className="delta">
-                  <Delta model={model} />
-                </td>
+                </th>
               </tr>
-            ))}
-          </tbody>
-        ))}
-      </table>
+              {group.rows.map(({ standing, model }) => (
+                <tr key={model.id} className="model-row">
+                  <td className="sticky-col sticky-rank">
+                    <span className="rank">
+                      {standing.rank}
+                      {standing.tied && <span className="tied">≈ tied</span>}
+                    </span>
+                  </td>
+                  <td className="sticky-col sticky-crest">
+                    <Crest cells={model.crest} color={model.family_color} />
+                  </td>
+                  <td className="model-col sticky-col sticky-model">
+                    <span className="model-cell">
+                      <span className="model-line">
+                        <Link to={modelPath(model.id)} state={linkState} className="model-name">
+                          {model.id}
+                        </Link>
+                        <span className="model-meta">
+                          {model.model_type} · {model.family} family
+                        </span>
+                      </span>
+                      <span className="one-liner">{model.one_liner}</span>
+                    </span>
+                  </td>
+                  <td className={`big-score score-col ${glowClass(fmt.glowLevel(standing.rank))}`}>{fmt.score(standing.overall)}</td>
+                  {categories.map((c) => {
+                    const glow = fmt.glowLevel(model.field_ranks[c.name]);
+                    return (
+                      <td key={c.name} className={glow ? `num glow-${glow}` : "num"}>
+                        <CategoryValue model={model} category={c} />
+                      </td>
+                    );
+                  })}
+                  <td className="num">{fmt.cost(model.cost_per_task)}</td>
+                  <td className="num text-2">
+                    {fmt.minutes(model.minutes_per_task)}
+                    {model.minutes_per_task !== null && <span className="unit"> min</span>}
+                  </td>
+                  <td className="delta">
+                    <Delta model={model} />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          ))}
+        </table>
+      </div>
     </div>
   );
 }
 
-function Cards({ categories, groups }: { categories: Category[]; groups: TierGroup[] }) {
+function Cards({ categories, groups, fromSearch }: { categories: Category[]; groups: TierGroup[]; fromSearch: string }) {
+  const linkState = fromSearch ? { fromSearch } : undefined;
   return (
     <div className="cards">
       {groups.map((group) => (
@@ -412,7 +456,7 @@ function Cards({ categories, groups }: { categories: Category[]; groups: TierGro
             <span className="range">{tierRange(group)}</span>
           </h3>
           {group.rows.map(({ standing, model }) => (
-            <Link key={model.id} to={modelPath(model.id)} className="card panel px">
+            <Link key={model.id} to={modelPath(model.id)} state={linkState} className="card panel px">
               <span className="card-top">
                 <span className="card-rank">{standing.rank}</span>
                 <Crest cells={model.crest} color={model.family_color} cell={4} />
