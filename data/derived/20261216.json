@@ -1,6 +1,6 @@
 {
   "date": "20261216",
-  "revision": 2,
+  "revision": 3,
   "view": {
     "date": "20261216",
     "categories": [
@@ -110,7 +110,7 @@
         "one_liner": "Slow and mid-priced. Best at research, #1 in the field.",
         "field_ranks": {
           "Long Agentic": 2,
-          "Reasoning": 12,
+          "Reasoning": 13,
           "Coding": 5,
           "Browser": 2,
           "Data Analysis": 2,
@@ -179,10 +179,10 @@
         "one_liner": "Medium speed and pricey. Best at long agentic tasks, research and design tasks, #1 in the field.",
         "field_ranks": {
           "Long Agentic": 1,
-          "Reasoning": 14,
+          "Reasoning": 15,
           "Coding": 4,
           "Browser": 7,
-          "Data Analysis": 8,
+          "Data Analysis": 9,
           "Research": 1,
           "Design": 1
         },
@@ -248,7 +248,7 @@
         "one_liner": "Medium speed and mid-priced. Best at coding and browser tasks, #1 in the field.",
         "field_ranks": {
           "Long Agentic": 3,
-          "Reasoning": 10,
+          "Reasoning": 11,
           "Coding": 1,
           "Browser": 1,
           "Data Analysis": 5,
@@ -320,7 +320,7 @@
           "Reasoning": 1,
           "Coding": 3,
           "Browser": 5,
-          "Data Analysis": 10,
+          "Data Analysis": 11,
           "Research": 8,
           "Design": 3
         },
@@ -386,7 +386,7 @@
         "one_liner": "Slow and pricey. Strong in every category; best at data analysis, #1 in the field.",
         "field_ranks": {
           "Long Agentic": 5,
-          "Reasoning": 6,
+          "Reasoning": 7,
           "Coding": 2,
           "Browser": 10,
           "Data Analysis": 1,
@@ -455,10 +455,10 @@
         "one_liner": "Medium speed and affordable. Strong in every category; best at design tasks, #4 in the field.",
         "field_ranks": {
           "Long Agentic": 6,
-          "Reasoning": 6,
+          "Reasoning": 7,
           "Coding": 6,
           "Browser": 6,
-          "Data Analysis": 9,
+          "Data Analysis": 10,
           "Research": 6,
           "Design": 4
         },
@@ -524,7 +524,7 @@
         "one_liner": "Medium speed and affordable. Best at browser tasks, #3 in the field.",
         "field_ranks": {
           "Long Agentic": 9,
-          "Reasoning": 15,
+          "Reasoning": 16,
           "Coding": 7,
           "Browser": 3,
           "Data Analysis": 6,
@@ -591,12 +591,12 @@
         "one_liner": "Medium speed and mid-priced. Strong in every category; best at data analysis, #4 in the field.",
         "field_ranks": {
           "Long Agentic": 8,
-          "Reasoning": 16,
+          "Reasoning": 17,
           "Coding": 11,
           "Browser": 12,
           "Data Analysis": 4,
           "Research": 11,
-          "Design": 14
+          "Design": 15
         },
         "joint_field_ranks": [
           "Research"
@@ -663,11 +663,13 @@
           "Reasoning": 3,
           "Coding": 10,
           "Browser": 4,
-          "Data Analysis": 30,
+          "Data Analysis": 31,
           "Research": 10,
           "Design": 6
         },
-        "joint_field_ranks": [],
+        "joint_field_ranks": [
+          "Reasoning"
+        ],
         "previous_rank": 14,
         "rank_change": 5,
         "is_new": false
@@ -721,18 +723,18 @@
         "minutes_per_task": 24,
         "price_label": "low-cost",
         "speed_label": "medium speed",
-        "model_type": "Reasoning specialist",
+        "model_type": "All-rounder",
         "best_category": "Reasoning",
         "weakest_category": "Research",
-        "one_liner": "Medium speed and low-cost. Best at reasoning, #4 in the field.",
+        "one_liner": "Medium speed and low-cost. Strong in every category; best at reasoning, #5 in the field.",
         "field_ranks": {
-          "Long Agentic": 15,
-          "Reasoning": 4,
+          "Long Agentic": 16,
+          "Reasoning": 5,
           "Coding": 12,
           "Browser": 14,
-          "Data Analysis": 14,
+          "Data Analysis": 15,
           "Research": 19,
-          "Design": 15
+          "Design": 16
         },
         "joint_field_ranks": [
           "Reasoning"
@@ -740,6 +742,76 @@
         "previous_rank": 17,
         "rank_change": 7,
         "is_new": false
+      },
+      {
+        "id": "mistral-5-flash",
+        "family": "Mistral",
+        "family_color": "#F5B13D",
+        "crest": [
+          false,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "scores": {
+          "Long Agentic": 46.3,
+          "Reasoning": 91.6,
+          "Coding": 66.3,
+          "Browser": 69.6,
+          "Data Analysis": 81.6,
+          "Research": 76.5,
+          "Design": 78.9
+        },
+        "overall": 69.96666666666667,
+        "rank": 11,
+        "tier": "C",
+        "tier_name": "Mid-range",
+        "tied": true,
+        "cost_per_task": 0.1380805150862069,
+        "minutes_per_task": 32,
+        "price_label": "low-cost",
+        "speed_label": "medium speed",
+        "model_type": "Reasoning specialist",
+        "best_category": "Reasoning",
+        "weakest_category": "Research",
+        "one_liner": "Medium speed and low-cost. Best at reasoning, #3 in the field.",
+        "field_ranks": {
+          "Long Agentic": 14,
+          "Reasoning": 3,
+          "Coding": 13,
+          "Browser": 16,
+          "Data Analysis": 7,
+          "Research": 27,
+          "Design": 13
+        },
+        "joint_field_ranks": [
+          "Data Analysis",
+          "Reasoning"
+        ],
+        "previous_rank": null,
+        "rank_change": null,
+        "is_new": true
       },
       {
         "id": "minimax-m4",
@@ -782,7 +854,7 @@
           "Design": 78.0
         },
         "overall": 69.88888888888889,
-        "rank": 11,
+        "rank": 12,
         "tier": "C",
         "tier_name": "Mid-range",
         "tied": true,
@@ -796,18 +868,18 @@
         "one_liner": "Medium speed and affordable. Best at long agentic tasks, #10 in the field.",
         "field_ranks": {
           "Long Agentic": 10,
-          "Reasoning": 19,
-          "Coding": 18,
-          "Browser": 17,
-          "Data Analysis": 17,
+          "Reasoning": 20,
+          "Coding": 19,
+          "Browser": 18,
+          "Data Analysis": 18,
           "Research": 11,
-          "Design": 13
+          "Design": 14
         },
         "joint_field_ranks": [
           "Research"
         ],
         "previous_rank": 16,
-        "rank_change": 5,
+        "rank_change": 4,
         "is_new": false
       },
       {
@@ -851,7 +923,7 @@
           "Design": 79.4
         },
         "overall": 69.32777777777777,
-        "rank": 12,
+        "rank": 13,
         "tier": "C",
         "tier_name": "Mid-range",
         "tied": true,
@@ -866,7 +938,7 @@
         "field_ranks": {
           "Long Agentic": 13,
           "Reasoning": 1,
-          "Coding": 27,
+          "Coding": 28,
           "Browser": 8,
           "Data Analysis": 3,
           "Research": 16,
@@ -876,7 +948,7 @@
           "Reasoning"
         ],
         "previous_rank": 15,
-        "rank_change": 3,
+        "rank_change": 2,
         "is_new": false
       },
       {
@@ -920,7 +992,7 @@
           "Design": 71.3
         },
         "overall": 67.76666666666668,
-        "rank": 13,
+        "rank": 14,
         "tier": "C",
         "tier_name": "Mid-range",
         "tied": false,
@@ -933,19 +1005,20 @@
         "weakest_category": "Design",
         "one_liner": "Fast and mid-priced. Best at research, #3 in the field.",
         "field_ranks": {
-          "Long Agentic": 14,
-          "Reasoning": 6,
-          "Coding": 20,
-          "Browser": 21,
+          "Long Agentic": 15,
+          "Reasoning": 7,
+          "Coding": 21,
+          "Browser": 22,
           "Data Analysis": 7,
           "Research": 3,
-          "Design": 27
+          "Design": 28
         },
         "joint_field_ranks": [
+          "Data Analysis",
           "Reasoning"
         ],
         "previous_rank": 18,
-        "rank_change": 5,
+        "rank_change": 4,
         "is_new": false
       },
       {
@@ -989,7 +1062,7 @@
           "Design": 80.2
         },
         "overall": 67.60555555555555,
-        "rank": 14,
+        "rank": 15,
         "tier": "C",
         "tier_name": "Mid-range",
         "tied": true,
@@ -1002,17 +1075,17 @@
         "weakest_category": "Research",
         "one_liner": "Fast and low-cost. Best at design tasks, #9 in the field.",
         "field_ranks": {
-          "Long Agentic": 20,
-          "Reasoning": 13,
-          "Coding": 14,
-          "Browser": 18,
-          "Data Analysis": 13,
+          "Long Agentic": 21,
+          "Reasoning": 14,
+          "Coding": 15,
+          "Browser": 19,
+          "Data Analysis": 14,
           "Research": 24,
           "Design": 9
         },
         "joint_field_ranks": [],
         "previous_rank": 19,
-        "rank_change": 5,
+        "rank_change": 4,
         "is_new": false
       },
       {
@@ -1056,7 +1129,7 @@
           "Design": 79.7
         },
         "overall": 67.53888888888889,
-        "rank": 15,
+        "rank": 16,
         "tier": "C",
         "tier_name": "Mid-range",
         "tied": true,
@@ -1070,10 +1143,10 @@
         "one_liner": "Slow and affordable. Best at coding, #9 in the field.",
         "field_ranks": {
           "Long Agentic": 11,
-          "Reasoning": 24,
+          "Reasoning": 25,
           "Coding": 9,
-          "Browser": 16,
-          "Data Analysis": 31,
+          "Browser": 17,
+          "Data Analysis": 32,
           "Research": 17,
           "Design": 11
         },
@@ -1081,7 +1154,7 @@
           "Long Agentic"
         ],
         "previous_rank": 21,
-        "rank_change": 6,
+        "rank_change": 5,
         "is_new": false
       },
       {
@@ -1125,7 +1198,7 @@
           "Design": 70.7
         },
         "overall": 66.29444444444445,
-        "rank": 16,
+        "rank": 17,
         "tier": "C",
         "tier_name": "Mid-range",
         "tied": false,
@@ -1138,19 +1211,19 @@
         "weakest_category": "Design",
         "one_liner": "Fast and low-cost. Best at research, #5 in the field.",
         "field_ranks": {
-          "Long Agentic": 19,
-          "Reasoning": 6,
-          "Coding": 21,
-          "Browser": 20,
-          "Data Analysis": 11,
+          "Long Agentic": 20,
+          "Reasoning": 7,
+          "Coding": 22,
+          "Browser": 21,
+          "Data Analysis": 12,
           "Research": 5,
-          "Design": 28
+          "Design": 29
         },
         "joint_field_ranks": [
           "Reasoning"
         ],
         "previous_rank": 20,
-        "rank_change": 4,
+        "rank_change": 3,
         "is_new": false
       },
       {
@@ -1194,7 +1267,7 @@
           "Design": 76.3
         },
         "overall": 66.28333333333333,
-        "rank": 17,
+        "rank": 18,
         "tier": "C",
         "tier_name": "Mid-range",
         "tied": true,
@@ -1205,22 +1278,22 @@
         "model_type": "Reasoning specialist",
         "best_category": "Reasoning",
         "weakest_category": "Coding",
-        "one_liner": "Medium speed and affordable. Best at reasoning, #4 in the field.",
+        "one_liner": "Medium speed and affordable. Best at reasoning, #5 in the field.",
         "field_ranks": {
-          "Long Agentic": 21,
-          "Reasoning": 4,
-          "Coding": 25,
+          "Long Agentic": 22,
+          "Reasoning": 5,
+          "Coding": 26,
           "Browser": 13,
-          "Data Analysis": 15,
+          "Data Analysis": 16,
           "Research": 20,
-          "Design": 16
+          "Design": 17
         },
         "joint_field_ranks": [
           "Data Analysis",
           "Reasoning"
         ],
         "previous_rank": 22,
-        "rank_change": 5,
+        "rank_change": 4,
         "is_new": false
       },
       {
@@ -1264,7 +1337,7 @@
           "Design": 75.8
         },
         "overall": 66.08888888888889,
-        "rank": 18,
+        "rank": 19,
         "tier": "C",
         "tier_name": "Mid-range",
         "tied": true,
@@ -1277,19 +1350,19 @@
         "weakest_category": "Data Analysis",
         "one_liner": "Medium speed and mid-priced. Best at research, #14 in the field.",
         "field_ranks": {
-          "Long Agentic": 18,
-          "Reasoning": 20,
-          "Coding": 17,
-          "Browser": 19,
-          "Data Analysis": 25,
+          "Long Agentic": 19,
+          "Reasoning": 21,
+          "Coding": 18,
+          "Browser": 20,
+          "Data Analysis": 26,
           "Research": 14,
-          "Design": 18
+          "Design": 19
         },
         "joint_field_ranks": [
           "Reasoning"
         ],
         "previous_rank": 24,
-        "rank_change": 6,
+        "rank_change": 5,
         "is_new": false
       },
       {
@@ -1333,7 +1406,7 @@
           "Design": 75.6
         },
         "overall": 65.32222222222222,
-        "rank": 19,
+        "rank": 20,
         "tier": "C",
         "tier_name": "Mid-range",
         "tied": true,
@@ -1341,24 +1414,24 @@
         "minutes_per_task": 16,
         "price_label": "mid-priced",
         "speed_label": "fast",
-        "model_type": "Reasoning specialist",
-        "best_category": "Reasoning",
+        "model_type": "Long-task specialist",
+        "best_category": "Long Agentic",
         "weakest_category": "Browser",
-        "one_liner": "Fast and mid-priced. Best at long agentic tasks and reasoning, #11 in the field.",
+        "one_liner": "Fast and mid-priced. Best at long agentic tasks, #11 in the field.",
         "field_ranks": {
           "Long Agentic": 11,
-          "Reasoning": 11,
-          "Coding": 15,
-          "Browser": 27,
-          "Data Analysis": 12,
+          "Reasoning": 12,
+          "Coding": 16,
+          "Browser": 28,
+          "Data Analysis": 13,
           "Research": 18,
-          "Design": 19
+          "Design": 20
         },
         "joint_field_ranks": [
           "Long Agentic"
         ],
         "previous_rank": 23,
-        "rank_change": 4,
+        "rank_change": 3,
         "is_new": false
       },
       {
@@ -1402,7 +1475,7 @@
           "Design": 75.4
         },
         "overall": 64.17222222222223,
-        "rank": 20,
+        "rank": 21,
         "tier": "C",
         "tier_name": "Mid-range",
         "tied": false,
@@ -1415,17 +1488,17 @@
         "weakest_category": "Coding",
         "one_liner": "Medium speed and pricey. Best at research, #7 in the field.",
         "field_ranks": {
-          "Long Agentic": 16,
-          "Reasoning": 23,
-          "Coding": 26,
-          "Browser": 24,
-          "Data Analysis": 19,
+          "Long Agentic": 17,
+          "Reasoning": 24,
+          "Coding": 27,
+          "Browser": 25,
+          "Data Analysis": 20,
           "Research": 7,
-          "Design": 20
+          "Design": 21
         },
         "joint_field_ranks": [],
         "previous_rank": 25,
-        "rank_change": 5,
+        "rank_change": 4,
         "is_new": false
       },
       {
@@ -1469,7 +1542,7 @@
           "Design": 73.5
         },
         "overall": 62.227777777777774,
-        "rank": 21,
+        "rank": 22,
         "tier": "C",
         "tier_name": "Mid-range",
         "tied": false,
@@ -1482,17 +1555,17 @@
         "weakest_category": "Coding",
         "one_liner": "Medium speed and low-cost. Best at browser tasks, #11 in the field.",
         "field_ranks": {
-          "Long Agentic": 22,
-          "Reasoning": 26,
-          "Coding": 29,
+          "Long Agentic": 23,
+          "Reasoning": 27,
+          "Coding": 30,
           "Browser": 11,
-          "Data Analysis": 24,
+          "Data Analysis": 25,
           "Research": 15,
-          "Design": 23
+          "Design": 24
         },
         "joint_field_ranks": [],
         "previous_rank": 27,
-        "rank_change": 6,
+        "rank_change": 5,
         "is_new": false
       },
       {
@@ -1536,7 +1609,7 @@
           "Design": 65.9
         },
         "overall": 61.33888888888888,
-        "rank": 22,
+        "rank": 23,
         "tier": "C",
         "tier_name": "Mid-range",
         "tied": true,
@@ -1549,17 +1622,17 @@
         "weakest_category": "Design",
         "one_liner": "Slow and low-cost. Best at coding, #8 in the field.",
         "field_ranks": {
-          "Long Agentic": 23,
-          "Reasoning": 18,
+          "Long Agentic": 24,
+          "Reasoning": 19,
           "Coding": 8,
-          "Browser": 25,
-          "Data Analysis": 18,
+          "Browser": 26,
+          "Data Analysis": 19,
           "Research": 9,
-          "Design": 29
+          "Design": 30
         },
         "joint_field_ranks": [],
         "previous_rank": 32,
-        "rank_change": 10,
+        "rank_change": 9,
         "is_new": false
       },
       {
@@ -1603,7 +1676,7 @@
           "Design": 71.6
         },
         "overall": 61.21666666666667,
-        "rank": 23,
+        "rank": 24,
         "tier": "C",
         "tier_name": "Mid-range",
         "tied": true,
@@ -1616,17 +1689,17 @@
         "weakest_category": "Long Agentic",
         "one_liner": "Medium speed and low-cost. Best at browser tasks, #9 in the field.",
         "field_ranks": {
-          "Long Agentic": 24,
-          "Reasoning": 22,
-          "Coding": 23,
+          "Long Agentic": 25,
+          "Reasoning": 23,
+          "Coding": 24,
           "Browser": 9,
-          "Data Analysis": 27,
+          "Data Analysis": 28,
           "Research": 26,
-          "Design": 26
+          "Design": 27
         },
         "joint_field_ranks": [],
         "previous_rank": 29,
-        "rank_change": 6,
+        "rank_change": 5,
         "is_new": false
       },
       {
@@ -1670,7 +1743,7 @@
           "Design": 72.9
         },
         "overall": 60.449999999999996,
-        "rank": 24,
+        "rank": 25,
         "tier": "C",
         "tier_name": "Mid-range",
         "tied": true,
@@ -1681,21 +1754,21 @@
         "model_type": "Coding specialist",
         "best_category": "Coding",
         "weakest_category": "Browser",
-        "one_liner": "Medium speed and affordable. Best at coding, #13 in the field.",
+        "one_liner": "Medium speed and affordable. Best at coding, #14 in the field.",
         "field_ranks": {
-          "Long Agentic": 17,
-          "Reasoning": 17,
-          "Coding": 13,
-          "Browser": 31,
-          "Data Analysis": 15,
+          "Long Agentic": 18,
+          "Reasoning": 18,
+          "Coding": 14,
+          "Browser": 32,
+          "Data Analysis": 16,
           "Research": 21,
-          "Design": 25
+          "Design": 26
         },
         "joint_field_ranks": [
           "Data Analysis"
         ],
         "previous_rank": 31,
-        "rank_change": 7,
+        "rank_change": 6,
         "is_new": false
       },
       {
@@ -1739,7 +1812,7 @@
           "Design": 73.7
         },
         "overall": 59.416666666666664,
-        "rank": 25,
+        "rank": 26,
         "tier": "D",
         "tier_name": "Lightweight",
         "tied": false,
@@ -1750,19 +1823,19 @@
         "model_type": "Entry-level",
         "best_category": "Coding",
         "weakest_category": "Reasoning",
-        "one_liner": "Low-cost and fast. An entry-level model; its best place is #16, at coding.",
+        "one_liner": "Low-cost and fast. An entry-level model; its best place is #17, at coding.",
         "field_ranks": {
-          "Long Agentic": 28,
-          "Reasoning": 28,
-          "Coding": 16,
-          "Browser": 22,
-          "Data Analysis": 21,
-          "Research": 27,
-          "Design": 22
+          "Long Agentic": 29,
+          "Reasoning": 29,
+          "Coding": 17,
+          "Browser": 23,
+          "Data Analysis": 22,
+          "Research": 28,
+          "Design": 23
         },
         "joint_field_ranks": [],
         "previous_rank": 35,
-        "rank_change": 10,
+        "rank_change": 9,
         "is_new": false
       },
       {
@@ -1806,7 +1879,7 @@
           "Design": 76.1
         },
         "overall": 58.29999999999999,
-        "rank": 26,
+        "rank": 27,
         "tier": "D",
         "tier_name": "Lightweight",
         "tied": false,
@@ -1819,19 +1892,19 @@
         "weakest_category": "Research",
         "one_liner": "Low-cost and medium speed. An entry-level model; its best place is #15, at browser tasks.",
         "field_ranks": {
-          "Long Agentic": 25,
-          "Reasoning": 25,
-          "Coding": 19,
+          "Long Agentic": 26,
+          "Reasoning": 26,
+          "Coding": 20,
           "Browser": 15,
-          "Data Analysis": 23,
-          "Research": 31,
-          "Design": 17
+          "Data Analysis": 24,
+          "Research": 32,
+          "Design": 18
         },
         "joint_field_ranks": [
           "Long Agentic"
         ],
         "previous_rank": 36,
-        "rank_change": 10,
+        "rank_change": 9,
         "is_new": false
       },
       {
@@ -1875,7 +1948,7 @@
           "Design": 73.2
         },
         "overall": 57.361111111111114,
-        "rank": 27,
+        "rank": 28,
         "tier": "D",
         "tier_name": "Lightweight",
         "tied": true,
@@ -1886,21 +1959,21 @@
         "model_type": "Entry-level",
         "best_category": "Data Analysis",
         "weakest_category": "Reasoning",
-        "one_liner": "Low-cost and medium speed. An entry-level model; its best place is #22, at data analysis.",
+        "one_liner": "Low-cost and medium speed. An entry-level model; its best place is #23, at data analysis.",
         "field_ranks": {
-          "Long Agentic": 25,
-          "Reasoning": 29,
-          "Coding": 24,
-          "Browser": 23,
-          "Data Analysis": 22,
+          "Long Agentic": 26,
+          "Reasoning": 30,
+          "Coding": 25,
+          "Browser": 24,
+          "Data Analysis": 23,
           "Research": 25,
-          "Design": 24
+          "Design": 25
         },
         "joint_field_ranks": [
           "Long Agentic"
         ],
         "previous_rank": 33,
-        "rank_change": 6,
+        "rank_change": 5,
         "is_new": false
       },
       {
@@ -1944,7 +2017,7 @@
           "Design": 80.1
         },
         "overall": 57.00555555555556,
-        "rank": 28,
+        "rank": 29,
         "tier": "D",
         "tier_name": "Lightweight",
         "tied": true,
@@ -1957,11 +2030,11 @@
         "weakest_category": "Browser",
         "one_liner": "Affordable and medium speed. An entry-level model; its best place is #10, at design tasks.",
         "field_ranks": {
-          "Long Agentic": 25,
-          "Reasoning": 20,
-          "Coding": 22,
-          "Browser": 30,
-          "Data Analysis": 20,
+          "Long Agentic": 26,
+          "Reasoning": 21,
+          "Coding": 23,
+          "Browser": 31,
+          "Data Analysis": 21,
           "Research": 22,
           "Design": 10
         },
@@ -1970,7 +2043,7 @@
           "Reasoning"
         ],
         "previous_rank": 37,
-        "rank_change": 9,
+        "rank_change": 8,
         "is_new": false
       },
       {
@@ -2014,7 +2087,7 @@
           "Design": 73.8
         },
         "overall": 52.900000000000006,
-        "rank": 29,
+        "rank": 30,
         "tier": "D",
         "tier_name": "Lightweight",
         "tied": false,
@@ -2025,19 +2098,19 @@
         "model_type": "Entry-level",
         "best_category": "Design",
         "weakest_category": "Long Agentic",
-        "one_liner": "Low-cost and slow. An entry-level model; its best place is #21, at design tasks.",
+        "one_liner": "Low-cost and slow. An entry-level model; its best place is #22, at design tasks.",
         "field_ranks": {
-          "Long Agentic": 29,
-          "Reasoning": 27,
-          "Coding": 28,
-          "Browser": 26,
-          "Data Analysis": 26,
-          "Research": 28,
-          "Design": 21
+          "Long Agentic": 30,
+          "Reasoning": 28,
+          "Coding": 29,
+          "Browser": 27,
+          "Data Analysis": 27,
+          "Research": 29,
+          "Design": 22
         },
         "joint_field_ranks": [],
         "previous_rank": 39,
-        "rank_change": 10,
+        "rank_change": 9,
         "is_new": false
       },
       {
@@ -2081,7 +2154,7 @@
           "Design": 60.4
         },
         "overall": 43.67222222222222,
-        "rank": 30,
+        "rank": 31,
         "tier": "E",
         "tier_name": "Entry-level",
         "tied": false,
@@ -2092,19 +2165,19 @@
         "model_type": "Entry-level",
         "best_category": "Browser",
         "weakest_category": "Design",
-        "one_liner": "Low-cost and slow. An entry-level model; its best place is #28, at browser tasks.",
+        "one_liner": "Low-cost and slow. An entry-level model; its best place is #29, at browser tasks.",
         "field_ranks": {
-          "Long Agentic": 30,
-          "Reasoning": 30,
-          "Coding": 30,
-          "Browser": 28,
-          "Data Analysis": 29,
-          "Research": 30,
-          "Design": 30
+          "Long Agentic": 31,
+          "Reasoning": 31,
+          "Coding": 31,
+          "Browser": 29,
+          "Data Analysis": 30,
+          "Research": 31,
+          "Design": 31
         },
         "joint_field_ranks": [],
         "previous_rank": 44,
-        "rank_change": 14,
+        "rank_change": 13,
         "is_new": false
       },
       {
@@ -2148,7 +2221,7 @@
           "Design": 55.8
         },
         "overall": 39.28333333333333,
-        "rank": 31,
+        "rank": 32,
         "tier": "E",
         "tier_name": "Entry-level",
         "tied": false,
@@ -2159,24 +2232,35 @@
         "model_type": "Entry-level",
         "best_category": "Data Analysis",
         "weakest_category": "Design",
-        "one_liner": "Low-cost and medium speed. An entry-level model; its best place is #28, at data analysis.",
+        "one_liner": "Low-cost and medium speed. An entry-level model; its best place is #29, at data analysis.",
         "field_ranks": {
-          "Long Agentic": 31,
-          "Reasoning": 31,
-          "Coding": 31,
-          "Browser": 29,
-          "Data Analysis": 28,
-          "Research": 29,
-          "Design": 31
+          "Long Agentic": 32,
+          "Reasoning": 32,
+          "Coding": 32,
+          "Browser": 30,
+          "Data Analysis": 29,
+          "Research": 30,
+          "Design": 32
         },
         "joint_field_ranks": [],
         "previous_rank": 46,
-        "rank_change": 15,
+        "rank_change": 14,
         "is_new": false
       }
     ]
   },
   "events": [
+    {
+      "kind": "new_models",
+      "data": {
+        "models": [
+          {
+            "model": "mistral-5-flash",
+            "rank": 11
+          }
+        ]
+      }
+    },
     {
       "kind": "biggest_drop",
       "data": {
@@ -2435,6 +2519,14 @@
           "Systems Engineering": 64.7,
           "Performance Optimisation": 42.4
         },
+        "mistral-5-flash": {
+          "Finance & Compliance Apps": 50.0,
+          "Operations & Commerce Apps": 77.1,
+          "Long-Run Operations": 30.4,
+          "Delegated Operations": 7.5,
+          "Systems Engineering": 73.7,
+          "Performance Optimisation": 53.3
+        },
         "mistral-large-4-0": {
           "Finance & Compliance Apps": 27.8,
           "Operations & Commerce Apps": 20.8,
@@ -2663,6 +2755,12 @@
           "Spatial": 94.0,
           "Logic with navigation": 84.0
         },
+        "mistral-5-flash": {
+          "Theory of mind": 86.5,
+          "Zebra puzzles": 100.0,
+          "Spatial": 100.0,
+          "Logic with navigation": 80.0
+        },
         "mistral-large-4-0": {
           "Theory of mind": 88.5,
           "Zebra puzzles": 94.5,
@@ -2846,6 +2944,11 @@
           "LLM & Model Integration": 76.7,
           "Agents & Tools": 65.0,
           "Product, Data & Infrastructure": 52.3
+        },
+        "mistral-5-flash": {
+          "LLM & Model Integration": 79.2,
+          "Agents & Tools": 71.0,
+          "Product, Data & Infrastructure": 59.7
         },
         "mistral-large-4-0": {
           "LLM & Model Integration": 46.7,
@@ -3079,6 +3182,13 @@
           "Structural Integrity": 92.9,
           "Constraint Adherence": 91.0
         },
+        "mistral-5-flash": {
+          "Data Aggregation": 57.4,
+          "Sequential Planning": 92.1,
+          "Analysis-Driven Action": 62.8,
+          "Structural Integrity": 57.9,
+          "Constraint Adherence": 99.3
+        },
         "mistral-large-4-0": {
           "Data Aggregation": 4.9,
           "Sequential Planning": 8.8,
@@ -3270,6 +3380,11 @@
           "Consecutive events": 84.9,
           "Table join": 51.6,
           "Table reformat": 100.0
+        },
+        "mistral-5-flash": {
+          "Consecutive events": 94.2,
+          "Table join": 52.4,
+          "Table reformat": 98.0
         },
         "mistral-large-4-0": {
           "Consecutive events": 81.6,
@@ -3503,6 +3618,13 @@
           "Strategy": 89.5,
           "Science & Evidence": 82.8
         },
+        "mistral-5-flash": {
+          "Regulatory & Compliance": 77.0,
+          "Legal": 94.4,
+          "Tax & Finance": 65.9,
+          "Strategy": 56.3,
+          "Science & Evidence": 89.4
+        },
         "mistral-large-4-0": {
           "Regulatory & Compliance": 75.2,
           "Legal": 84.5,
@@ -3695,6 +3817,11 @@
           "PDF": 80.8,
           "Presentations (PPT)": 73.1
         },
+        "mistral-5-flash": {
+          "Documents (DOCX)": 86.9,
+          "PDF": 79.7,
+          "Presentations (PPT)": 75.1
+        },
         "mistral-large-4-0": {
           "Documents (DOCX)": 77.8,
           "PDF": 79.1,
@@ -3740,187 +3867,193 @@
   },
   "explanations": {
     "gemini-4-neon": {
-      "text": "gemini-4-neon ranks 1st of 31 models, in the S Leader tier, with an overall score of 85.7. It is a Research specialist, sharing the top Research score of 94.5 with claude-fable-5.2. Its relative weak spot is Reasoning, where it scores 89.6 and ranks 12th in the field. It costs $2.46 per task compared with $8.83 for claude-fable-5.2, but is slower at 101 minutes per task versus 61.",
+      "text": "gemini-4-neon ranks 1st out of 32 models on the LiveBench leaderboard, in the Leader tier. It is a Research specialist and has the top score in Research, 94.5, shared with claude-fable-5.2. Its relative weak spot is Reasoning, where it ranks 13th with a score of 89.6. Compared with claude-fable-5.2, which ranks 2nd, it costs less per task, $2.46 versus $8.83, but is slower, taking 101 minutes per task versus 61.",
       "source": "llm",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     },
     "claude-fable-5.2": {
-      "text": "claude-fable-5.2 ranks 2nd out of 31 models in the Leader tier, effectively level with gemini-4-neon just above it. It is a Long-task specialist, leading the field in Long Agentic, Research (jointly with gemini-4-neon) and Design, though Reasoning is its relative weak spot at 14th in the field. It costs $8.83 per task and takes 61 minutes, compared with $2.46 and 101 minutes for gemini-4-neon.",
+      "text": "claude-fable-5.2 ranks 2nd out of 32 models in the Leader tier, effectively level with gemini-4-neon just above it. It is strongest in Long Agentic, Research and Design, where it has top scores; it shares the Research top score with gemini-4-neon. Its weakest area is Reasoning, where it ranks 15th in the field. It costs $8.83 per task compared with $2.46 for gemini-4-neon, but it is quicker, taking 61 minutes per task versus 101.",
       "source": "llm",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     },
     "gpt-6.3-astra": {
-      "text": "gpt-6.3-astra ranks third out of 31 models, in the Leader tier, and is effectively level with claude-fable-5.2, which sits directly above it. It is a Coding specialist and has the top score in Coding and Browser. Its relative weak spot is Research, where it ranks 11th in the field. It costs $2.73 per task and takes 36 minutes per task, compared with $8.83 and 61 minutes for claude-fable-5.2.",
+      "text": "gpt-6.3-astra ranks 3rd of 32 models in the Leader tier, effectively level with claude-fable-5.2. It is a coding specialist with the top score in Coding and Browser, at 88.6 and 96.6. Its relative weak spot is Research, where it ranks 11th in the field. It costs $2.73 per task and takes 36 minutes, compared with $8.83 and 61 minutes for claude-fable-5.2.",
       "source": "llm",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     },
     "claude-opus-5.5": {
-      "text": "claude-opus-5.5 ranks 4th out of 31 models overall, in the Frontier tier, and moved up from 7th previously. It is a reasoning specialist, placing first in Reasoning with a score of 92.2, tied with qwen4-max. Its weakest area is Data Analysis, where it scores 80.3 and ranks 10th in that category. It costs $5.76 per task and takes about 50 minutes, compared with $2.73 and 36 minutes for gpt-6.3-astra.",
+      "text": "claude-opus-5.5 ranks 4th out of 32 models overall, in the Frontier tier with a score of 82.3. It is strongest in Reasoning, where it shares the top score of 92.2 with qwen4-max; its weaker spot is Data Analysis, at 80.3 and 11th in the field. Against gpt-6.3-astra, which ranks 3rd, it costs more per task, $5.76 versus $2.73, and takes longer, 50 minutes versus 36.",
       "source": "llm",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     },
     "gemini-4-carbon": {
-      "text": "gemini-4-carbon ranks 5th out of 31 models in the Frontier tier, with an overall score of 82.1, and is effectively level with claude-opus-5.5 at rank 4 because the gap is within 1.0 point. It is strongest in Data Analysis, where it has the top score in the field at 86.5, and its relative weak spot is Browser, with a score of 80.0 and a field rank of 10. It costs $3.54 per task against $5.76 for claude-opus-5.5, but it is slower: 127 minutes per task versus 50.",
+      "text": "gemini-4-carbon ranks 5th out of 32 models on the LiveBench leaderboard, in the Frontier tier, and is effectively level with the 4th-place model, claude-opus-5.5. It is an all-rounder that does best in Data Analysis, where it has the top score in the field at 86.5. Its weaker spot is Browser, where it ranks 10th with a score of 80.0. It costs less than claude-opus-5.5, $3.54 per task versus $5.76, but it is slower, taking 127 minutes per task against 50.",
       "source": "llm",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     },
     "gpt-6.2-sol": {
-      "text": "gpt-6.2-sol ranks 6th out of 31 models overall, placing it in the Strong tier as an all-rounder. Its strongest area is Design, where it ranks 4th in the field, while its relative weak spot is Data Analysis, where it ranks 9th. It costs $0.46 per task and takes 24 minutes per task, compared with $3.54 and 127 minutes for gemini-4-carbon.",
+      "text": "gpt-6.2-sol ranks 6th out of 32 on the LiveBench leaderboard, in the Strong (B) tier, up from 10th previously. It is an all-rounder that stands out most in Design, where it ranks 4th in the field with a score of 83.8. Its relative weak spot is Data Analysis, where it ranks 10th with a score of 81.1. Compared with gemini-4-carbon, it costs much less and is faster: $0.46 versus $3.54 per task, and 24 versus 127 minutes per task.",
       "source": "llm",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     },
     "gpt-6.1-terra": {
-      "text": "gpt-6.1-terra ranks seventh out of 31 models overall. It stands out most in Browser, where it places third in the field with a score of 93.1. Its relative weak spot is Research, where it ranks 23rd in the field with a score of 79.1. Compared with gpt-6.2-sol, it costs $0.54 per task versus $0.46 and takes 42 minutes per task versus 24.",
+      "text": "gpt-6.1-terra ranks 7th out of 32 models overall, in the Strong tier, and is described as a Browser specialist. Its strongest category is Browser, where it scores 93.1 and ranks 3rd in the field. Its relative weak spot is Research, with a score of 79.1 and a field rank of 23. It costs $0.54 per task and takes 42 minutes per task, compared with $0.46 and 24 minutes for gpt-6.2-sol.",
       "source": "llm",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     },
     "gemini-4-hydrogen": {
-      "text": "gemini-4-hydrogen ranks 8th out of 31 models overall, with a score of 75.4 in the Strong tier. It stands out most in Data Analysis, scoring 83.2 and placing 4th in that category. Its relative weak spot is Design, where it scores 77.8 and ranks 14th. Compared with gpt-6.1-terra, it costs $1.7 per task versus $0.54, and takes 56 minutes per task versus 42.",
+      "text": "gemini-4-hydrogen ranks 8th out of 32 models overall, in the Strong tier (B), and is described as an all-rounder. Its strongest area is Data Analysis, where it places 4th in the field with a score of 83.2, while its relative weak spot is Design, placing 15th with 77.8. Compared with gpt-6.1-terra, which ranks 7th, it costs more per task, $1.70 versus $0.54, and takes longer, 56 minutes per task versus 42.",
       "source": "llm",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     },
     "claude-sonnet-5.5": {
-      "text": "claude-sonnet-5.5 ranks 9th out of 31 models overall, in the Strong B tier, and is effectively level with gemini-4-hydrogen, which sits just above it. Its strongest area is Reasoning, where it ranks 3rd with a score of 91.6, while its weakest is Data Analysis, ranking 30th with 59.5. It is pricey and slow: $4.62 per task and 91 minutes per task, compared with $1.70 and 56 minutes for gemini-4-hydrogen. Its previous rank was 14.",
+      "text": "claude-sonnet-5.5 ranks 9th out of 32 models on the LiveBench leaderboard, in the B tier called Strong, and is effectively level with gemini-4-hydrogen just above it. Its strongest category is Reasoning, where it places 3rd in the field, and it is described as a reasoning specialist. It is much weaker in Data Analysis, where it ranks 31st. Compared with gemini-4-hydrogen, it costs more per task, $4.62 against $1.70, and is slower, taking 91 minutes against 56.",
       "source": "llm",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     },
     "deepseek-v4.1-flash-1214": {
-      "text": "deepseek-v4.1-flash-1214 ranks 10th out of 31 models on the LiveBench leaderboard, in tier B, called Strong, with an overall score of 70.2. It is a reasoning specialist: its strongest category is Reasoning, where it scores 91.1 and places 4th in the field. Its relative weak spot is Research, with a score of 82.4 and a field rank of 19. Compared with claude-sonnet-5.5, it costs $0.11 per task against $4.62 and takes 24 minutes per task against 91.",
+      "text": "deepseek-v4.1-flash-1214 ranks 10th of 32 models overall, in the B, or Strong, tier, with an overall score of 70.2. It is strongest in Reasoning, where it scores 91.1 and places 5th in the field. Its relative weak spot is Research, scoring 82.4 and placing 19th. Compared with claude-sonnet-5.5, which ranks 9th, it costs $0.11 per task versus $4.62 and takes 24 minutes per task versus 91.",
+      "source": "llm",
+      "writer": "deepseek-v4-flash",
+      "prompt_version": 2
+    },
+    "mistral-5-flash": {
+      "text": "mistral-5-flash ranks 11th out of 32 models on the LiveBench leaderboard, placing it in the mid-range C tier, and it is essentially level with deepseek-v4.1-flash-1214 just above it. It is a reasoning specialist, standing out most in Reasoning with a score of 91.6 and a field rank of 3, while its weakest area is Research, where it ranks 27th. Costing $0.14 per task at medium speed, it matches deepseek-v4.1-flash-1214 on cost but takes longer, at 32 minutes per task against 24.",
       "source": "llm",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     },
     "minimax-m4": {
-      "text": "minimax-m4 ranks 11th out of 31 models on the LiveBench leaderboard, in the Mid-range tier, and is effectively level with deepseek-v4.1-flash-1214 just above it. Its strongest showing is in Long Agentic, where it ranks 10th in the field, while Coding is its relative weak spot at 18th. At $0.41 per task and 53 minutes per task, it costs the same as deepseek-v4.1-flash-1214 per task but is more than twice as slow, and it costs much more than that model's $0.11.",
+      "text": "minimax-m4 ranks 12th out of 32 models, placing it in the Mid-range tier. It is effectively level with mistral-5-flash, whose score is less than 1 point ahead. Its strongest category is Long Agentic, with a score of 50.9 and 10th place in the field, while Coding is its relative weak spot at 60.2 and 19th. It costs $0.41 per task and takes 53 minutes, compared with $0.14 and 32 minutes for mistral-5-flash.",
       "source": "llm",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     },
     "qwen4-max": {
-      "text": "qwen4-max ranks 12th out of 31 models overall, in the Mid-range tier C, and is effectively level with the 11th-place minimax-m4 because the gap is under 1 point. Its strongest area is Reasoning, where it has the top score of 92.2, shared with claude-opus-5.5; its weakest is Coding, where it ranks 27th with 47.1. It costs $0.52 per task versus $0.41 for minimax-m4, and takes 96 minutes per task versus 53, so it is pricier and slower.",
+      "text": "qwen4-max ranks 13th out of 32 models overall, placing it in the Mid-range tier C, and it is effectively level with minimax-m4 just above it. It is a Reasoning specialist, scoring 92.2 in Reasoning, the top score in that category, shared with claude-opus-5.5. Its weakest area is Coding, where it scores 47.1 and places 28th. Compared with minimax-m4, it costs a little more per task, $0.52 against $0.41, and is much slower, at 96 minutes per task against 53.",
       "source": "llm",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     },
     "muse-wonder-1.0": {
-      "text": "muse-wonder-1.0 ranks 13th out of 31 overall, in the Mid-range tier, and is a research specialist. Its strongest category is Research, where it scores 93.0 and ranks 3rd in the field; its weaker spot is Design, with 71.3 and a field rank of 27. It sits just behind qwen4-max, which ranks 12th. It costs $1.79 per task versus $0.52 for qwen4-max, but takes 12 minutes per task versus 96.",
+      "text": "muse-wonder-1.0 ranks 14th out of 32 models overall, with an overall score of 67.8 in the Mid-range tier C. It is a Research specialist, placing 3rd in the field in Research with a score of 93.0. Its weakest area is Design, where it scores 71.3 and ranks 28th in the field. Compared with qwen4-max, which ranks 13th, it costs $1.79 per task versus $0.52 and takes 12 minutes per task versus 96.",
       "source": "llm",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     },
     "deepseek-v4.1-flash-1017": {
-      "text": "deepseek-v4.1-flash-1017 ranks 14th out of 31 models overall, in the mid-range tier, and is effectively level with muse-wonder-1.0 just above it. It is a Design specialist, placing 9th in that category with a score of 80.2, while its weakest area is Research, where it sits 24th in the field. It costs about $0.14 per task, far less than muse-wonder-1.0 at $1.79, but takes 18 minutes per task against that model's 12.",
+      "text": "deepseek-v4.1-flash-1017 ranks 15th out of 32 models, in tier C, Mid-range, and is effectively level with muse-wonder-1.0, which is directly above it. It is a Design specialist, standing out most in Design, where it ranks 9th in the field with a score of 80.2. Its relative weak spot is Research, where it ranks 24th with a score of 78.6. It costs $0.14 per task compared with $1.79 for muse-wonder-1.0, but takes 18 minutes per task versus 12.",
       "source": "llm",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     },
     "claude-haiku-5.5": {
-      "text": "claude-haiku-5.5 ranks 15th out of 31 models overall, in the Mid-range C tier, effectively level with the 14th-place deepseek-v4.1-flash-1017. It is a Coding specialist: Coding is its strongest category, at 68.8 and 9th in the field, while Data Analysis is its relative weak spot, at 53.1 and 31st. Compared with deepseek-v4.1-flash-1017, it costs much more per task ($0.92 versus $0.14) and takes much longer (88 versus 18 minutes).",
+      "text": "claude-haiku-5.5 ranks 16th out of 32 models overall, in the Mid-range C tier, and is effectively level with deepseek-v4.1-flash-1017, which is 15th and within the 1.0-point margin. It is a Coding specialist: its strongest result is Coding, where it scores 68.8 and places 9th in the field, while its weakest is Data Analysis, with 53.1 and a field rank of 32. Compared with deepseek-v4.1-flash-1017, it costs $0.92 per task versus $0.14 and takes 88 minutes per task versus 18.",
       "source": "llm",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     },
     "muse-ember-1.1": {
-      "text": "muse-ember-1.1 sits 16th out of 31 models on the LiveBench leaderboard, in the Mid-range tier, up from 20th previously. It is a research specialist: its strongest category is Research, where it scores 90.9 and places 5th in the field, while its weakest is Design, scoring 70.7 and ranking 28th. Compared with claude-haiku-5.5, which ranks 15th, it costs $0.03 per task against $0.92, and takes 16 minutes per task against 88.",
+      "text": "muse-ember-1.1 ranks 17th out of 32 overall, placing it in the Mid-range tier. It is a Research specialist, ranking 5th in Research with a score of 90.9, while its weakest area is Design, where it ranks 29th with a score of 70.7. Compared with claude-haiku-5.5, it costs $0.03 per task versus $0.92 and takes 16 minutes per task versus 88, so it is both cheaper and faster.",
       "source": "llm",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     },
     "kimi-k3.1-pro": {
-      "text": "kimi-k3.1-pro ranks 17th out of 31 models, in the mid-range C tier, and is effectively level with muse-ember-1.1 just above it. Its strongest area is Reasoning, where it places 4th with a score of 91.1, while Coding is its relative weak spot, at 25th with a score of 51.0. It costs $0.75 per task and takes 75 minutes, compared with $0.03 and 16 minutes for muse-ember-1.1.",
+      "text": "kimi-k3.1-pro ranks 18th out of 32 models on the LiveBench leaderboard, in the Mid-range tier, and is effectively level with muse-ember-1.1 just above it. Its strongest area is Reasoning, where it places 5th in the field, while its weakest is Coding, where it sits 26th. It costs about $0.75 per task and takes about 75 minutes, compared with $0.03 and 16 minutes for muse-ember-1.1.",
       "source": "llm",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     },
     "glm-5.4": {
-      "text": "glm-5.4 ranks 18th out of 31 models on the LiveBench leaderboard, in the mid-range C tier, and is effectively level with kimi-k3.1-pro just above it. It is a research specialist: its strongest category is Research, with a score of 86.0 and a field rank of 14, while its weakest is Data Analysis, scoring 72.2 and placing 25th in the field. It costs $1.25 per task, more than kimi-k3.1-pro at $0.75, but is faster, taking 53 minutes per task versus 75.",
+      "text": "glm-5.4 ranks 19th out of 32 models overall, in the Mid-range tier, and is effectively level with kimi-k3.1-pro just above it. It is a Research specialist, doing best in Research at 14th in the field, while its relative weak spot is Data Analysis at 26th. Compared with kimi-k3.1-pro, it costs more per task, $1.25 against $0.75, but is faster, taking 53 minutes against 75.",
       "source": "llm",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     },
     "muse-spark-1.3": {
-      "text": "muse-spark-1.3 ranks 19th out of 31 on the leaderboard, in the Mid-range tier, and is effectively level with glm-5.4 just above it because the gap is within the 1.0-point margin. Its strongest area is Reasoning, where it scores 89.7 and places 11th in the field. Its relative weak spot is Browser, with a score of 30.9 and a field rank of 27. It costs $1.12 per task and takes 16 minutes, compared with $1.25 and 53 minutes for glm-5.4.",
+      "text": "muse-spark-1.3 ranks 20th out of 32 models overall, in the Mid-range tier, and is effectively tied with glm-5.4, which is less than one point ahead. It is a Long-task specialist whose best category is Long Agentic, where it places 11th with a score of 47.9. Its weakest category is Browser, where it ranks 28th with a score of 30.9. It costs $1.12 per task and takes 16 minutes, compared with $1.25 and 53 minutes for glm-5.4.",
       "source": "llm",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     },
     "grok-4.7": {
-      "text": "grok-4.7 sits at rank 20 out of 31 models in the mid-range group, with an overall score of 64.2. It is a research specialist, placing 7th in the field in Research with a score of 89.5. Its weakest area is Coding, where it ranks 26th and scores 50.3. Compared with muse-spark-1.3, ranked 19th, grok-4.7 costs more per task, $3.06 against $1.12, and takes longer, 32 minutes against 16.",
+      "text": "grok-4.7 ranks 21st out of 32 models overall, placing it in the Mid-range tier. It is a Research specialist, doing best in Research with a score of 89.5 and a field rank of 7, while its relative weak spot is Coding, at 50.3 and a field rank of 27. It costs $3.06 per task and takes 32 minutes, compared with muse-spark-1.3 at $1.12 and 16 minutes; that model ranks 20th.",
       "source": "llm",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     },
     "mimo-v2.6-pro": {
-      "text": "mimo-v2.6-pro ranks 21 of 31 models overall, in the Mid-range tier, up from 27 previously. It is a Browser specialist, standing out most in Browser at 11th in the field with a score of 77.3, while its relative weak spot is Coding at 29th with 42.0. Compared with grok-4.7, it costs much less per task, $0.12 versus $3.06. It is slightly slower, at 40 minutes per task versus 32.",
+      "text": "mimo-v2.6-pro ranks 22 of 32 models overall, in tier C, the Mid-range group. It is a Browser specialist and does best in the Browser category, where it ranks 11 and scores 77.3. Its weakest area is Coding, with a score of 42.0 and a rank of 30. Compared with grok-4.7, which ranks 21, it costs $0.12 per task versus $3.06 and takes 40 minutes per task versus 32.",
       "source": "llm",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     },
     "inkling-2-small": {
-      "text": "inkling-2-small ranks 22nd out of 31 overall in the Mid-range tier and is effectively level with mimo-v2.6-pro, which is 21st and less than one point ahead. It is a Coding specialist, doing best in Coding at 69.8 with a field rank of 8, while its relative weak spot is Design at 65.9 and a field rank of 29. It costs $0.20 per task versus $0.12 for mimo-v2.6-pro, and it is slower at 86 minutes per task versus 40.",
+      "text": "inkling-2-small ranks 23rd of 32 overall in the Mid-range tier, and is effectively level with mimo-v2.6-pro just above it. It is a Coding specialist, scoring 69.8 there for 8th in the field. Its weakest area is Design, with 65.9 and a field rank of 30. It costs $0.20 per task versus $0.12 for mimo-v2.6-pro, and takes 86 minutes per task versus 40, so it is more expensive and slower.",
       "source": "llm",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     },
     "minimax-m3.1-flash": {
-      "text": "minimax-m3.1-flash ranks 23rd out of 31 models on the LiveBench leaderboard, placing it in the Mid-range group, and it is effectively level with inkling-2-small just above it. It is a Browser specialist, scoring 80.6 there, 9th among all models, while its weakest area is Long Agentic, where it scores 25.7 and sits 24th in the field. It costs $0.11 per task and takes 53 minutes, compared with $0.20 and 86 minutes for inkling-2-small. It moved up from 29th previously.",
+      "text": "minimax-m3.1-flash ranks 24th out of 32 models, in the Mid-range tier, and is effectively level with inkling-2-small just above it. It is a Browser specialist: it scores 80.6 in Browser, ninth in the field, but its weakest area is Long Agentic, where it scores 25.7 and ranks 25th. It is cheaper and faster than inkling-2-small, at $0.11 versus $0.20 per task and 53 versus 86 minutes per task. Its rank rose from 29 previously.",
       "source": "llm",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     },
     "ergo-1.0": {
-      "text": "ergo-1.0 ranks 24th of 31 models on the LiveBench leaderboard, in the Mid-range tier, and is effectively level with minimax-m3.1-flash just above it. It is a Coding specialist, doing best in Coding at 65.6, 13th in the field, while Browser is its relative weak spot at 0.0, last among 31. Its cost is $0.44 per task versus $0.11 for minimax-m3.1-flash, and its medium speed is 25 minutes per task versus 53.",
+      "text": "ergo-1.0 ranks 25th out of 32 models overall, in the C Mid-range tier, and is effectively tied with minimax-m3.1-flash, which is less than 1 point ahead. It is a Coding specialist: Coding is its strongest category, where it ranks 14th with a score of 65.6. Its clearest weak spot is Browser, where it scores 0.0 and ranks 32nd. It costs $0.44 per task and takes 25 minutes per task, compared with $0.11 and 53 minutes for minimax-m3.1-flash, so it is more expensive but faster.",
       "source": "llm",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     },
     "glm-5.3-flash": {
-      "text": "The model glm-5.3-flash ranks 25th out of 31 models overall and sits in the Lightweight tier. Its strongest area is Coding, where it ranks 16th in the field, while its weakest relative spot is Reasoning, at 28th. It costs $0.11 per task and takes 14 minutes, compared with ergo-1.0 at $0.44 per task and 25 minutes per task. It was previously ranked 35th.",
+      "text": "glm-5.3-flash ranks 26th out of 32 models overall, placing it in the Lightweight tier. Its strongest area is Coding, where it ranks 17th in the field, while its weakest relative area is Reasoning, at 29th. It costs $0.11 per task and takes 14 minutes per task. Compared with ergo-1.0, which ranks 25th, it is cheaper ($0.11 versus $0.44) and faster (14 versus 25 minutes).",
       "source": "llm",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     },
     "gpt-6-luna": {
-      "text": "gpt-6-luna ranks 26th out of 31 models overall, in the Lightweight tier as an entry-level model. It stands out most in Browser, where it places 15th in the field with a score of 70.3, while its relative weak spot is Research, at 48.5 and rank 31 in the field. It costs $0.08 per task, less than the $0.11 for glm-5.3-flash, but it is slower, taking 22 minutes per task against 14.",
+      "text": "gpt-6-luna sits 27th out of 32 models on the overall LiveBench leaderboard, in the D Lightweight tier, up from 36th previously. Its strongest area is Browser, where it places 15th in the field, while its weakest is Research, where it is last at 32nd. It is an entry-level, low-cost model at about 0.08 dollars per task, slightly cheaper than glm-5.3-flash at 0.11 dollars. It is the slower of the two, taking 22 minutes per task against 14 for glm-5.3-flash.",
       "source": "llm",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     },
     "qwen4-35b-a3b": {
-      "text": "qwen4-35b-a3b ranks 27th of 31 models overall, in the Lightweight tier, and is effectively level with gpt-6-luna just above it. Its strongest category is Data Analysis, where it places 22nd in the field, while its weakest relative area is Reasoning, at 29th. It costs $0.03 per task, compared with $0.08 for gpt-6-luna, so it is cheaper. It is slower, taking 41 minutes per task versus 22 minutes for gpt-6-luna.",
+      "text": "qwen4-35b-a3b ranks 28th out of 32 models, in the Lightweight tier, and is effectively level with gpt-6-luna just above it. Its strongest area is Data Analysis, where it places 23rd in the field, while Reasoning is its weakest, at 30th. It costs 0.03 US dollars per task compared with 0.08 for gpt-6-luna, and takes 41 minutes per task against 22.",
       "source": "llm",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     },
     "mistral-large-4-0": {
-      "text": "On the LiveBench leaderboard, mistral-large-4-0 ranks 28th out of 31 models overall, placing it in tier D, called Lightweight, and effectively level with qwen4-35b-a3b just above it. Its strongest area is Design, where it ranks 10th in the field with a score of 80.1, while its relative weak spot is Browser, where it ranks 30th with 17.4. It costs $0.37 per task and takes 56 minutes per task; compared with qwen4-35b-a3b, that is more expensive and slower, since the other costs $0.03 and takes 41 minutes.",
+      "text": "mistral-large-4-0 ranks 29th out of 32 models overall, placing it in the D, Lightweight tier and effectively tied with qwen4-35b-a3b, which is less than 1.0 point ahead. Its strongest result is in Design, where it ranks 10th with a score of 80.1. Its weakest area is Browser, where it ranks 31st with a score of 17.4. It costs $0.37 per task and takes 56 minutes per task, compared with $0.03 and 41 minutes for qwen4-35b-a3b.",
       "source": "llm",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     },
     "inkling-2-mini": {
-      "text": "inkling-2-mini ranks 29th out of 31 models on the LiveBench leaderboard, in the Lightweight tier, with an overall score of 52.9. Its strongest category is Design, where it places 21st in the field with a score of 73.8, while its weakest is Long Agentic, where it ranks 29th with 18.9. Against mistral-large-4-0, it costs less per task, $0.09 versus $0.37, but is slower, taking 84 minutes per task versus 56.",
+      "text": "inkling-2-mini ranks 30th out of 32 models overall, in the Lightweight tier (tier D), with an overall score of 52.9. Its highest placement is in Design, where it ranks 22nd in the field with a score of 73.8, while its relative weak spot is Long Agentic, where it ranks 30th with 18.9. Compared with mistral-large-4-0, which ranks 29th, inkling-2-mini is cheaper at $0.09 per task versus $0.37, but slower at 84 minutes per task versus 56.",
       "source": "llm",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     },
     "nemotron-super-vl-3.5": {
-      "text": "nemotron-super-vl-3.5 ranks 30th out of 31 models overall, in the Entry-level tier (tier E), with an overall score of 43.7. Its strongest category is Browser, where it ranks 28th in the field with a score of 21.6, while Design is its relative weak spot, ranking 30th with a score of 60.4. It costs $0.14 per task, compared with $0.09 for inkling-2-mini, and is slower, taking 134 minutes per task versus 84.",
+      "text": "nemotron-super-vl-3.5 ranks 31st out of 32 models, in the Entry-level tier, with an overall score of 43.7. Its highest placement is in Browser, where it ranks 29th in the field, while its relative weak spot is Design, where it ranks 31st with a score of 60.4. Compared with inkling-2-mini, which ranks 30th, it costs 0.14 per task versus 0.09, and takes 134 minutes per task versus 84. So it is low-cost but slow compared with that model.",
       "source": "llm",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     },
     "nemotron-super-vl-3.5-nvfp4": {
-      "text": "It is ranked 31st out of 31 models, placing in the Entry-level tier. Its strongest category relative to its own performance is Data Analysis, where it ranks 28th with a score of 65.7, while Design is its relative weak spot at 31st and 55.8. Compared with nemotron-super-vl-3.5, which ranks 30th, it costs $0.08 per task versus $0.14 and takes 75 minutes per task versus 134, so it is cheaper and faster.",
+      "text": "nemotron-super-vl-3.5-nvfp4 ranks 32nd out of 32 models in the Entry-level tier, with an overall score of 39.3. Its strongest category is Data Analysis, where it ranks 29th in the field with a score of 65.7, while its relative weak spot is Design, where it ranks 32nd with a score of 55.8. It costs $0.08 per task and takes 75 minutes per task. Compared with nemotron-super-vl-3.5, it is cheaper and faster: that model costs $0.14 per task and takes 134 minutes per task.",
       "source": "llm",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
