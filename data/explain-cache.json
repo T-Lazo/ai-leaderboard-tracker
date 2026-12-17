@@ -1,157 +1,157 @@
 {
   "texts": {
-    "01ce29bc268ede8defad64e7783e0d1285ab39d7974cb4a91eafd31e013ae49b": {
-      "text": "kimi-k3.1-pro ranks 17th out of 31 models overall, in the Mid-range tier, and is effectively level with muse-ember-1.1, which sits just above it within the margin of error. Its strongest area is Reasoning, where it ranks 4th in the field with a score of 91.1, while Coding is its relative weak spot at 49.5 and 25th. Compared with muse-ember-1.1, it costs more per task ($0.75 versus $0.03) and takes much longer (75 minutes versus 16).",
+    "0092ca0791c986e7684629a5d93274a9184cfdcb25f20e580d884e0e25367f15": {
+      "text": "deepseek-v4.1-flash-1017 ranks 14th out of 31 models overall, in the mid-range tier, and is effectively level with muse-wonder-1.0 just above it. It is a Design specialist, placing 9th in that category with a score of 80.2, while its weakest area is Research, where it sits 24th in the field. It costs about $0.14 per task, far less than muse-wonder-1.0 at $1.79, but takes 18 minutes per task against that model's 12.",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     },
-    "0bba7803d17398b7d051c7f5c132b2af6051bd01849405fd08dc839422d43b0b": {
-      "text": "qwen4-max ranks 12th out of 31 models on the LiveBench leaderboard, in the Mid-range tier, and is effectively level with minimax-m4 just above it. Its strongest area is Reasoning, where it scores 92.2 and shares the top score in the field with claude-opus-5.5. Its weakest area is Coding, where it scores 45.3 and ranks 28th. At $0.52 per task it costs a little more than minimax-m4 at $0.41, and it is slower, taking 96 minutes per task against 53.",
+    "0296e59654a50bc189da31537934e806400ce4dcdb641ae17202d441e08c9ab3": {
+      "text": "nemotron-super-vl-3.5 ranks 30th out of 31 models overall, in the Entry-level tier (tier E), with an overall score of 43.7. Its strongest category is Browser, where it ranks 28th in the field with a score of 21.6, while Design is its relative weak spot, ranking 30th with a score of 60.4. It costs $0.14 per task, compared with $0.09 for inkling-2-mini, and is slower, taking 134 minutes per task versus 84.",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     },
-    "103cb5917bd19a3d0099d7db7d4bdef0b58fa95320047a65b2cbeeea480328af": {
-      "text": "claude-opus-5.5 ranks 5th of 31 models overall, placing it in the Frontier tier, up from 7th previously. Its strongest area is Reasoning, where it places 1st and shares the top score of 92.2 with qwen4-max. Its weakest area relative to its own other results is Data Analysis, where it places 10th with a score of 80.3. Compared with gemini-4-carbon, which ranks one spot above it, this model costs more per task ($5.81 versus $3.56) but is faster, taking 50 minutes per task instead of 127.",
+    "06984b3d9da45281ef85d012f4514937e49fd930688ca67c72be82a78982ba37": {
+      "text": "qwen4-max ranks 12th out of 31 models overall, in the Mid-range tier C, and is effectively level with the 11th-place minimax-m4 because the gap is under 1 point. Its strongest area is Reasoning, where it has the top score of 92.2, shared with claude-opus-5.5; its weakest is Coding, where it ranks 27th with 47.1. It costs $0.52 per task versus $0.41 for minimax-m4, and takes 96 minutes per task versus 53, so it is pricier and slower.",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     },
-    "24aeaeb77216e65204555acb6244d78e47a9bb971827996bde0fd87944f379cd": {
-      "text": "qwen4-35b-a3b ranks 27th out of 31 models in the Lightweight tier, effectively level with gpt-6-luna just above it. Its strongest category is Data Analysis, where it ranks 22nd in the field, while its relative weak spot is Reasoning, where it ranks 29th. Against gpt-6-luna, it costs less per task, $0.03 versus $0.08, but is slower, taking 41 minutes versus 22 minutes per task.",
+    "085ad2ff0684bf49c575e3c75ed28d6a6bb95dd7ceaa69945a08c9bc62f9476f": {
+      "text": "gpt-6.3-astra ranks third out of 31 models, in the Leader tier, and is effectively level with claude-fable-5.2, which sits directly above it. It is a Coding specialist and has the top score in Coding and Browser. Its relative weak spot is Research, where it ranks 11th in the field. It costs $2.73 per task and takes 36 minutes per task, compared with $8.83 and 61 minutes for claude-fable-5.2.",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     },
-    "29407d577b84e8143ec74a5c1e0f1998ffe1b88ca6cfabe4e2e1a3ad27eda88c": {
-      "text": "deepseek-v4.1-flash-1017 ranks 14th out of 31 models overall, placing it in the Mid-range tier C, and it is effectively level with the 13th-place muse-wonder-1.0. It does best in Design, where it scores 80.2 and ranks 9th in the field, and it is described as a Design specialist. Its weakest category is Research, at 78.6 and 24th in the field. It costs $0.14 per task against $1.81 for muse-wonder-1.0, though it is slower at 18 minutes per task versus 12.",
+    "1275b5e3e769500313224659c98f41edf967018c09eb2079c4d53db919159ad6": {
+      "text": "mimo-v2.6-pro ranks 21 of 31 models overall, in the Mid-range tier, up from 27 previously. It is a Browser specialist, standing out most in Browser at 11th in the field with a score of 77.3, while its relative weak spot is Coding at 29th with 42.0. Compared with grok-4.7, it costs much less per task, $0.12 versus $3.06. It is slightly slower, at 40 minutes per task versus 32.",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     },
-    "41cfcbfead697b0d9fd76d4b401ddff7e2f8cca959f88c51c38dabde14c72a46": {
-      "text": "claude-haiku-5.5 ranks 15th out of 31 models on the LiveBench leaderboard, in the Mid-range tier, and is effectively level with deepseek-v4.1-flash-1017 just above it, since the gap falls within the margin of error. It is a Coding specialist: Coding is its strongest category at 67.0, placing 8th in the field. Its weakest area is Data Analysis, at 53.1, where it ranks 31st. It is affordable but slow, at $0.93 per task and 88 minutes per task, compared with $0.14 and 18 minutes for deepseek-v4.1-flash-1017.",
+    "12da2ecca159bcdc1a9c012c7e305f39f6b6a9079b9b368619872b0809ae2e4e": {
+      "text": "claude-opus-5.5 ranks 4th out of 31 models overall, in the Frontier tier, and moved up from 7th previously. It is a reasoning specialist, placing first in Reasoning with a score of 92.2, tied with qwen4-max. Its weakest area is Data Analysis, where it scores 80.3 and ranks 10th in that category. It costs $5.76 per task and takes about 50 minutes, compared with $2.73 and 36 minutes for gpt-6.3-astra.",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     },
-    "54670f0fe174b40b1e09c9e8fdfbee136292f8552e54112a33455acfb8d230b1": {
-      "text": "inkling-2-small ranks 22nd out of 31 models on the LiveBench leaderboard, placing it in the Mid-range C tier. It is a Research specialist, with its strongest result in Research, where it ranks 9th in the field with a score of 88.5. Its weakest area is Design, where it ranks 29th and scores 65.9. At $0.20 per task it costs more than mimo-v2.6-pro at $0.12, and it is slower, taking 86 minutes per task against 40 minutes for mimo-v2.6-pro.",
+    "2cc56a3bc2f625a2b136f8380f9c6dd80ff5f6d377350ab2f193deb28cad83ff": {
+      "text": "kimi-k3.1-pro ranks 17th out of 31 models, in the mid-range C tier, and is effectively level with muse-ember-1.1 just above it. Its strongest area is Reasoning, where it places 4th with a score of 91.1, while Coding is its relative weak spot, at 25th with a score of 51.0. It costs $0.75 per task and takes 75 minutes, compared with $0.03 and 16 minutes for muse-ember-1.1.",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     },
-    "5af763bc4750c915d2ab90eededd29d64e51bf009b966ea62ab71b0cb41f4269": {
-      "text": "glm-5.4 ranks 18th out of 31 models on the LiveBench leaderboard, in the mid-range C tier, and is effectively level with kimi-k3.1-pro just above it. It does best in Research, where it places 14th with a score of 86.0, while its weakest area is Data Analysis at 25th. It costs more per task than kimi-k3.1-pro, $1.26 against $0.75, but works faster, taking 53 minutes per task versus 75.",
+    "2ed2648fdc8b1854370372886cfc3b6299eda3274e1662efacd7952e5586f637": {
+      "text": "gpt-6.2-sol ranks 6th out of 31 models overall, placing it in the Strong tier as an all-rounder. Its strongest area is Design, where it ranks 4th in the field, while its relative weak spot is Data Analysis, where it ranks 9th. It costs $0.46 per task and takes 24 minutes per task, compared with $3.54 and 127 minutes for gemini-4-carbon.",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     },
-    "5d7dd0d054600ed91448d29d0978d5f42184ac57fdef4c0cabe6b41d47870518": {
-      "text": "nemotron-super-vl-3.5 ranks 30th out of 31 models overall, in the Entry-level tier, with a score of 43.6. Its best category is Browser, where it ranks 28th in the field, while its relative weak spot is Design, at 30th. It costs $0.15 per task and takes 134 minutes, compared with $0.09 and 84 minutes for inkling-2-mini, so it is more expensive and slower.",
+    "397f38570b81ea9431a7ce8fc1c9cf661ae71306aa7c28c4e28444feb239c340": {
+      "text": "gpt-6.1-terra ranks seventh out of 31 models overall. It stands out most in Browser, where it places third in the field with a score of 93.1. Its relative weak spot is Research, where it ranks 23rd in the field with a score of 79.1. Compared with gpt-6.2-sol, it costs $0.54 per task versus $0.46 and takes 42 minutes per task versus 24.",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     },
-    "61aa8a2c7d8df808905fef53e0669fbef8edb622b591938985488908d83ab530": {
-      "text": "gemini-4-hydrogen ranks 8th out of 31 models on the LiveBench leaderboard, in the Strong tier, and is an all-rounder. Its strongest category is Data Analysis, where it places 4th in the field with a score of 83.2; its relative weak spot is Design, at 14th in the field with 77.8. Compared with gpt-6.1-terra, which ranks 7th, it costs more per task, $1.71 versus $0.55, and is slower, taking 56 minutes per task versus 42. It rose from 13th previously.",
+    "3ca25a7cc2a66d6562febdf196a42d7bf6e0ffe0565ff0f9766bc3e7615ad8fa": {
+      "text": "muse-ember-1.1 sits 16th out of 31 models on the LiveBench leaderboard, in the Mid-range tier, up from 20th previously. It is a research specialist: its strongest category is Research, where it scores 90.9 and places 5th in the field, while its weakest is Design, scoring 70.7 and ranking 28th. Compared with claude-haiku-5.5, which ranks 15th, it costs $0.03 per task against $0.92, and takes 16 minutes per task against 88.",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     },
-    "6de24c6ae1ddcdf4d2cc9773562975372dd84542be6e4222adf11c004bae2104": {
-      "text": "grok-4.7 sits 20th out of 31 models overall, in the C, or Mid-range, tier, up from 25th previously. It is a Research specialist, ranking 7th in that category with a score of 89.5, while Coding is its relative weak spot at 26th in the field and a score of 49.0. Compared with muse-spark-1.3, which ranks 19th, grok-4.7 is pricier and slower: $3.10 per task versus $1.18, and 32 minutes per task versus 16.",
+    "469e3e39849365b67fddf920056d0ee6d6745d0d5ffe657e737f124ea5842774": {
+      "text": "On the LiveBench leaderboard, mistral-large-4-0 ranks 28th out of 31 models overall, placing it in tier D, called Lightweight, and effectively level with qwen4-35b-a3b just above it. Its strongest area is Design, where it ranks 10th in the field with a score of 80.1, while its relative weak spot is Browser, where it ranks 30th with 17.4. It costs $0.37 per task and takes 56 minutes per task; compared with qwen4-35b-a3b, that is more expensive and slower, since the other costs $0.03 and takes 41 minutes.",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     },
-    "71bafae7462f8904b9d24f58d66504ae462f9a7a50e7f94c49126e06fecf8905": {
-      "text": "ergo-1.0 ranks 24th of 31 models on the LiveBench leaderboard, in the Mid-range C tier with an overall score of 60.0. It is a Coding specialist and does best in Coding, where it scores 63.2 and ranks 13th in the field; its relative weak spot is Browser, where it scores 0.0 and ranks 31st. It is effectively level with minimax-m3.1-flash, which is directly above it. Compared with minimax-m3.1-flash, ergo-1.0 costs 0.45 per task versus 0.12 and takes 26 minutes per task versus 53, so it is more expensive but faster.",
+    "5f9ac38832d0ad3bec0eed8bb99d1aae3eff1fa0d505944b0b8fe2138f472f7f": {
+      "text": "minimax-m4 ranks 11th out of 31 models on the LiveBench leaderboard, in the Mid-range tier, and is effectively level with deepseek-v4.1-flash-1214 just above it. Its strongest showing is in Long Agentic, where it ranks 10th in the field, while Coding is its relative weak spot at 18th. At $0.41 per task and 53 minutes per task, it costs the same as deepseek-v4.1-flash-1214 per task but is more than twice as slow, and it costs much more than that model's $0.11.",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     },
-    "7a0ae687f166a93b97a87b87cc779dd906f98e8e4ffc339bf67243b4726e7270": {
-      "text": "claude-fable-5.2 ranks 3rd out of 31 on this leaderboard, in the Frontier tier, and is effectively level with gpt-6.3-astra just above it. It is strongest in Long Agentic, where it ranks first in the field, and it also has top scores in Research and Design. Its relative weak spot is Reasoning, where it ranks 14th in the field. It costs $8.92 per task and takes 61 minutes, compared with $2.79 and 36 minutes for gpt-6.3-astra.",
+    "67c9340101f7243e2336abca8f528cbdcd0042ccbcf3ff7327e097ef52fff1cf": {
+      "text": "inkling-2-small ranks 22nd out of 31 overall in the Mid-range tier and is effectively level with mimo-v2.6-pro, which is 21st and less than one point ahead. It is a Coding specialist, doing best in Coding at 69.8 with a field rank of 8, while its relative weak spot is Design at 65.9 and a field rank of 29. It costs $0.20 per task versus $0.12 for mimo-v2.6-pro, and it is slower at 86 minutes per task versus 40.",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     },
-    "7ab6152245397dfd97528758bfec60814e2b784fbb917156de36b83daa6012ba": {
-      "text": "gpt-6.2-sol ranks 6th out of 31 models on the LiveBench leaderboard, in the Strong tier (tier B), and is described as an all-rounder. Its strongest category is Design, where it ranks 4th in the field, while its relative weak spot is Data Analysis, where it ranks 9th. Compared with claude-opus-5.5, it costs less per task, $0.47 versus $5.81, and takes less time, 24 minutes per task versus 50. claude-opus-5.5 ranks 5th overall.",
+    "681c2c2a39b7ab3dfafd3f769528234e080cfac4330248221269d30c4da76cfb": {
+      "text": "gemini-4-neon ranks 1st of 31 models, in the S Leader tier, with an overall score of 85.7. It is a Research specialist, sharing the top Research score of 94.5 with claude-fable-5.2. Its relative weak spot is Reasoning, where it scores 89.6 and ranks 12th in the field. It costs $2.46 per task compared with $8.83 for claude-fable-5.2, but is slower at 101 minutes per task versus 61.",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     },
-    "82b1fff5f6ba362f6e4723886175f7ca3b95dce0ec7d0c73fd8fe4673b49321f": {
-      "text": "muse-spark-1.3 ranks 19th out of 31, in the mid-range tier C, with an overall score of 65.2, up from 23rd previously. It is a reasoning specialist, strongest in Reasoning (89.7, 11th in the field) and weakest in Browser (30.9, 27th). It is essentially tied with glm-5.4, which ranks 18th just ahead. It costs $1.18 per task versus $1.26 for glm-5.4 and is much faster, at 16 minutes per task versus 53.",
+    "6c6b07d631300fe33c22aeb0d5b8d0a09df2cd1baee23b353f5a4b1fae9e5ebb": {
+      "text": "muse-spark-1.3 ranks 19th out of 31 on the leaderboard, in the Mid-range tier, and is effectively level with glm-5.4 just above it because the gap is within the 1.0-point margin. Its strongest area is Reasoning, where it scores 89.7 and places 11th in the field. Its relative weak spot is Browser, with a score of 30.9 and a field rank of 27. It costs $1.12 per task and takes 16 minutes, compared with $1.25 and 53 minutes for glm-5.4.",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     },
-    "8f093dd58ec0f20b1cb00c3595a2b12235cbcd7644b9c81abc89e9bcb89ae71f": {
-      "text": "deepseek-v4.1-flash-1214 ranks 10th of 31 models on the LiveBench leaderboard, in the Strong tier, with an overall score of 70.1. It is a Reasoning specialist: it places 4th in the field in Reasoning with a score of 91.1, while its weakest category is Research, where it ranks 19th with 82.4. Compared with claude-sonnet-5.5, which ranks 9th, it costs 0.11 dollars per task against 4.63 and takes 24 minutes per task against 91.",
+    "6e75b46329bad5e7cd168e300fcd7aea4415111b6f6c84b1ff455dd77f824e0f": {
+      "text": "minimax-m3.1-flash ranks 23rd out of 31 models on the LiveBench leaderboard, placing it in the Mid-range group, and it is effectively level with inkling-2-small just above it. It is a Browser specialist, scoring 80.6 there, 9th among all models, while its weakest area is Long Agentic, where it scores 25.7 and sits 24th in the field. It costs $0.11 per task and takes 53 minutes, compared with $0.20 and 86 minutes for inkling-2-small. It moved up from 29th previously.",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     },
-    "9a476802c4f7185e44fd03fb9b0132626ab80cd6602f805a501594722cf4af13": {
-      "text": "gpt-6.3-astra ranks 2nd out of 31 models, in the Frontier tier, with an overall score of 84.9. It is effectively level with gemini-4-neon just above it, since the gap is within the 1.0-point tie margin. It is a coding specialist and a top scorer in Coding and Browser, with 88.0 in Coding and 96.6 in Browser. Its relative weak spot is Research, where it ranks 11th with 86.8. It costs $2.79 per task versus $2.47 for gemini-4-neon, and takes 36 minutes per task versus 101.",
+    "7cc351f93ebf149bcf358869ab6300aa7245c3a933dd86766633d7162dc861b5": {
+      "text": "The model glm-5.3-flash ranks 25th out of 31 models overall and sits in the Lightweight tier. Its strongest area is Coding, where it ranks 16th in the field, while its weakest relative spot is Reasoning, at 28th. It costs $0.11 per task and takes 14 minutes, compared with ergo-1.0 at $0.44 per task and 25 minutes per task. It was previously ranked 35th.",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     },
-    "9b67b3446a8863e37892d3524bfbb97a44ae174f9bea28cb1b23d089fdbfe654": {
-      "text": "muse-ember-1.1 ranks 16th of 31 models overall, in the Mid-range C tier, and is effectively level with claude-haiku-5.5 just above it. Its strongest category is Research, where it scores 90.9 and ranks 5th in the field. Its relative weak spot is Design, with a score of 70.7 and a field rank of 28. It costs 0.03 USD per task and takes 16 minutes per task, compared with 0.93 USD and 88 minutes for claude-haiku-5.5.",
+    "7d92a041c691ef46a7fdd38bee0f5d00dee12c77f48a1e833d595b77424c4ab2": {
+      "text": "claude-haiku-5.5 ranks 15th out of 31 models overall, in the Mid-range C tier, effectively level with the 14th-place deepseek-v4.1-flash-1017. It is a Coding specialist: Coding is its strongest category, at 68.8 and 9th in the field, while Data Analysis is its relative weak spot, at 53.1 and 31st. Compared with deepseek-v4.1-flash-1017, it costs much more per task ($0.92 versus $0.14) and takes much longer (88 versus 18 minutes).",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     },
-    "9fa2fd4c14fab5d3fd5abdf4a1782dcb525f429abddfdbe86e0959249ab28da7": {
-      "text": "glm-5.3-flash ranks 25th out of 31 models overall, in the D Lightweight tier, with an overall score of 59.0. Its strongest category is Coding, where it scores 61.1 and ranks 15th in the field, while its relative weak spot is Reasoning, where it ranks 28th. Compared with ergo-1.0, which ranks 24th, glm-5.3-flash costs $0.11 per task versus $0.45 and takes 14 minutes per task versus 26, so it is the lower-cost and faster option.",
+    "a43eb55a48c95121bccc0f57866db4bcd7b4d655f2415743e0b92b644e9a546e": {
+      "text": "gemini-4-hydrogen ranks 8th out of 31 models overall, with a score of 75.4 in the Strong tier. It stands out most in Data Analysis, scoring 83.2 and placing 4th in that category. Its relative weak spot is Design, where it scores 77.8 and ranks 14th. Compared with gpt-6.1-terra, it costs $1.7 per task versus $0.54, and takes 56 minutes per task versus 42.",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     },
-    "a23470aff2701e288d4af1f9c2f52b475f861f9c3ab8ec814e533460093ebc22": {
-      "text": "nemotron-super-vl-3.5-nvfp4 ranks 31st out of 31 models overall, in the Entry-level tier, with an overall score of 39.4. Its strongest category is Data Analysis, where it places 28th in the field with a score of 65.7. Its weakest is Design, placing 31st with a score of 55.8. Compared with nemotron-super-vl-3.5, it costs $0.08 per task rather than $0.15, and takes 74 minutes per task rather than 134, so it is cheaper and faster.",
+    "a8be789e883219921cca15e86f385afa4ba4c7bfef8ea805c6584a0566964ef8": {
+      "text": "muse-wonder-1.0 ranks 13th out of 31 overall, in the Mid-range tier, and is a research specialist. Its strongest category is Research, where it scores 93.0 and ranks 3rd in the field; its weaker spot is Design, with 71.3 and a field rank of 27. It sits just behind qwen4-max, which ranks 12th. It costs $1.79 per task versus $0.52 for qwen4-max, but takes 12 minutes per task versus 96.",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     },
-    "a41b4e66c4b9a2c74130d8342c208a4cdffd68669e07891c63c58c29c57b8b28": {
-      "text": "mimo-v2.6-pro ranks 21st out of 31 models overall, in tier C, the Mid-range tier. Its strongest area is Browser, where it places 11th in the field with a score of 77.3. Its weakest area is Coding, where it ranks 29th in the field with a score of 40.5. Compared with grok-4.7, it costs $0.12 per task versus $3.1, but takes 40 minutes per task versus 32.",
+    "b0756faead436127afc7663ea7030830e7a560a061b0dc1bd21f1c14af3fa4af": {
+      "text": "gpt-6-luna ranks 26th out of 31 models overall, in the Lightweight tier as an entry-level model. It stands out most in Browser, where it places 15th in the field with a score of 70.3, while its relative weak spot is Research, at 48.5 and rank 31 in the field. It costs $0.08 per task, less than the $0.11 for glm-5.3-flash, but it is slower, taking 22 minutes per task against 14.",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     },
-    "a75d33fde1a3d2386efd40b4c0108086397298f232c26f5ef379c7b9dd4a9508": {
-      "text": "gpt-6.1-terra ranks 7th out of 31 models on the leaderboard, in the Strong tier (B), up from 11th previously. It is a Coding specialist, placing highest in Coding with a score of 78.3 and 3rd in that category. Its weakest relative category is Research, where it scores 79.1 but ranks 23rd in the field. It costs $0.55 per task and takes 42 minutes per task, compared with gpt-6.2-sol at $0.47 and 24 minutes.",
+    "c159766d0038890a7eb042ab42f6ba9211a778f6b38e3bb4686ff9815fe9241b": {
+      "text": "ergo-1.0 ranks 24th of 31 models on the LiveBench leaderboard, in the Mid-range tier, and is effectively level with minimax-m3.1-flash just above it. It is a Coding specialist, doing best in Coding at 65.6, 13th in the field, while Browser is its relative weak spot at 0.0, last among 31. Its cost is $0.44 per task versus $0.11 for minimax-m3.1-flash, and its medium speed is 25 minutes per task versus 53.",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     },
-    "b34230b76d95ec10788d75e309ba7c49226d30b8072d29e08cbf54e658d3b947": {
-      "text": "inkling-2-mini ranks 29th out of 31 models overall, in the Lightweight tier. Its strongest category is Design, where it places 21st in the field and scores 73.8. Its weakest area is Long Agentic, where it ranks 29th and scores 18.9. Compared with mistral-large-4-0, it costs less per task at $0.09 versus $0.37, but is slower at 84 minutes per task versus 56.",
+    "c20b2c46b2469366a90f0d2483a6731d0d312086a4b18dd05651683ba5239d6d": {
+      "text": "gemini-4-carbon ranks 5th out of 31 models in the Frontier tier, with an overall score of 82.1, and is effectively level with claude-opus-5.5 at rank 4 because the gap is within 1.0 point. It is strongest in Data Analysis, where it has the top score in the field at 86.5, and its relative weak spot is Browser, with a score of 80.0 and a field rank of 10. It costs $3.54 per task against $5.76 for claude-opus-5.5, but it is slower: 127 minutes per task versus 50.",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     },
-    "b799e88ec4585a691cda134d0e12a8bc08f1d59834a47df84df7cbf8168124ec": {
-      "text": "gemini-4-neon ranks first out of 31 models on the LiveBench leaderboard, in the S tier called Leader, with an overall score of 85.3. It is a research specialist, sharing the top score in Research at 94.5 with claude-fable-5.2, while its weakest area is Reasoning, where it scores 89.6 and places 12th in the field. Its cost of $2.47 per task is slightly below gpt-6.3-astra's $2.79, but it is much slower, taking 101 minutes per task against 36 minutes.",
+    "c237754d30d1e7a31b4d2f9a84af576bc90f6910ddbe1a0d63d7e0b64ff55b17": {
+      "text": "claude-sonnet-5.5 ranks 9th out of 31 models overall, in the Strong B tier, and is effectively level with gemini-4-hydrogen, which sits just above it. Its strongest area is Reasoning, where it ranks 3rd with a score of 91.6, while its weakest is Data Analysis, ranking 30th with 59.5. It is pricey and slow: $4.62 per task and 91 minutes per task, compared with $1.70 and 56 minutes for gemini-4-hydrogen. Its previous rank was 14.",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     },
-    "b7a6786ebbc88654fb0e72d7c912a571c512bf6a493b5895af3d782d6afe47f1": {
-      "text": "mistral-large-4-0 ranks 28th out of 31 models overall, placing it in the Lightweight tier, and it sits within a point of qwen4-35b-a3b just above it, so the two are effectively level. Its strongest showing is Design, where it ranks 10th with a score of 80.1, while its weakest area is Browser, where it ranks 30th with 17.4. On cost and speed, it takes $0.37 and 56 minutes per task, compared with $0.03 and 41 minutes for qwen4-35b-a3b.",
+    "c9777fff2087b9b890189dadf88fe57ae920b533ca52063907c40b5015c5975e": {
+      "text": "grok-4.7 sits at rank 20 out of 31 models in the mid-range group, with an overall score of 64.2. It is a research specialist, placing 7th in the field in Research with a score of 89.5. Its weakest area is Coding, where it ranks 26th and scores 50.3. Compared with muse-spark-1.3, ranked 19th, grok-4.7 costs more per task, $3.06 against $1.12, and takes longer, 32 minutes against 16.",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     },
-    "bbe94fba3e1f6478e2362c4efc2ee7be0782872d40dd0ba054b4bc682bd80da4": {
-      "text": "gpt-6-luna ranks 26th out of 31 models overall, in tier D, the Lightweight group. It is strongest in Browser, where it places 15th with a score of 70.3, and weakest in Research, where it places 31st with 48.5. It costs $0.08 per task, compared with $0.11 for glm-5.3-flash, and takes 22 minutes per task versus 14 minutes for that model. So it is cheaper but slower than glm-5.3-flash, which ranks 25th.",
+    "ca74e1fa165e199fd321a67c7a27d8d952bd29abcf8362477aed1e5f4ac7edd5": {
+      "text": "inkling-2-mini ranks 29th out of 31 models on the LiveBench leaderboard, in the Lightweight tier, with an overall score of 52.9. Its strongest category is Design, where it places 21st in the field with a score of 73.8, while its weakest is Long Agentic, where it ranks 29th with 18.9. Against mistral-large-4-0, it costs less per task, $0.09 versus $0.37, but is slower, taking 84 minutes per task versus 56.",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     },
-    "c2e0b88b2105ac00b6adbaf3d78ad9fae3cc9e6eb611c6e7b07a11e54edc1122": {
-      "text": "muse-wonder-1.0 ranks 13th out of 31 models on the LiveBench leaderboard, in the mid-range tier C. It is a research specialist: its strongest category is Research, with a score of 93.0 and a field rank of 3, while its weakest is Design, at 71.3 and a field rank of 27. Compared with qwen4-max, it costs more per task, $1.81 versus $0.52, but is much faster, taking 12 minutes per task versus 96.",
+    "d088314f18986f7c8359fc0a774af2f78ffcd5906dc057c215573c31f46fd1f5": {
+      "text": "qwen4-35b-a3b ranks 27th of 31 models overall, in the Lightweight tier, and is effectively level with gpt-6-luna just above it. Its strongest category is Data Analysis, where it places 22nd in the field, while its weakest relative area is Reasoning, at 29th. It costs $0.03 per task, compared with $0.08 for gpt-6-luna, so it is cheaper. It is slower, taking 41 minutes per task versus 22 minutes for gpt-6-luna.",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     },
-    "e040cadaf3d3ef15ee54978919d88ad24020f589f32a00e467cd9040cb348013": {
-      "text": "minimax-m4 ranks 11th out of 31 models on the LiveBench leaderboard, in the Mid-range tier, and is effectively level with deepseek-v4.1-flash-1214, which sits just above it. Its strongest showing is in Long Agentic, where it places 10th in the field and earns its Long-task specialist label, while Coding is its relative weak spot at 16th. Compared with deepseek-v4.1-flash-1214, it costs more per task, $0.41 against $0.11, and takes longer, 53 minutes against 24.",
+    "ed2d55e59d8aee736fcb4c0a98a7df975e989d371b3999bb8ce4c5fe99aba41b": {
+      "text": "claude-fable-5.2 ranks 2nd out of 31 models in the Leader tier, effectively level with gemini-4-neon just above it. It is a Long-task specialist, leading the field in Long Agentic, Research (jointly with gemini-4-neon) and Design, though Reasoning is its relative weak spot at 14th in the field. It costs $8.83 per task and takes 61 minutes, compared with $2.46 and 101 minutes for gemini-4-neon.",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     },
-    "e5bc16bf6a46605aa38f935ebdfdb919b2c40c11800f44e3ac2f0a949fd77eef": {
-      "text": "minimax-m3.1-flash ranks 23rd out of 31 models overall, placing in the Mid-range C tier with an overall score of 60.8, effectively level with inkling-2-small just above it. Its strongest category is Browser, where it ranks 9th in the field with a score of 80.6, while its relative weak spot is Long Agentic, where it ranks 24th with a score of 25.7. It costs $0.12 per task and takes 53 minutes per task, compared with $0.2 and 86 minutes for inkling-2-small, so it is cheaper and faster.",
+    "ef8435baf6b79d2747f4cb9f42f848f68acc191df388c60f77e62cde2894eb37": {
+      "text": "deepseek-v4.1-flash-1214 ranks 10th out of 31 models on the LiveBench leaderboard, in tier B, called Strong, with an overall score of 70.2. It is a reasoning specialist: its strongest category is Reasoning, where it scores 91.1 and places 4th in the field. Its relative weak spot is Research, with a score of 82.4 and a field rank of 19. Compared with claude-sonnet-5.5, it costs $0.11 per task against $4.62 and takes 24 minutes per task against 91.",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     },
-    "ebec89b88a4c368b7ad9bf052536a680be1f5dbd9872385fd7f815e4abea80b9": {
-      "text": "gemini-4-carbon ranks 4th out of 31 models overall, in the Frontier tier. Its strongest result is in Data Analysis, where it scores 86.5 and ranks first in the field. Its relative weak spot is Browser, with a score of 80.0 and a field rank of 10. It costs $3.56 per task and takes 127 minutes per task, compared with claude-fable-5.2 at $8.92 and 61 minutes per task.",
+    "f978615a5eeb6afdd0ccf9d29b86e35af98dafd8e26217aea9dd9fadf899f52a": {
+      "text": "glm-5.4 ranks 18th out of 31 models on the LiveBench leaderboard, in the mid-range C tier, and is effectively level with kimi-k3.1-pro just above it. It is a research specialist: its strongest category is Research, with a score of 86.0 and a field rank of 14, while its weakest is Data Analysis, scoring 72.2 and placing 25th in the field. It costs $1.25 per task, more than kimi-k3.1-pro at $0.75, but is faster, taking 53 minutes per task versus 75.",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     },
-    "f4150b07396af3e0a26feea7b42d2dedd953d0019fb88d5f72120f5bc48f157e": {
-      "text": "claude-sonnet-5.5 ranks 9th out of 31 overall, in the Strong tier, and is a Reasoning specialist. It stands out most in Reasoning, where it ranks 3rd in the field, but its relative weak spot is Data Analysis, where it ranks 30th. It costs $4.63 per task and takes 91 minutes, compared with $1.71 and 56 minutes for gemini-4-hydrogen. So it is more expensive and slower than gemini-4-hydrogen, which ranks 8th.",
+    "fad09e2a969da1b107149ec0198dd25724bfdbdb5079bb6d1559c36d92ae6235": {
+      "text": "It is ranked 31st out of 31 models, placing in the Entry-level tier. Its strongest category relative to its own performance is Data Analysis, where it ranks 28th with a score of 65.7, while Design is its relative weak spot at 31st and 55.8. Compared with nemotron-super-vl-3.5, which ranks 30th, it costs $0.08 per task versus $0.14 and takes 75 minutes per task versus 134, so it is cheaper and faster.",
       "writer": "deepseek-v4-flash",
       "prompt_version": 2
     }
