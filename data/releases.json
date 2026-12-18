@@ -114,8 +114,8 @@
     },
     {
       "date": "20261216",
-      "revision": 4,
-      "models": 33,
+      "revision": 5,
+      "models": 34,
       "outcome": "held",
       "leader": {
         "id": "gemini-4-neon",
