@@ -1,29 +1,29 @@
 {
   "date": "20261216",
-  "revision": 7,
-  "fetched_at": "2026-12-19T11:59:53+00:00",
+  "revision": 8,
+  "fetched_at": "2026-12-19T17:00:28+00:00",
   "upstream": {
     "table.csv": {
       "url": "https://livebench.ai/data/20261216/table.csv",
       "present": true,
-      "etag": "W/\"6b257dff-700\"",
-      "last_modified": "Fri, 18 Dec 2026 18:39:59 GMT",
+      "etag": "W/\"6b257e00-700\"",
+      "last_modified": "Fri, 18 Dec 2026 18:40:00 GMT",
       "sha256": "c1e2f058a0b3d4352cad40e58ebfd33252b833e31a7d3899240711a6e282fe55",
       "bytes": 1792
     },
     "categories.json": {
       "url": "https://livebench.ai/data/20261216/categories.json",
       "present": true,
-      "etag": "W/\"6b257dff-140\"",
-      "last_modified": "Fri, 18 Dec 2026 18:39:59 GMT",
+      "etag": "W/\"6b257e00-140\"",
+      "last_modified": "Fri, 18 Dec 2026 18:40:00 GMT",
       "sha256": "b5366a69719445fa91e970de6f248c666115bbc5d8b8d134f33bb5fcc399a7ce",
       "bytes": 320
     },
     "cost.csv": {
       "url": "https://livebench.ai/data/20261216/cost.csv",
       "present": true,
-      "etag": "W/\"6b257dff-177a\"",
-      "last_modified": "Fri, 18 Dec 2026 18:39:59 GMT",
+      "etag": "W/\"6b257e00-177a\"",
+      "last_modified": "Fri, 18 Dec 2026 18:40:00 GMT",
       "sha256": "2fed6232dbe3a641a0e2fa3d78bc434e3cd7c750603de9967981d0cf388e1a2e",
       "bytes": 6010
     },
@@ -54,7 +54,7 @@
   },
   "rules_version": 4,
   "config_sha256": "029682e7fb2e86ef9ea6123c66e0b2a6f6d77ac99b7fc363e8beb1bb62608a06",
-  "pipeline_commit": "2dda7462d76c42b84a50cb8d65ca66f5c317554f",
+  "pipeline_commit": "b31c2546610b004366096661f3e6eb3d63dc01a3",
   "warnings": [],
   "explain": {
     "provider": "DeepSeek",
