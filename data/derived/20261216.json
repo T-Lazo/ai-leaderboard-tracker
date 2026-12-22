@@ -1,6 +1,6 @@
 {
   "date": "20261216",
-  "revision": 19,
+  "revision": 20,
   "view": {
     "date": "20261216",
     "categories": [
@@ -369,10 +369,10 @@
           "Coding": 88.1,
           "Browser": 83.3,
           "Data Analysis": 75.7,
-          "Research": 86.4,
+          "Research": 86.3,
           "Design": 84.9
         },
-        "overall": 82.78888888888889,
+        "overall": 82.77777777777777,
         "rank": 5,
         "tier": "A",
         "tier_name": "Frontier",
@@ -3913,7 +3913,7 @@
           "Legal": 98.3,
           "Tax & Finance": 68.6,
           "Strategy": 71.2,
-          "Science & Evidence": 94.2
+          "Science & Evidence": 93.5
         },
         "deepseek-v4.1-flash-1017": {
           "Regulatory & Compliance": 80.3,
