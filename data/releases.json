@@ -114,8 +114,8 @@
     },
     {
       "date": "20261216",
-      "revision": 20,
-      "models": 36,
+      "revision": 21,
+      "models": 37,
       "outcome": "new_leader",
       "leader": {
         "id": "claude-opus-5.6",
