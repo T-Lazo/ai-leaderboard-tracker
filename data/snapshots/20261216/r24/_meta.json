@@ -1,0 +1,56 @@
+{
+  "date": "20261216",
+  "revision": 24,
+  "fetched_at": "2026-12-23T20:39:48+00:00",
+  "files": {
+    "table.csv": {
+      "url": "https://livebench.ai/data/20261216/table.csv",
+      "present": true,
+      "etag": "W/\"6b2ae33e-79c\"",
+      "last_modified": "Tue, 22 Dec 2026 20:53:18 GMT",
+      "sha256": "6fc9c1694b125e226d86ff091e5566a98d5db1a27958ab77c852741da5c25952",
+      "bytes": 1948
+    },
+    "categories.json": {
+      "url": "https://livebench.ai/data/20261216/categories.json",
+      "present": true,
+      "etag": "W/\"6b2ae340-140\"",
+      "last_modified": "Tue, 22 Dec 2026 20:53:20 GMT",
+      "sha256": "b5366a69719445fa91e970de6f248c666115bbc5d8b8d134f33bb5fcc399a7ce",
+      "bytes": 320
+    },
+    "cost.csv": {
+      "url": "https://livebench.ai/data/20261216/cost.csv",
+      "present": true,
+      "etag": "W/\"6b2ae33e-197c\"",
+      "last_modified": "Tue, 22 Dec 2026 20:53:18 GMT",
+      "sha256": "d5982a37b9a4bade4ac13176c1dec67bd1f59be30094c9c86c21f8d81faf5148",
+      "bytes": 6524
+    },
+    "llm_time.csv": {
+      "url": "https://livebench.ai/data/20261216/llm_time.csv",
+      "present": true,
+      "etag": "W/\"6b2ae340-f00\"",
+      "last_modified": "Tue, 22 Dec 2026 20:53:20 GMT",
+      "sha256": "35ac361e2f776d1136b98ad9c36569a5964a0fac5c7eb136d5f9b259d11f16ec",
+      "bytes": 3840
+    },
+    "breakdown.json": {
+      "url": "https://livebench.ai/data/20261216/breakdown.json",
+      "present": true,
+      "etag": "W/\"6b2ae33e-cdb0\"",
+      "last_modified": "Tue, 22 Dec 2026 20:53:18 GMT",
+      "sha256": "c0def71edd3eefe2d4320e13c7e9fd6e81bd9e76a704d3410a0b5995e2d3e901",
+      "bytes": 52656
+    },
+    "notes.json": {
+      "url": "https://livebench.ai/data/20261216/notes.json",
+      "present": true,
+      "etag": "W/\"6b2ae340-9de\"",
+      "last_modified": "Tue, 22 Dec 2026 20:53:20 GMT",
+      "sha256": "53bfd702bd72dbda92d2fd9c0daf2ab2478c738a8ec846ce6a9da33a870d7c3e",
+      "bytes": 2526
+    }
+  },
+  "warnings": []
+}
