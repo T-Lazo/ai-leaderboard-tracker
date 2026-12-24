@@ -1,37 +1,37 @@
 {
   "date": "20261216",
-  "revision": 25,
-  "fetched_at": "2026-12-24T01:27:06+00:00",
+  "revision": 26,
+  "fetched_at": "2026-12-24T08:49:26+00:00",
   "upstream": {
     "table.csv": {
       "url": "https://livebench.ai/data/20261216/table.csv",
       "present": true,
-      "etag": "W/\"6b2ae340-79c\"",
-      "last_modified": "Tue, 22 Dec 2026 20:53:20 GMT",
+      "etag": "W/\"6b2ae33e-79c\"",
+      "last_modified": "Tue, 22 Dec 2026 20:53:18 GMT",
       "sha256": "6fc9c1694b125e226d86ff091e5566a98d5db1a27958ab77c852741da5c25952",
       "bytes": 1948
     },
     "categories.json": {
       "url": "https://livebench.ai/data/20261216/categories.json",
       "present": true,
-      "etag": "W/\"6b2ae340-140\"",
-      "last_modified": "Tue, 22 Dec 2026 20:53:20 GMT",
+      "etag": "W/\"6b2ae33e-140\"",
+      "last_modified": "Tue, 22 Dec 2026 20:53:18 GMT",
       "sha256": "b5366a69719445fa91e970de6f248c666115bbc5d8b8d134f33bb5fcc399a7ce",
       "bytes": 320
     },
     "cost.csv": {
       "url": "https://livebench.ai/data/20261216/cost.csv",
       "present": true,
-      "etag": "W/\"6b2ae33e-197c\"",
-      "last_modified": "Tue, 22 Dec 2026 20:53:18 GMT",
+      "etag": "W/\"6b2ae340-197c\"",
+      "last_modified": "Tue, 22 Dec 2026 20:53:20 GMT",
       "sha256": "d5982a37b9a4bade4ac13176c1dec67bd1f59be30094c9c86c21f8d81faf5148",
       "bytes": 6524
     },
     "llm_time.csv": {
       "url": "https://livebench.ai/data/20261216/llm_time.csv",
       "present": true,
-      "etag": "W/\"6b2ae33e-f00\"",
-      "last_modified": "Tue, 22 Dec 2026 20:53:18 GMT",
+      "etag": "W/\"6b2ae340-f00\"",
+      "last_modified": "Tue, 22 Dec 2026 20:53:20 GMT",
       "sha256": "35ac361e2f776d1136b98ad9c36569a5964a0fac5c7eb136d5f9b259d11f16ec",
       "bytes": 3840
     },
@@ -46,15 +46,15 @@
     "notes.json": {
       "url": "https://livebench.ai/data/20261216/notes.json",
       "present": true,
-      "etag": "W/\"6b2ae33e-9de\"",
-      "last_modified": "Tue, 22 Dec 2026 20:53:18 GMT",
+      "etag": "W/\"6b2ae340-9de\"",
+      "last_modified": "Tue, 22 Dec 2026 20:53:20 GMT",
       "sha256": "53bfd702bd72dbda92d2fd9c0daf2ab2478c738a8ec846ce6a9da33a870d7c3e",
       "bytes": 2526
     }
   },
   "rules_version": 4,
   "config_sha256": "029682e7fb2e86ef9ea6123c66e0b2a6f6d77ac99b7fc363e8beb1bb62608a06",
-  "pipeline_commit": "958f73b0e62823b9bead086b75f88ac7be104b0e",
+  "pipeline_commit": "08679c47d580e992b1b6f5103ee6162f0e669c67",
   "warnings": [],
   "explain": {
     "provider": "DeepSeek",
