@@ -12,3 +12,7 @@ AI Arena is a gamified, pixel-art leaderboard that shows which AI models are win
 results of [LiveBench](https://livebench.ai), a benchmark that tests every model on the same set of tasks, and
 turns them into plain-English rankings you can read in a minute, with every real score still on the page. It
 checks LiveBench every hour and updates itself soon after a new release comes out.
+
+## Licence
+
+The code is under the [MIT licence](LICENSE). That doesn't cover the benchmark results in `data/` and `tests/fixtures/`, which come from [LiveBench](https://livebench.ai). The pixel effects in `site/src/vendor/pixelfx` keep their own [licence](site/src/vendor/pixelfx/LICENSE) and [notices](site/src/vendor/pixelfx/NOTICE.md).
