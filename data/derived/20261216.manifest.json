@@ -1,29 +1,29 @@
 {
   "date": "20261216",
-  "revision": 40,
-  "fetched_at": "2026-12-27T19:43:54+00:00",
+  "revision": 41,
+  "fetched_at": "2026-12-27T23:50:03+00:00",
   "upstream": {
     "table.csv": {
       "url": "https://livebench.ai/data/20261216/table.csv",
       "present": true,
-      "etag": "W/\"6b2ae340-79c\"",
-      "last_modified": "Tue, 22 Dec 2026 20:53:20 GMT",
+      "etag": "W/\"6b2ae33e-79c\"",
+      "last_modified": "Tue, 22 Dec 2026 20:53:18 GMT",
       "sha256": "6fc9c1694b125e226d86ff091e5566a98d5db1a27958ab77c852741da5c25952",
       "bytes": 1948
     },
     "categories.json": {
       "url": "https://livebench.ai/data/20261216/categories.json",
       "present": true,
-      "etag": "W/\"6b2ae33e-140\"",
-      "last_modified": "Tue, 22 Dec 2026 20:53:18 GMT",
+      "etag": "W/\"6b2ae340-140\"",
+      "last_modified": "Tue, 22 Dec 2026 20:53:20 GMT",
       "sha256": "b5366a69719445fa91e970de6f248c666115bbc5d8b8d134f33bb5fcc399a7ce",
       "bytes": 320
     },
     "cost.csv": {
       "url": "https://livebench.ai/data/20261216/cost.csv",
       "present": true,
-      "etag": "W/\"6b2ae33e-197c\"",
-      "last_modified": "Tue, 22 Dec 2026 20:53:18 GMT",
+      "etag": "W/\"6b2ae340-197c\"",
+      "last_modified": "Tue, 22 Dec 2026 20:53:20 GMT",
       "sha256": "d5982a37b9a4bade4ac13176c1dec67bd1f59be30094c9c86c21f8d81faf5148",
       "bytes": 6524
     },
@@ -38,8 +38,8 @@
     "breakdown.json": {
       "url": "https://livebench.ai/data/20261216/breakdown.json",
       "present": true,
-      "etag": "W/\"6b2ae340-cdb0\"",
-      "last_modified": "Tue, 22 Dec 2026 20:53:20 GMT",
+      "etag": "W/\"6b2ae33e-cdb0\"",
+      "last_modified": "Tue, 22 Dec 2026 20:53:18 GMT",
       "sha256": "c0def71edd3eefe2d4320e13c7e9fd6e81bd9e76a704d3410a0b5995e2d3e901",
       "bytes": 52656
     },
@@ -54,7 +54,7 @@
   },
   "rules_version": 4,
   "config_sha256": "029682e7fb2e86ef9ea6123c66e0b2a6f6d77ac99b7fc363e8beb1bb62608a06",
-  "pipeline_commit": "d77164a5ae0e68df34d602a8586521172216ebec",
+  "pipeline_commit": "2815fb7d4163096a514134734920aa8ff482c402",
   "warnings": [],
   "explain": {
     "provider": "DeepSeek",
